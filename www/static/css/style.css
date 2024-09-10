@@ -27,6 +27,8 @@ p {
     margin: 100px, 100px, 100px, 100px;
 }
 
-p.names{
+.name{
     font-weight: bold;
+    text-decoration: underline;
+    text-align: center;
 }
