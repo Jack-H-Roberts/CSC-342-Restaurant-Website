@@ -21,3 +21,12 @@ p {
     object-fit: cover;
     object-position: 0% 15%;
 }
+
+.ourphotos{
+    border-color: black; 
+    margin: 100px, 100px, 100px, 100px;
+}
+
+p.names{
+    font-weight: bold;
+}
