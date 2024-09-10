@@ -46,6 +46,7 @@ p {
     background-color: wheat;
     border: 2px solid black;
     text-align: center;
+    color: black;
     font-size: 25px;
     padding-top: 5px;
     padding-bottom: 5px;
@@ -54,4 +55,8 @@ p {
 .nav-bar:hover {
     background-color: darkgoldenrod;
     cursor: pointer;
+}
+
+#nav-bar-container a {
+    text-decoration: none;
 }
