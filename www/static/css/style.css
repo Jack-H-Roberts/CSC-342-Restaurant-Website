@@ -5,12 +5,27 @@ body {
 h1 {
     color: ivory;
     border: 2px solid yellowgreen
+    
 }
 
 p {
     color: ivory;
 }
 
-.names {
-    color: ivory;
+#banner-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: 0% 15%;
+}
+
+.ourphotos{
+    border-color: black; 
+    margin: 100px, 100px, 100px, 100px;
+}
+
+.name{
+    font-weight: bold;
+    text-decoration: underline;
+    text-align: center;
 }
