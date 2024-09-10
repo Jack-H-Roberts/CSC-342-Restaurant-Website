@@ -35,4 +35,16 @@ p {
 
 .names h2 {
     font-style: italic;
+    
+}
+
+#nav-bar-container {
+    display: grid;
+    grid-template-columns: 20% 20% 20% 20% 20%;
+}
+
+.nav-bar {
+    background-color: wheat;
+    border: 1px solid black;
+    text-align: center;
 }
