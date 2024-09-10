@@ -50,3 +50,8 @@ p {
     padding-top: 5px;
     padding-bottom: 5px;
 }
+
+.nav-bar:hover {
+    background-color: darkgoldenrod;
+    cursor: pointer;
+}
