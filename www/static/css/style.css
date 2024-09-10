@@ -63,3 +63,13 @@ p {
 #nav-bar-container a {
     text-decoration: none;
 }
+
+#content-container {
+    display: grid;
+    grid-template-columns: 15% 10% 50% 10% 15%;
+}
+
+.content {
+    background-color: brown;
+    border: 2px dotted white;
+}
