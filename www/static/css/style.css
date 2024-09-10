@@ -22,18 +22,17 @@ p {
     object-position: 0% 15%;
 }
 
-.ourphotos{
+.ourphotos {
     border-color: black; 
     margin: 100px, 100px, 100px, 100px;
 }
 
-.name{
+.name {
     font-weight: bold;
     text-decoration: underline;
     text-align: center;
 }
 
-.names h2{
+.names h2 {
     font-style: italic;
-    
 }
