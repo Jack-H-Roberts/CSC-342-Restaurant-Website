@@ -32,3 +32,8 @@ p {
     text-decoration: underline;
     text-align: center;
 }
+
+.names h2{
+    font-style: italic;
+    
+}
