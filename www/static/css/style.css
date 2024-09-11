@@ -83,6 +83,7 @@ p {
 
 #main {
     position: relative;
+    padding-bottom: 3rem; /* height of footer */
 }
 
 #content {
@@ -111,12 +112,21 @@ p {
     border-radius: 10px;
 }
 
+#page {
+    position: relative;
+    min-height: 100vh;
+}
+
 #header {
     background-color: darkgreen;
 }
 
 #footer {
     background-color: darkgreen;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 3rem;
 }
 
 .faq {
