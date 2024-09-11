@@ -56,7 +56,15 @@ p {
     grid-template-columns: 20% 20% 20% 20% 20%;
 }
 
-.nav-bar {
+.active-tab {
+    background-color: darkgoldenrod;
+    border: 2px solid black;
+    text-align: center;
+    color: black;
+    font-size: 25px;
+}
+
+.inactive-tab {
     background-color: wheat;
     border: 2px solid black;
     text-align: center;
@@ -64,7 +72,7 @@ p {
     font-size: 25px;
 }
 
-.nav-bar:hover {
+.inactive-tab:hover {
     background-color: darkgoldenrod;
     cursor: pointer;
 }
