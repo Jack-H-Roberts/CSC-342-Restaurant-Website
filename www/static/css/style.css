@@ -83,7 +83,6 @@ p {
 
 #main {
     position: relative;
-    padding-bottom: 3rem; /* height of footer */
 }
 
 #content {
@@ -97,7 +96,7 @@ p {
     background-color: brown;
     border: 5px dotted white;
     border-radius: 15px;
-    min-height: 550px;
+    min-height: 700px;
 }
 
 #search-bar {
@@ -113,8 +112,9 @@ p {
 }
 
 #page {
-    position: relative;
     min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
 }
 
 #header {
@@ -123,8 +123,6 @@ p {
 
 #footer {
     background-color: darkgreen;
-    position: absolute;
-    bottom: 0;
     width: 100%;
     height: 3rem;
 }
