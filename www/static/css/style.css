@@ -7,7 +7,7 @@ body {
     height: 100%;
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #bad8b6;
+    background-color: #e1eacd
     display: flex;
     flex-direction: column;
 }
@@ -34,8 +34,8 @@ h1, p {
 }
 
 .ourphotos {
-    border-color: #61b390;
-    margin: 100px;
+    border-color: black; 
+    margin: 100px, 100px, 100px, 100px;
 }
 
 .name {
@@ -52,28 +52,27 @@ h1, p {
 
 #nav-bar-container {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: 20% 20% 20% 20% 20%;
 }
 
 .active-tab {
-    background-color: #61b390; 
-    border: 2px solid #01352c;
+    background-color: darkgoldenrod;
+    border: 2px solid black;
     text-align: center;
-    color: ivory;
+    color: black;
     font-size: 25px;
 }
 
 .inactive-tab {
-    background-color: #e1eacd; 
-    border: 2px solid #01352c; 
+    background-color: wheat;
+    border: 2px solid black;
     text-align: center;
-    color: #01352c; 
+    color: black;
     font-size: 25px;
 }
 
 .inactive-tab:hover {
-    background-color: #61b390; 
-    color: ivory; 
+    background-color: darkgoldenrod;
     cursor: pointer;
 }
 
@@ -93,8 +92,8 @@ h1, p {
 }
 
 .content-item {
-    background-color: #e1eacd; 
-    border: 5px dotted #01352c;
+    background-color: brown;
+    border: 5px dotted white;
     border-radius: 15px;
     min-height: 700px;
 }
@@ -109,7 +108,6 @@ h1, p {
     font-size: 16px;
     padding: 5px;
     border-radius: 10px;
-    border: 1px solid #01352c; 
 }
 
 #page {
@@ -119,15 +117,15 @@ h1, p {
 }
 
 #header {
-    background-color: #01352c; 
+    background-color: darkgreen;
 }
 
 #footer {
-    background-color: #01352c; 
+    background-color: darkgreen;
     width: 100%;
     height: 3rem;
 }
 
 .faq {
-    color: ivory;
+    color: ivory
 }
