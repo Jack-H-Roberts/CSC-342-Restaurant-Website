@@ -71,7 +71,10 @@ p {
 
 .active-tab {
     background-color: darkgoldenrod;
-    border: 2px solid black;
+    border-top: 2px solid black;
+    border-right: 2px solid black;
+    border-bottom: 2px solid black;
+    border-left: none;
     text-align: center;
     color: black;
     font-size: 25px;
@@ -79,10 +82,17 @@ p {
 
 .inactive-tab {
     background-color: wheat;
-    border: 2px solid black;
+    border-top: 2px solid black;
+    border-right: 2px solid black;
+    border-bottom: 2px solid black;
+    border-left: none;
     text-align: center;
     color: black;
     font-size: 25px;
+}
+
+#home {
+    border-left: 2px solid black;
 }
 
 .inactive-tab:hover {
