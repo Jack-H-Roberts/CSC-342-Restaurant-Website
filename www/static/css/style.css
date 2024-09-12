@@ -1,31 +1,46 @@
+:root{
+    --background: #282a36;
+    --headfoot-background: #191a21;
+    --foreground: #3a3c4e;
+    --text: #f8f8f2;
+    --accent: #bd93f9;
+}
+
 html {
     height: 100%;
     margin: 0px;
+    scrollbar-color: var(--foreground) var(--headfoot-background); /* Firefox specific scrollbar */
+    scrollbar-width: thin; /* Firefox specific scrollbar */
 }
+
+/* ChatGPT assist for scrollbar changes -Jack 9/12/24 */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--headfoot-background);
+}
+  
+::-webkit-scrollbar-thumb {
+    background-color: var(--foreground);
+    border-radius: 10px;
+    border: 3px solid var(--headfoot-background);
+}
+/* ChatGPT assist for scrollbar changes -Jack 9/12/24 */
 
 body {
     height: 100%;
     margin: 0px;
     font-family: Arial, sans-serif;
-    background-color: olivedrab;
+    color: var(--text);
+    background-color: var(--background);
     display: flex;
     flex-direction: column;
 }
 
-h1 {
-    color: ivory;
-}
-
-p {
-    color: ivory;
-}
-
 .true-title {
     text-align: center;
-}
-
-.names {
-    color: ivory;
 }
 
 #banner-container {
@@ -63,40 +78,43 @@ p {
 #nav-bar-container {
     display: grid;
     grid-template-columns: 20% 20% 20% 20% 20%;
+    box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.4);
 }
 
 #nav-bar-container a {
     text-decoration: none;
 }
 
+a {
+    color: var(--text);
+}
+  
+a:visited {
+    color: var(--text);
+}
+
 .active-tab {
-    background-color: darkgoldenrod;
-    border-top: 2px solid black;
-    border-right: 2px solid black;
-    border-bottom: 2px solid black;
-    border-left: none;
+    background-color: var(--headfoot-background);
+    border-right: 1px solid var(--foreground);
     text-align: center;
-    color: black;
     font-size: 25px;
+    color: var(--accent)
 }
 
 .inactive-tab {
-    background-color: wheat;
-    border-top: 2px solid black;
-    border-right: 2px solid black;
-    border-bottom: 2px solid black;
-    border-left: none;
+    background-color: var(--background);
+    border-right: 1px solid var(--foreground);
     text-align: center;
-    color: black;
     font-size: 25px;
 }
 
-#home {
-    border-left: 2px solid black;
+#contact {
+    border-right: none;
 }
 
 .inactive-tab:hover {
-    background-color: darkgoldenrod;
+    background-color: var(--headfoot-background);
+    color: var(--accent);
     cursor: pointer;
 }
 
@@ -111,28 +129,48 @@ p {
     display: grid;
     grid-template-columns: 1fr 3fr 1fr;
     gap: 5%;
-    padding: 50px 20px 20px 20px;
+    padding: 80px 20px 20px 20px;
     flex-grow: 1;
     position: relative;
 }
 
 .content-item {
-    background-color: brown;
-    border: 5px dotted white;
-    border-radius: 15px;
+    background-color: var(--foreground);
+    border-radius: 5px;
 }
 
+/* ChatGPT assist for search bar changes -Jack 9/12/24 */
 #search-bar {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
     position: absolute;
     top: 10px;
     right: 20px;
+    z-index: 1000;
+}
+  
+/* Search input */
+#search-bar input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    background-color: #2e2f38;
+    color: var(--text);
+    border: 1px solid var(--foreground);
+    border-radius: 5px;
+    font-size: 16px;/
 }
 
-#search-bar input {
-    font-size: 16px;
-    padding: 5px;
-    border-radius: 10px;
+#search-bar input[type="text"]::placeholder {
+    color: #6272a4;
 }
+
+#search-bar input[type="text"]:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 5px rgba(189, 147, 249, 0.3);
+}
+/* ChatGPT assist for search bar changes -Jack 9/12/24 */
 
 #page {
     min-height: 120vh;
@@ -141,15 +179,11 @@ p {
 }
 
 #header {
-    background-color: darkgreen;
+    background-color: var(--headfoot-background);
 }
 
 #footer {
-    background-color: darkgreen;
+    background-color: var(--headfoot-background);
     width: 100%;
     height: 3rem;
-}
-
-.faq {
-    color: ivory
 }
