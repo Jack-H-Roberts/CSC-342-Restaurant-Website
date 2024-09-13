@@ -52,7 +52,6 @@ body {
     position: absolute;
     top: 10px;
     left: 10px;
-    color: var(--text);
     z-index: 1000;
     font-weight: bold;
     background-color: var(--foreground-transparent);
@@ -195,19 +194,25 @@ a {
     padding: 50px 0;
 }
 
-.name {
-    margin-top: 10px;
-    font-size: 24px;
-}
-
-.member-title {
-    margin-top: -10px;
-    font-size: 16px;
-}
-
 .headshot {
     width: 200px;
     height: 200px;
     box-shadow: 0 0 25px var(--shadow);
     border-radius: 50%;
+}
+
+.name {
+    margin-top: 10px;
+    font-size: 28px;
+}
+
+.member-title {
+    margin-top: -20px;
+    font-size: 20px;
+}
+
+.member-description {
+    margin-top: -10px;
+    font-size: 16px;
+    max-width: 300px;
 }
