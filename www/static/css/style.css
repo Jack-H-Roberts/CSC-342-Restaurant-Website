@@ -129,3 +129,24 @@ h1, p {
 .faq {
     color: ivory
 }
+
+.aboutimgrow{
+    display: flex;
+    justify-content: space-evenly; 
+}
+
+.abouth1row{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.aboutprow{
+    display: flex;
+    justify-content: space-evenly; 
+}
+
+/*for phone users*/
+@media screen and (max-width:600px){
+
+    
+}
