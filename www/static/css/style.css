@@ -1,16 +1,16 @@
 :root{
-    --background: #282a36;
-    --dark-background: #191a21;
-    --border: #3a3c4e;
-    --foreground-transparent: rgba(58, 60, 78, 0.8);
-    --text: #f8f8f2;
-    --accent: #bd93f9;
-    --shadow: rgba(18, 0, 44, 0.4);
+    --background: #bad8b6;
+    --alt-background: #e1eacd;
+    --border: #01352c;
+    --foreground-transparent: rgb(225, 234, 205, 0.8);
+    --text: #01352c;
+    --accent: #01352c;
+    --shadow: rgba(1, 19, 16, 0.4);
 }
 
-.dark-mode {
+.darkmode {
     --background: #282a36;
-    --dark-background: #191a21;
+    --alt-background: #191a21;
     --border: #3a3c4e;
     --foreground-transparent: rgba(58, 60, 78, 0.8);
     --text: #f8f8f2;
@@ -26,23 +26,26 @@
 html {
     height: 100%;
     margin: 0px;
-    scrollbar-color: var(--border) var(--dark-background); /* Firefox specific scrollbar */
+    scrollbar-color: var(--border) var(--alt-background); /* Firefox specific scrollbar */
     scrollbar-width: thin; /* Firefox specific scrollbar */
 }
 
+/* ------------------------------- */
+/* DOES NOT WORK WITH COLOR SWITCH */
+/* ------------------------------- */
 /* ChatGPT assist for scrollbar changes -Jack 9/12/24 */
 ::-webkit-scrollbar {
     width: 12px;
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--dark-background);
+    background: var(--alt-background);
 }
   
 ::-webkit-scrollbar-thumb {
     background-color: var(--border);
     border-radius: 10px;
-    border: 3px solid var(--dark-background);
+    border: 3px solid var(--alt-background);
 }
 /* ChatGPT assist for scrollbar changes -Jack 9/12/24 */
 
@@ -62,14 +65,26 @@ body {
     right: 10px;
     z-index: 1000;
     background-color: var(--foreground-transparent);
-    border-radius: 10px;
+    border-radius: 33%;
+}
+
+#color-mode img:last-child {
+    display: none;
+}
+
+.darkmode #color-mode img:first-child {
+    display: none;
+}
+
+.darkmode #color-mode img:last-child {
+    display: block;
 }
 
 #color-mode:hover {
     cursor: pointer;
 }
 
-#color-mode-icon {
+.color-mode-icon {
     display: block;
     width: 32px;
     padding: 10px;
@@ -117,7 +132,7 @@ a {
 }
 
 .active-tab {
-    background-color: var(--dark-background);
+    background-color: var(--alt-background);
     border-right: 1px solid var(--border);
     text-align: center;
     font-size: 25px;
@@ -136,7 +151,7 @@ a {
 }
 
 .inactive-tab:hover {
-    background-color: var(--dark-background);
+    background-color: var(--alt-background);
     color: var(--accent);
     cursor: pointer;
 }
@@ -171,7 +186,7 @@ a {
 #search-bar input[type="text"] {
     width: 100%;
     padding: 10px;
-    background-color: #2e2f38;
+    background-color: var(--alt-background);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -179,7 +194,7 @@ a {
 }
 
 #search-bar input[type="text"]::placeholder {
-    color: #6272a4;
+    color: var(--accent);
 }
 
 #search-bar input[type="text"]:focus {
@@ -195,8 +210,9 @@ a {
 }
 
 .filter {
-    background-color: var(--dark-background);
+    background-color: var(--alt-background);
     border: 1px solid var(--border);
+    border-bottom: none;
     padding: 10px;
 }
 
@@ -206,6 +222,7 @@ a {
 
 #bottom-filter {
     border-bottom-right-radius: 10px;
+    border-bottom: 1px solid var(--border);
 }
 
 .filter:hover {
@@ -219,8 +236,9 @@ a {
 }
 
 .feed-item {
-    background-color: var(--dark-background);
+    background-color: var(--alt-background);
     border: 1px solid var(--border);
+    border-bottom: none;
     display: grid;
     grid-template-columns: 2fr 1fr;
 }
@@ -233,6 +251,7 @@ a {
 #bottom-feed {
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
+    border-bottom: 1px solid var(--border);
 }
 
 .feed-text {
@@ -247,7 +266,7 @@ a {
 
 #right-section {
     /*
-    background-color: var(--dark-background);
+    background-color: var(--alt-background);
     border: 1px solid var(--border);
     box-shadow: 0 0 25px var(--shadow);
     border-top-left-radius: 10px;
@@ -264,11 +283,11 @@ a {
 }
 
 #header {
-    background-color: var(--dark-background);
+    background-color: var(--alt-background);
 }
 
 #footer {
-    background-color: var(--dark-background);
+    background-color: var(--alt-background);
     width: 100%;
     height: 3rem;
 }
