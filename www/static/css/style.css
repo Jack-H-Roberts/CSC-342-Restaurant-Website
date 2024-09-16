@@ -243,7 +243,6 @@ a {
 /* THIS WIDTH WILL NOT WORK LONG-TERM */
 .feed-picture {
     width: 99%;
-    border-left: 1px solid var(--border);
 }
 
 #right-section {
