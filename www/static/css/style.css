@@ -2,7 +2,17 @@
     --background: #282a36;
     --dark-background: #191a21;
     --border: #3a3c4e;
-    --foreground-transparent: rgba(58, 60, 78, 0.7);
+    --foreground-transparent: rgba(58, 60, 78, 0.8);
+    --text: #f8f8f2;
+    --accent: #bd93f9;
+    --shadow: rgba(18, 0, 44, 0.4);
+}
+
+.dark-mode {
+    --background: #282a36;
+    --dark-background: #191a21;
+    --border: #3a3c4e;
+    --foreground-transparent: rgba(58, 60, 78, 0.8);
     --text: #f8f8f2;
     --accent: #bd93f9;
     --shadow: rgba(18, 0, 44, 0.4);
@@ -44,6 +54,25 @@ body {
     background-color: var(--background);
     display: flex;
     flex-direction: column;
+}
+
+#color-mode {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    background-color: var(--foreground-transparent);
+    border-radius: 10px;
+}
+
+#color-mode:hover {
+    cursor: pointer;
+}
+
+#color-mode-icon {
+    display: block;
+    width: 32px;
+    padding: 10px;
 }
 
 #logo {
@@ -161,8 +190,8 @@ a {
 /* ChatGPT assist for search bar changes -Jack 9/12/24 */
 
 #filters {
-    background-color: var(--background);
     box-shadow: 0 0 25px var(--shadow);
+    border-radius: 10px;
 }
 
 .filter {
