@@ -56,7 +56,7 @@ body {
     font-weight: bold;
     background-color: var(--foreground-transparent);
     padding: 0px 10px;
-    border-radius: 5px;
+    border-radius: 10px;
 }
 
 #banner-container {
@@ -128,11 +128,6 @@ a {
     position: relative;
 }
 
-.content-item {
-    background-color: var(--border);
-    border-radius: 5px;
-}
-
 /* ChatGPT assist for search bar changes -Jack 9/12/24 */
 #search-bar {
     width: 100%;
@@ -150,7 +145,7 @@ a {
     background-color: #2e2f38;
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 5px;
+    border-radius: 10px;
     font-size: 16px;/
 }
 
@@ -167,12 +162,12 @@ a {
 
 #filters {
     background-color: var(--background);
+    box-shadow: 0 0 25px var(--shadow);
 }
 
 .filter {
     background-color: var(--dark-background);
     border: 1px solid var(--border);
-    box-shadow: 0 0 25px var(--shadow);
     padding: 10px;
 }
 
@@ -188,9 +183,50 @@ a {
     cursor: pointer;
 }
 
-#feed-item {
+#feed-container {
+    background-color: var(--background);
+    box-shadow: 0 0 25px var(--shadow);
+    border-radius: 10px;
+}
+
+.feed-item {
+    background-color: var(--dark-background);
+    border: 1px solid var(--border);
     display: grid;
     grid-template-columns: 2fr 1fr;
+}
+
+#top-feed {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+#bottom-feed {
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.feed-text {
+    padding: 10px;
+    font-size: 20px;
+}
+
+/* THIS WIDTH WILL NOT WORK LONG-TERM */
+.feed-picture {
+    width: 99%;
+    border-left: 1px solid var(--border);
+}
+
+#right-section {
+    /*
+    background-color: var(--dark-background);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 25px var(--shadow);
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    padding: 10px;
+    */
+    background-color: transparent;
 }
 
 #page {
@@ -226,7 +262,7 @@ a {
     width: 200px;
     height: 200px;
     box-shadow: 0 0 25px var(--shadow);
-    border-radius: 50%;
+    border-radius: 25%;
 }
 
 .name {
