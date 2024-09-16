@@ -229,8 +229,7 @@ a {
     cursor: pointer;
 }
 
-#feed-container {
-    background-color: var(--background);
+#feed {
     box-shadow: 0 0 25px var(--shadow);
     border-radius: 10px;
 }
