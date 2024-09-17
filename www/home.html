@@ -4,7 +4,8 @@
     <title>Taste of Greenville</title>
     <link rel="icon" type="image/x-icon" href="static/img/icons/Favicon.png">
     <link rel="stylesheet" type="text/css" href="static/css/style.css"/>
-    <script type="text/javascript" src="static/js/darkmode.js" async></script>
+    <script type="text/javascript" src="static/js/darkmode.js" defer></script>
+    <script type="text/javascript" src="static/js/filters.js" defer></script>
 </head>
 <body>
     <div id="page">
@@ -55,27 +56,27 @@
             <div id="content">
                 <div id="filters-container">
                     <div id="filters" class="content-item">
-                        <div class="filter top-filter" id="type-filter">
+                        <div class="filter top-filter">
                             <h3>Service Type</h3>
-                            <label><input type="checkbox" checked>All</label>
-                            <label><input type="checkbox">Dine-in</label>
-                            <label><input type="checkbox">Takeout</label>
-                            <label><input type="checkbox">Delivery</label>
+                            <label><input type="checkbox" class="all-checkbox" checked>All</label>
+                            <label><input type="checkbox" class="filter-checkbox">Dine-in</label>
+                            <label><input type="checkbox" class="filter-checkbox">Takeout</label>
+                            <label><input type="checkbox" class="filter-checkbox">Delivery</label>
                         </div>
-
-                        <div class="filter" id="cuisine-filter">
+                
+                        <div class="filter">
                             <h3>Cuisine</h3>
-                            <label><input type="checkbox" checked>All</label>
-                            <label><input type="checkbox">Chinese</label>
-                            <label><input type="checkbox">Mexican</label>
-                            <label><input type="checkbox">Italian</label>
+                            <label><input type="checkbox" class="all-checkbox" checked>All</label>
+                            <label><input type="checkbox" class="filter-checkbox">Chinese</label>
+                            <label><input type="checkbox" class="filter-checkbox">Mexican</label>
+                            <label><input type="checkbox" class="filter-checkbox">Italian</label>
                             <div class="show-more">Show more</div>
                         </div>
-
+                
                         <div class="filter" id="price-filter">
-
+                            price filter
                         </div>
-
+                
                         <div class="filter bottom-filter">filter</div>
                     </div>
                 </div>
