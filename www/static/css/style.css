@@ -4,7 +4,7 @@
     --border: #01352c;
     --foreground-transparent: rgb(225, 234, 205, 0.8);
     --text: #01352c;
-    --accent: #3b0d7c;
+    --accent: #ff6f61;
     --shadow: rgba(1, 19, 16, 0.4);
 }
 
@@ -20,9 +20,6 @@ html {
     scrollbar-width: thin; /* Firefox specific scrollbar */
 }
 
-/* ------------------------------- */
-/* DOES NOT WORK WITH COLOR SWITCH */
-/* ------------------------------- */
 /* ChatGPT assist for scrollbar changes -Jack 9/12/24 */
 ::-webkit-scrollbar {
     width: 12px;
@@ -215,14 +212,62 @@ a {
     border-bottom: 1px solid var(--border);
 }
 
-.filter:hover {
+#type-filter {
+    display: grid;
+    grid-template-rows: 2fr 1fr 1fr 1fr 1fr;
+}
+
+#cuisine-filter {
+    display: grid;
+    grid-template-rows: 2fr 1fr 1fr 1fr 1fr;
+}
+
+/* ChatGPT assist for checkbox styling -Jack 9/17/24 */
+label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
     cursor: pointer;
 }
 
-#type-filter {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    margin-right: 10px;
+    outline: none;
+    cursor: pointer;
+    position: relative;
 }
+
+input[type="checkbox"]:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+label:hover input[type="checkbox"],
+input[type="checkbox"]:hover {
+    border-color: var(--accent);
+}
+
+label:hover {
+    color: var(--accent);
+}
+
+input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 4px;
+    height: 8px;
+    border: solid var(--background);
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+/* ChatGPT assist for checkbox styling -Jack 9/17/24 */
 
 #feed {
     box-shadow: 0 0 25px var(--shadow);

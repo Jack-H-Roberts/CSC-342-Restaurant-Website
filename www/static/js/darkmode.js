@@ -27,7 +27,7 @@ const setCSSVariables = (theme) => {
         document.documentElement.style.setProperty('--border', '#01352c');
         document.documentElement.style.setProperty('--foreground-transparent', 'rgba(225, 234, 205, 0.8)');
         document.documentElement.style.setProperty('--text', '#01352c');
-        document.documentElement.style.setProperty('--accent', '#3b0d7c');
+        document.documentElement.style.setProperty('--accent', '#ff6f61');
         document.documentElement.style.setProperty('--shadow', 'rgba(1, 19, 16, 0.4)');
     }
 };
