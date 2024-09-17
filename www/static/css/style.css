@@ -326,3 +326,7 @@ a {
     font-size: 16px;
     max-width: 300px;
 }
+
+@media (width: 300px) {
+    
+}
