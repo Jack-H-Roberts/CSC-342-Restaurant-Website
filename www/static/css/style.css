@@ -161,6 +161,10 @@ a {
     flex-direction: column;
     position: relative;
     min-height: auto;
+    padding-top: 25px;
+    padding-right: 25px;
+    padding-bottom: 25px;
+    padding-left: 25px;
 }
 
 #content {
@@ -326,3 +330,4 @@ a {
     font-size: 16px;
     max-width: 300px;
 }
+
