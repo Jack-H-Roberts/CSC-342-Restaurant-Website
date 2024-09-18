@@ -1,3 +1,18 @@
+/*
+    This code was entirely created by ChatGPT. The
+    functionality was inspired by the filters on
+    pcpartpicker.com. Functionality:
+
+    1. The "All" filter is selected by default.
+    2. The "All" filter cannot be unchecked.
+    3. If some other filter is checked, the "All" filter is unchecked.
+    4. If some other filter is unchecked, and no other filter is checked, 
+        the "All" filter is checked.
+    5. If the "All" filter is checked, all other filters are unchecked.
+
+    -Jack 9/18/24
+*/
+
 function handleAllCheckboxChange(allCheckbox, filterCheckboxes) {
     if (allCheckbox.checked) {
         filterCheckboxes.forEach(cb => cb.checked = false);
