@@ -464,7 +464,6 @@ input[type="checkbox"]:checked::after {
 }
 
 @media (max-width: 768px) {
-
     .toggle-button {
         display: flex;
         position: absolute;
@@ -487,14 +486,12 @@ input[type="checkbox"]:checked::after {
     #nav-bar-container.active {
         max-height: 300px;
     }
-    
 }
-
 
 h1 {
     border-radius: 25px;
-    background: #97b394;
+    background: var(--alt-background);
     width: 600px;
     height: 40px;
-    box-shadow: 2px 5px;
+    box-shadow: 2px 5px var(--border);
 }
