@@ -82,30 +82,57 @@ DARKMODE
 /*
 FILTER
 */
-#filters {
-    box-shadow: 0 0 25px var(--shadow);
-    border-radius: 10px;
+.filter-container {
+    width: 300px;
+    padding: 20px;
 }
 
-.filter {
-    background-color: var(--alt-background);
-    border: 1px solid var(--border);
-    border-bottom: none;
+.filter-title {
+    font-size: 30px;
+    font-weight: bold;
+    border: 1.5px solid black;  
+    padding: 15px;
+    background-color: var(--foreground-transparent);
+}
+
+/* Styling the filter sections */
+.filter-section {
+    border: 1.5px solid black;  
     padding: 10px;
+    background-color: var(--foreground-transparent);
+
 }
 
-#top-filter {
-    border-top-right-radius: 10px;
-}
-
-#bottom-filter {
-    border-bottom-right-radius: 10px;
-    border-bottom: 1px solid var(--border);
-}
-
-.filter:hover {
+.filter-section h3 {
     cursor: pointer;
-    background-color:red;
+    margin: 0;
+    font-size: 20px;
+}
+
+/* Hide the filter content initially */
+.filter-content {
+    display: none;
+    margin-top: 10px;
+}
+
+.filter-content label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.filter-button {
+    display: block;
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.filter-button:hover {
+    background-color: #45a049;
 }
 
 /************************************/

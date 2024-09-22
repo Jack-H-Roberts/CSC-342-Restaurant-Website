@@ -5,6 +5,7 @@
     <link rel="icon" type="image/x-icon" href="static/img/icons/Favicon.png">
     <link rel="stylesheet" type="text/css" href="static/css/style.css"/>
     <script type="text/javascript" src="static/js/darkmode.js" async></script>
+    <script src="static/js/filter.js"></script>
 </head>
 <body>
     <div id="page">
@@ -58,17 +59,40 @@
             </div>
 
             <div id="content">
-                <div id="filters-container">
-                    <li><a class="filter" href="#">food type</a></li>
-                    <li><a class="filter" href="#">cost</a></li>
-                    <li><a class="filter" href="#">type of restaurant</a></li>
-                    <li><a class="filter" href="#">ratings</a></li>
-                    <!-- <div id="filters" class="content-item">
-                        <div class="filter" id="top-filter">filter</div>
-                        <div class="filter">filter</div>
-                        <div class="filter">filter</div>
-                        <div class="filter"id="bottom-filter">filter</div>
-                    </div> -->
+                 <!-- Filter code generate idea from ChatGPT -->
+                <div class="filter-container">
+                    <div class="filter-title">Filters</div>
+            
+                    <div class="filter-section">
+                        <h3 onclick="toggleFilter(this)">Food Type</h3>
+                        <div class="filter-content">
+                            <label><input type="checkbox" name="foodType" value="Pizza"> Pizza</label>
+                            <label><input type="checkbox" name="foodType" value="BBQ"> BBQ</label>
+                            <label><input type="checkbox" name="foodType" value="Burgers"> Burgers</label>
+                            <label><input type="checkbox" name="foodType" value="Pancakes"> Pancakes</label>
+                        </div>
+                    </div>
+            
+                    <div class="filter-section">
+                        <h3 onclick="toggleFilter(this)">Ambiance</h3>
+                        <div class="filter-content">
+                            <label><input type="checkbox" name="ambiance" value="Casual"> Casual</label>
+                            <label><input type="checkbox" name="ambiance" value="Fast Food"> Fast Food</label>
+                            <label><input type="checkbox" name="ambiance" value="Fine Dining"> Fine Dining</label>
+                            <label><input type="checkbox" name="ambiance" value="Semi-Casual"> Semi-Casual</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3 onclick="toggleFilter(this)">Price Range</h3>
+                        <div class="filter-content">
+                            <label><input type="checkbox" name="price" value="0-15"> $0 - $15</label>
+                            <label><input type="checkbox" name="price" value="16-30"> $16 - $30</label>
+                            <label><input type="checkbox" name="price" value="31-45"> $31 - $45</label>
+                            <label><input type="checkbox" name="price" value="45+"> $45+</label>
+                        </div>
+                    </div>
+            
                 </div>
 
                 <div id="feed-container" class="content-item">
