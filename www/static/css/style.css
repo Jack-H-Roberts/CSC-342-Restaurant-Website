@@ -425,6 +425,26 @@ ChatGPT assist for search bar changes -Jack 9/12/24
     
 }
 
+/*Lists for about me*/
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+ul li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+
+ul li:before {
+    content: "-";
+    position: absolute;
+    left: 0;
+    color: var(--text);
+    font-size: 18px;
+}
+
 h1 {
     border-radius: 25px;
     background: #97b394;
