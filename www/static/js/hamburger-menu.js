@@ -1,9 +1,9 @@
 // This is code inspired from both this YouTube video https://www.youtube.com/watch?v=At4B7A4GOPg
 // and Anthropic's Claude-3.5-Sonnet.
 
-// const toggleButton = document.getElementsByClassName('toggle-button')[0]
-// const navbarLinks = document.getElementsByClassName('navbar-links')[0]
+const toggleButton = document.getElementsByClassName("toggle-button")[0];
+const navBarLinks = document.querySelectorAll(".nav-bar-container a");
 
-// toggleButton.addEventListener('click', () => {
-//     navbarLinks.classList.toggle('active')
-// // })
+toggleButton.addEventListener('click', () => {
+    navBarLinks.classList.toggle('active')
+})

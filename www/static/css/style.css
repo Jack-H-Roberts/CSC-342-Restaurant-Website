@@ -405,51 +405,45 @@ ChatGPT assist for search bar changes -Jack 9/12/24
 .toggle-button {
     display: none;
     flex-direction: column;
-    justify-content: space-around;
-    width: 30px;
-    height: 25px;
-    background: transparent;
-    border: none;
     cursor: pointer;
-    padding: 0;
-    z-index: 10;
+    top: 270px;
+    right: 20px;
+    position: absolute;
 }
 
 .toggle-button .bar {
-    width: 30px;
+    display: none;
+    width: 25px;
     height: 3px;
-    background: var(--text);
-    border-radius: 10px;
-    transition: all 0.3s linear;
-    position: relative;
-    transform-origin: 1px;
+    background-color: white;
+    margin: 4px 0;
 }
-
 @media (max-width: 768px) {
 
+    /* Show the hamburger menu icon */
     .toggle-button {
         display: flex;
-        position: absolute;
-        top: 10px;
-        right: 20px;
     }
 
+    .toggle-button .bar{
+        display: flex;
+    }
+
+    /* Initially hide the nav bar */
     #nav-bar-container {
         flex-direction: column;
-        align-items: center;
-        position: absolute;
-        top: 60px;
-        right: 0;
-        background-color: var(--background);
-        width: 100%;
-        max-height: 0;
-        overflow: hidden;
+        align-items: start;
     }
 
-    #nav-bar-container.active {
-        max-height: 300px;
+    #nav-bar-container a {
+        display: none;
+        width: 100%;
+        flex-direction: column;
     }
-    
+
+    #nav-bar-container a.active {
+        display: flex;
+    }
 }
 
 /*Lists for about me*/
