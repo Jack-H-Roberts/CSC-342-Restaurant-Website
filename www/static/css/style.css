@@ -95,22 +95,15 @@ DARKMODE
 /*
 FILTER
 */
-.filter-container {
-    width: 300px;
-    padding: 20px;
+#filters {
+    box-shadow: 0 0 25px var(--shadow);
+    border-radius: 10px;
 }
 
-.filter-title {
-    font-size: 30px;
-    font-weight: bold;
-    border: 1.5px solid black;  
-    padding: 15px;
-    background-color: var(--foreground-transparent);
-}
-
-/* Styling the filter sections */
-.filter-section {
-    border: 1.5px solid black;  
+.filter {
+    background-color: var(--alt-background);
+    border: 1px solid var(--border);
+    border-bottom: none;
     padding: 10px;
     position: relative;
 }
@@ -264,7 +257,7 @@ NAV BAR
 }
 
 #logo {
-    font-family: 'AnyK';
+    font-family: 'Anyk';
     font-size: 24px;
     position: absolute;
     top: 10px;
@@ -562,40 +555,41 @@ input[type="checkbox"]:checked::after {
 .toggle-button {
     display: none;
     flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
     cursor: pointer;
-    top: 270px;
-    right: 20px;
-    position: absolute;
+    padding: 0;
+    z-index: 10;
 }
 
 .toggle-button .bar {
-    display: none;
-    width: 25px;
+    width: 30px;
     height: 3px;
-    background-color: white;
-    margin: 4px 0;
+    background: var(--text);
+    border-radius: 10px;
+    transition: all 0.3s linear;
+    position: relative;
+    transform-origin: 1px;
 }
+
 @media (max-width: 768px) {
     .toggle-button {
         display: flex;
+        position: absolute;
+        top: 10px;
+        right: 20px;
     }
 
-    .toggle-button .bar{
-        display: flex;
-    }
-
-    /* Initially hide the nav bar */
     #nav-bar-container {
         flex-direction: column;
-        align-items: start;
-    }
-
-    #nav-bar-container a {
-        display: none;
-    }
-
-    nav-bar-container a:hover {
-        display: flex;
+        align-items: center;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background-color: var(--background);
         width: 100%;
         max-height: 0;
         overflow: hidden;
