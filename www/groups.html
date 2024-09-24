@@ -35,16 +35,18 @@
             }
         }
 
-            function grab_objects() {
-                for (let i = 0; i < csc342groups().length(); i++) {
-                let obj = csc342groups[i];
+            async function grab_objects(groupId) {
+                const groups = await dropdown()
+                // const groupData = groups(groupId)
 
-                console.log(obj.i);
+                for (groupId.value in groups) {
+                    console.log("Group" + groupId + "Members:")
+                }
             }
-        }
+        
 
 
-            dropdown();
+            // dropdown();
         </script>
     </body>
 
