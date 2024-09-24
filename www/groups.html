@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Lab #4 Page</title>
+    </head>
+
+    <body>
+        <h1>CSC 342 Groups</h1>
+
+            <select name="menu" id="drop-menu">
+                <option value="1">Select a group:</option>
+                <option value="2">Placeholder1</option>
+                <option value="3">Placeholder2</option>
+                <option value="4">Placeholder3</option>
+                <option value="5">Placeholder4</option>
+                <option value="6">Placeholder5</option>
+                <option value="7">Placeholder6</option>
+            </select>
+
+        <script>
+            async function dropdown() {
+                const url = "http://127.0.0.1:5000/csc342groups";
+            
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error ('Reponse status: $(response.status)');
+                }
+                const json = await response.json();
+                console.log(json);
+            }
+
+            catch(error) {
+                console.error(error.message);
+            }
+        }
+
+            function grab_objects() {
+                for (let i = 0; i < csc342groups().length(); i++) {
+                let obj = csc342groups[i];
+
+                console.log(obj.i);
+            }
+        }
+
+
+            dropdown();
+        </script>
+    </body>
+
+
+</html>
