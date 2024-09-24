@@ -579,7 +579,7 @@ input[type="checkbox"]:checked::after {
 #temp-map {
     max-width: 50%;
     height: auto;
-    border: 5px solid var(--footer-background);
+    border: 5px solid var(--accent);
     border-radius: 25px;
     box-shadow: 0 0 25px var(--shadow);
     align-self: center;
