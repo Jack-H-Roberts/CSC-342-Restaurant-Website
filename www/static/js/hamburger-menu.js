@@ -2,8 +2,10 @@
 // and Anthropic's Claude-3.5-Sonnet.
 
 const toggleButton = document.getElementsByClassName("toggle-button")[0];
-const navBarLinks = document.querySelectorAll(".nav-bar-container a");
+const navBarLinks = document.querySelectorAll("#nav-bar-container a");
 
 toggleButton.addEventListener('click', () => {
-    navBarLinks.classList.toggle('active')
-})
+    navBarLinks.forEach(link => {
+        navBarLinks.classList.toggle('active')
+    });
+});

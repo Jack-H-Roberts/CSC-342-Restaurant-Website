@@ -437,12 +437,16 @@ ChatGPT assist for search bar changes -Jack 9/12/24
 
     #nav-bar-container a {
         display: none;
-        width: 100%;
-        flex-direction: column;
     }
 
-    #nav-bar-container a.active {
+    /* #nav-bar-container a:hover {
         display: flex;
+        width: 100%;
+        flex-direction: column;
+    } */
+
+    #nav-bar-container a.active {
+        display: block;
     }
 }
 
