@@ -103,6 +103,7 @@ FILTER
 .filter {
     background-color: var(--alt-background);
     border: 1px solid var(--border);
+    border-left: 0px;
     border-bottom: none;
     padding: 10px;
     position: relative;
