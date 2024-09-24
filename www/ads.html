@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Taste of Greenville</title>
+    <title>Greenville Spotlight</title>
     <link rel="icon" type="image/x-icon" href="static/img/icons/Favicon.png">
     <link rel="stylesheet" type="text/css" href="static/css/style.css"/>
-    <script type="text/javascript" src="static/js/darkmode.js" async></script>
+    <script type="text/javascript" src="static/js/darkmode.js" defer></script>
+    <script type="text/javascript" src="hamburger-menu.js" defer></script>
 </head>
 <body>
     <div id="page">
         <div id="header">
             <div id="logo">
                 <a href="home.html">
-                    <p><u>(Taste of Greenville)</u></p>
+                    <p><u>(Greenville Spotlight)</u></p>
                 </a>
             </div>
             
@@ -52,9 +53,31 @@
         </div>
 
         <div id="footer">
-            <p>
-                footer
-            </p>
+            <div id="footer-links">
+                <div></div> <!-- spacing div do not delete -->
+                
+                <div class="links-container">
+                    <div class="footer-title">Navigation</div>
+                    <div class="footer-link"><a href="home.html">Home</a></div>
+                    <div class="footer-link"><a href="map.html">Map</a></div>
+                    <div class="footer-link"><a href="ads.html">Ads</a></div>
+                    <div class="footer-link"><a href="info.html">Info</a></div>
+                    <div class="footer-link"><a href="contact.html">Contact</a></div>
+                </div>
+
+                <div class="links-container">
+                    <div class="footer-title">Information</div> 
+                    <div class="footer-link"><a href="info.html#privacy-policy">Privacy Policy</a></div>
+                    <div class="footer-link"><a href="contact.html">Email</a></div>
+                    <div class="footer-link"><a href="https://github.com/ELJ5/CSC-342-Restaurant-Website">Github Repository</a></div>
+                </div>
+
+                <div></div> <!-- spacing div do not delete -->
+            </div>
+
+            <center>
+                <div id="copy-right">&copy;2024 Greenville Spotlight. All Rights Reserved.</div>
+            </center>
         </div>
     </div>
 </body>

@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Taste of Greenville</title>
+    <title>Greenville Spotlight</title>
     <link rel="icon" type="image/x-icon" href="static/img/icons/Favicon.png">
     <link rel="stylesheet" type="text/css" href="static/css/style.css"/>
-    <script type="text/javascript" src="static/js/darkmode.js" async></script>
+    <script type="text/javascript" src="static/js/darkmode.js" defer></script>
+    <script type="text/javascript" src="hamburger-menu.js" defer></script>
 </head>
 <body>
     <div id="page">
         <div id="header">
             <div id="logo">
                 <a href="home.html">
-                    <p><u>(Taste of Greenville)</u></p>
+                    <p><u>(Greenville Spotlight)</u></p>
                 </a>
             </div>
 
@@ -101,7 +102,8 @@
                 
                 Why did you make this?
                 We are students working on a project for our web design class. Our inspiration is <a href="https://www.matchgame.info"><u>matchgame.info</u></a>.
-                
+            </div>
+
             <div class="faq">   
                 What are the most popular restaurants in the area?
                 <ul>
@@ -109,23 +111,54 @@
                     <li>Tupelo Honey</li>
                     <li>Jianna</li>
                 </ul>
+            </div>
 
-            </div class="how-we-work">
+            <div class="faq" id="privacy-policy">
+                What is your privacy policy? How is my data handled?
 
-                How does this website work?
-                <p>Our main functions of the website is to use our navigation and selection menus to choose exactly what you would like
-                whether that be how late they open, or if they can deliver right to your door, the choice is yours! After selecting,
-                we will show you a list of fitting restaurants with all kinds of details relative to it, and a few recommendations on
-                others you might like.
+                <p>
+                    We respect your privacy. As such, our website does not collect or store any data about you, including cookies. 
+                    No personal information is tracked, saved, or shared.
                 </p>
-                
+            </div>
+
+            <div class="how-we-work">
+                How does this website work?
+                <p>
+                    Our main functions of the website is to use our navigation and selection menus to choose exactly what you would like
+                    whether that be how late they open, or if they can deliver right to your door, the choice is yours! After selecting,
+                    we will show you a list of fitting restaurants with all kinds of details relative to it, and a few recommendations on
+                    others you might like.
+                </p>
             </div>
         </div>
 
         <div id="footer">
-            <p>
-                footer
-            </p>
+            <div id="footer-links">
+                <div></div> <!-- spacing div do not delete -->
+                
+                <div class="links-container">
+                    <div class="footer-title">Navigation</div>
+                    <div class="footer-link"><a href="home.html">Home</a></div>
+                    <div class="footer-link"><a href="map.html">Map</a></div>
+                    <div class="footer-link"><a href="ads.html">Ads</a></div>
+                    <div class="footer-link"><a href="info.html">Info</a></div>
+                    <div class="footer-link"><a href="contact.html">Contact</a></div>
+                </div>
+
+                <div class="links-container">
+                    <div class="footer-title">Information</div> 
+                    <div class="footer-link"><a href="info.html#privacy-policy">Privacy Policy</a></div>
+                    <div class="footer-link"><a href="contact.html">Email</a></div>
+                    <div class="footer-link"><a href="https://github.com/ELJ5/CSC-342-Restaurant-Website">Github Repository</a></div>
+                </div>
+
+                <div></div> <!-- spacing div do not delete -->
+            </div>
+
+            <center>
+                <div id="copy-right">&copy;2024 Greenville Spotlight. All Rights Reserved.</div>
+            </center>
         </div>
     </div>
 </body>
