@@ -10,9 +10,14 @@
         the "All" filter is checked.
     5. If the "All" filter is checked, all other filters are unchecked.
 
+    6. Clicking the "-" hides the filters. "+" reveals them again.
+
+    7. Clicking the "show more" hides or reveals other options.
+
     -Jack 9/18/24
 */
 
+/* 1-5 */
 function handleAllCheckboxChange(allCheckbox, filterCheckboxes) {
     if (allCheckbox.checked) {
         filterCheckboxes.forEach(cb => cb.checked = false);
@@ -48,3 +53,39 @@ filterGroups.forEach(group => {
         updateAllCheckboxState(allCheckbox, filterCheckboxes);
     }
 });
+/* 1-5 */
+
+/* 6 */
+document.querySelectorAll('.hide-filter').forEach(toggle => {
+    toggle.addEventListener('click', function() {
+        const filterContent = this.closest('.filter').querySelector('.filter-content');     
+        filterContent.classList.toggle('collapsed');
+        
+        if (filterContent.classList.contains('collapsed')) {
+            this.textContent = '+';
+        } else {
+            this.textContent = '-';
+        }
+    });
+});
+/* 6 */
+
+/* 7 */
+document.querySelectorAll('.show-more').forEach(showMore => {
+    showMore.addEventListener('click', function() {
+        const hiddenItems = this.closest('.filter-content').querySelectorAll('.hidden');
+        hiddenItems.forEach(item => {
+            item.style.display = item.style.display === 'none' || item.style.display === '' ? 'flex' : 'none';
+        });
+
+        const dropdownArrow = this.querySelector('.dropdown-arrow');
+        dropdownArrow.classList.toggle('rotate');
+        
+        if (this.textContent.includes('Show more')) {
+            this.innerHTML = 'Show less <span class="dropdown-arrow">▲</span>';
+        } else {
+            this.innerHTML = 'Show more <span class="dropdown-arrow">▼</span>';
+        }
+    });
+});
+/* 7 */

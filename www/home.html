@@ -62,24 +62,33 @@
                 <div id="filters-container">
                     <div id="filters" class="content-item">
                         <div class="filter top-filter">
-                            <h3>Service</h3>
-                            <label><input type="checkbox" class="all-checkbox" checked>All</label>
-                            <label><input type="checkbox" class="filter-checkbox">Dine-in</label>
-                            <label><input type="checkbox" class="filter-checkbox">Takeout</label>
-                            <label><input type="checkbox" class="filter-checkbox">Delivery</label>
+                            <h2>Service <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">
+                                <label><input type="checkbox" class="all-checkbox" checked>All</label>
+                                <label><input type="checkbox" class="filter-checkbox">Dine-in</label>
+                                <label><input type="checkbox" class="filter-checkbox">Takeout</label>
+                                <label><input type="checkbox" class="filter-checkbox">Delivery</label>
+                            </div>
                         </div>
                 
                         <div class="filter">
-                            <h3>Cuisine</h3>
-                            <label><input type="checkbox" class="all-checkbox" checked>All</label>
-                            <label><input type="checkbox" class="filter-checkbox">Chinese</label>
-                            <label><input type="checkbox" class="filter-checkbox">Mexican</label>
-                            <label><input type="checkbox" class="filter-checkbox">Italian</label>
-                            <div class="show-more">Show more</div>
+                            <h2>Cuisine <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">
+                                <label><input type="checkbox" class="all-checkbox" checked>All</label>
+                                <label><input type="checkbox" class="filter-checkbox">American</label>
+                                <label><input type="checkbox" class="filter-checkbox">Chinese</label>
+                                <label class="hidden"><input type="checkbox" class="filter-checkbox">French</label>
+                                <label class="hidden"><input type="checkbox" class="filter-checkbox">Indian</label>
+                                <label class="hidden"><input type="checkbox" class="filter-checkbox">Italian</label>
+                                <label><input type="checkbox" class="filter-checkbox">Mexican</label>
+                                <label class="hidden"><input type="checkbox" class="filter-checkbox">Thai</label>
+                                <div class="show-more">Show more <span class="dropdown-arrow">▼</span></div>
+                            </div>
                         </div>
                 
                         <div class="filter" id="price-filter">
-                            price filter
+                            <h2>Price <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">price filter</div>
                         </div>
                 
                         <div class="filter bottom-filter">filter</div>

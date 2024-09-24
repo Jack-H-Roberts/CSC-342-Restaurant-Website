@@ -105,19 +105,73 @@ FILTER
     border: 1px solid var(--border);
     border-bottom: none;
     padding: 10px;
+    position: relative;
 }
 
-#top-filter {
+.top-filter {
     border-top-right-radius: 10px;
 }
 
-#bottom-filter {
+.bottom-filter {
     border-bottom-right-radius: 10px;
     border-bottom: 1px solid var(--border);
 }
 
-.filter:hover {
+h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0px;
+}
+
+.hide-filter {
     cursor: pointer;
+    font-size: 30px;
+    font-weight: bold;
+    padding: 20px;
+    user-select: none;
+}
+
+.filter-content {
+    display: block;
+    overflow: hidden;
+    max-height: 300px;
+    transition: max-height 0.3s ease-in-out;
+}
+
+.filter-content.collapsed {
+    max-height: 0;
+}
+
+#type-filter {
+    display: grid;
+    grid-template-rows: 2fr 1fr 1fr 1fr 1fr;
+}
+
+#cuisine-filter {
+    display: grid;
+    grid-template-rows: 2fr 1fr 1fr 1fr 1fr;
+}
+
+.hidden {
+    display: none;
+}
+
+.show-more {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-arrow {
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+
+.rotate {
+    transform: rotate(180deg);
 }
 
 /************************************/
@@ -264,43 +318,13 @@ ChatGPT assist for search bar changes -Jack 9/12/24
 /**************************************************/
 /* ChatGPT assist for search bar changes -Jack 9/12/24 */
 
-#filters {
-    box-shadow: 0 0 25px var(--shadow);
-    border-radius: 10px;
-}
-
-.filter {
-    background-color: var(--alt-background);
-    border: 1px solid var(--border);
-    border-bottom: none;
-    padding: 10px;
-}
-
-.top-filter {
-    border-top-right-radius: 10px;
-}
-
-.bottom-filter {
-    border-bottom-right-radius: 10px;
-    border-bottom: 1px solid var(--border);
-}
-
-#type-filter {
-    display: grid;
-    grid-template-rows: 2fr 1fr 1fr 1fr 1fr;
-}
-
-#cuisine-filter {
-    display: grid;
-    grid-template-rows: 2fr 1fr 1fr 1fr 1fr;
-}
-
 /* ChatGPT assist for checkbox styling -Jack 9/17/24 */
 label {
     display: flex;
     align-items: center;
     margin-bottom: 10px;
     cursor: pointer;
+    max-width: 120px;
 }
 
 input[type="checkbox"] {
