@@ -64,7 +64,7 @@
                 let final = `Group ${groupId}`;
 
                 //We iterate over the key, value pairings in the groups object
-                for(const [role, members] of Object.entries(groups)) {
+                for(const [role, members] of Object.entries(curr_group)) {
                     //Add the roles + respective members
                     final += `${role}:`;
                     final += `${members}:`;
