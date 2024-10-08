@@ -7,8 +7,21 @@
     <link rel="stylesheet" type="text/css" href="static/css/style.css"/>
     <script type="text/javascript" src="static/js/darkmode.js" defer></script>
     <script type="text/javascript" src="hamburger-menu.js" defer></script>
+
+    <!-- LEAFTLET CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""/>
+
+    <!-- LEAFLET JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>   
+     
 </head>
-<body>
+
+<!-- NAV-BAR & IMG -->
+<body>    
     <div id="page">
         <div id="header">
             <div id="logo">
@@ -32,7 +45,7 @@
                 </a>
 
                 <a href ="map.html">
-                    <div class="active-tab" id="map">Map</div>
+                    <div class="active-tab" id="maps">Map</div>
                 </a>
 
                 <a href ="ads.html">
@@ -49,9 +62,10 @@
             </div>
         </div>
 
-        <div id="main">
-            <img src="static/img/other/GreenvilleMap.jpg" id="temp-map"/>
-        </div>
+        <center><h1 id="about-us-title" class="interactive-map-title">Interactive Map</h1></center>
+
+        <!-- MAP DIV -->
+        <div id="map"></div>
 
         <div id="footer">
             <div id="footer-links">
@@ -81,5 +95,19 @@
             </center>
         </div>
     </div>
+    <!-- MAP JS | CREDIT: LEAFLETJS.COM -->
+    <script>
+        // COORDINATE EDITS + ZOOM
+        var map = L.map('map').setView([34.8525, 82.394167], 13);
+        
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+        
+            L.marker([34.8525, 82.394167]).addTo(map)
+                .bindPopup('A pretty CSS popup.<br> Easily customizable.')
+                .openPopup();
+    </script>
 </body>
 </html>

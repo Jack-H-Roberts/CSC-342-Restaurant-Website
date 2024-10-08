@@ -634,3 +634,15 @@ input[type="checkbox"]:checked::after {
     margin-top: 100px;
     margin-bottom: 100px;
 }
+
+/* MAP PAGE */
+.interactive-map-title {
+    text-align: center;
+}
+
+#map{
+    height: 100vh;
+    width: 95%;
+    margin: 40px;
+    align-items:center;
+}
