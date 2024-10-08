@@ -67,6 +67,17 @@
 
                 //Locate the current group so we may retrieve it's data
                 const curr_group = groups[groupId];
+                let final = "Group ${groupId}";
+
+                //We iterate over the key, value pairings in the groups object
+                for(const [role, members] of Object.entries(groups)) {
+                    //Add the roles + respective members
+                    object += "${role}:";
+                    object += "${members}:";
+                }
+
+                //Add data to the div skeleton
+                show_info.textContent = output;
 
             }
 
