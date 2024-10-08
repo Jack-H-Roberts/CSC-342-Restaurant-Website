@@ -58,21 +58,43 @@
             //
             function displayInfo(groupId) {
                 const show_info = document.getElementById("show-info");
+                show_info.innerHTML = "";
+                
+                let content;
+                let underlined;
 
-                //Locate the current group so we may retrieve it's data
-                const curr_group = groups[groupId];
-                let final = `Group ${groupId}`;
+                let group = groups[groupId];
+                for (const role in group) {
+                    let members = group[role];
 
-                //We iterate over the key, value pairings in the groups object
-                for(const [role, members] of Object.entries(curr_group)) {
-                    //Add the roles + respective members
-                    final += `${role}:`;
-                    final += `${members}:`;
+                    content = document.createElement("p");
+                    underlined = document.createElement("u");
+
+                    underlined.innerHTML = `${role}`;
+                    content.appendChild(underlined);
+
+                    content.innerHTML += ": ";
+
+                    for (const name of members) {
+                        content.innerHTML += `${name}` + ", ";
+                    }
+
+                    show_info.appendChild(content);
                 }
 
-                //Add data to the div skeleton
-                show_info.textContent = final;
+                content.textContent += "Content Specialist: ";
+                content.textContent += curr_group["Content Specialist"];
+                
 
+                let designer = document.createElement("p");
+                designer.textContent += "Designer: ";
+                designer.textContent += curr_group["Designer"];
+                show_info.appendChild(designer)
+
+                let programmer = document.createElement("p");
+                programmer.textContent += "Programmer(s): ";
+                programmer.textContent += curr_group["Programmer(s)"];
+                show_info.appendChild(programmer)
             }
             document.getElementById('drop-menu').addEventListener('change', function() {
                 displayInfo(this.value);
