@@ -31,13 +31,12 @@
                     }
                     const json = await response.json();
                     console.log(json);
+                    return json;
                 }
 
                 catch(error) {
                     console.error(error.message);
                 }
-
-                return json;
             }
 
             //
@@ -80,8 +79,11 @@
                 show_info.textContent = output;
 
             }
+            document.getElementById('drop-menu').addEventListener('change', function() {
+                displayGroupInfo(this.value);
+            });
 
-            dropdown();
+            grab_objects();
         </script>
     </body>
 
