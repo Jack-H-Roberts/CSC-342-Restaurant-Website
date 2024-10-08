@@ -9,15 +9,14 @@
 
             <select name="menu" id="drop-menu">
                 <option value="1">Select a group:</option>
-                <option value="2" onchange="grab_objects(1)">Group 1</option>
-                <option value="3" onchange="grab_objects(2)">Group 2</option>
-                <option value="4" onchange="grab_objects(3)">Group 3</option>
-                <option value="5" onchange="grab_objects(4)">Group 4</option>
-                <option value="6" onchange="grab_objects(5)">Group 5</option>
-                <option value="7" onchange="grab_objects(6)">Group 6</option>
             </select>
 
+            <div id="show-info"></div>
+
         <script>
+            let groups;
+
+            //Grab the JSON, reference dropdown() when JSON needed
             async function dropdown() {
                 const url = "http://127.0.0.1:5000/csc342groups";
             
@@ -27,25 +26,59 @@
                         throw new Error ('Reponse status: $(response.status)');
                     }
                     const json = await response.json();
-                    console.log(json);
+                    groups = json;
                 }
 
                 catch(error) {
                     console.error(error.message);
                 }
-
-                return json;
             }
 
+            //
             async function grab_objects(groupId) {
-                const groups = dropdown();
+                //Call function w/ the JSON data
+                await dropdown();
 
-                for (group in groups) {
-                    console.log("Group" + group[0] + "Members:" + group[1])
+                if (groups){
+                    //Reference the dropdown menu we will populate
+                    const dropDownMenu = document.getElementById("drop-menu");
+
+                    for (let groupId in groups){
+                        //Create a dropdown menu object for each group
+                        const option = document.createElement("option");
+                        //Assign the groupId as the current option value for referencing later
+                        option.value = groupId;
+                        option.textContent = `Group ${groupId}`;
+
+                        dropDownMenu.appendChild(option);
+                    }
                 }
             }
 
-            dropdown();
+            //
+            function displayInfo(groupId) {
+                const show_info = document.getElementById("show-info");
+
+                //Locate the current group so we may retrieve it's data
+                const curr_group = groups[groupId];
+                let final = `Group ${groupId}`;
+
+                //We iterate over the key, value pairings in the groups object
+                for(const [role, members] of Object.entries(curr_group)) {
+                    //Add the roles + respective members
+                    final += `${role}:`;
+                    final += `${members}:`;
+                }
+
+                //Add data to the div skeleton
+                show_info.textContent = final;
+
+            }
+            document.getElementById('drop-menu').addEventListener('change', function() {
+                displayInfo(this.value);
+            });
+
+            grab_objects();
         </script>
     </body>
 
