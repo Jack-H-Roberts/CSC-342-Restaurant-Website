@@ -646,7 +646,7 @@ input[type="checkbox"]:checked::after {
 
 #map{
     height: 100vh;
-    width: 95%;
-    margin: 40px;
+    width: 90%;
+    margin: 80px;
     align-items:center;
 }
