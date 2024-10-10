@@ -17,7 +17,7 @@
     The primary function of the following code is to control the default
     coordinates and zoom of the map.
 
-    -Collin 10/9/24 (actually by Jack until Collin approves)
+    -Collin 10/9/24 
 */
 
 var map = L.map('map').setView([34.8525, -82.394167], 13);
