@@ -63,13 +63,15 @@
                     <div><input type="text" placeholder="Location, Restaurant, or Cuisine"></div>
                     <div><button id="searchButton">Search</button>
 
+                    <!-- I would like to move this styling to the css file 
+                     but any changes wreck the entire home page. ¯\_(ツ)_/¯ -->
                     <input type="text" id="searchBar" style="display: none;"></div>
                 </div>
 
                 <div></div> <!-- spacing div do not delete -->
 
                 <div id="filters-container">
-                    <div id="filters" class="content-item">
+                    <div id="filters">
                         <div class="filter top-filter">
                             <h2>Service <span class="hide-filter">-</span></h2>
                             <div class="filter-content">
@@ -104,7 +106,7 @@
                     </div>
                 </div>
 
-                <div id="feed-container" class="content-item">
+                <div id="feed-container">
                     <div id="feed">
                         <div class="feed-item" id="top-feed">
                             <p class="feed-text">
@@ -136,7 +138,7 @@
                             <img src="static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
                         </div>
 
-                        <div class="feed-item" id="bottom-feed">
+                        <div class="feed-item">
                             <p class="feed-text">
                                 Salads and Shakes<br>
                                 5020 South Road<br>
@@ -145,10 +147,60 @@
                             </p>
                             <img src="static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
                         </div>
+
+                        <div class="feed-item">
+                            <p class="feed-text">
+                                Tacos al Max<br>
+                                900 East Avenue<br>
+                                $<br>
+                                ⭐⭐⭐⭐⭐ 4.6 (1,245)
+                            </p>
+                            <img src="static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>
+                        
+                        <div class="feed-item">
+                            <p class="feed-text">
+                                The Spicy Wok<br>
+                                125 West Street<br>
+                                $$<br>
+                                ⭐⭐⭐⭐ 4.3 (902)
+                            </p>
+                            <img src="static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>
+                        
+                        <div class="feed-item">
+                            <p class="feed-text">
+                                Grill & Thrill<br>
+                                7720 Central Plaza<br>
+                                $$$<br>
+                                ⭐⭐⭐⭐⭐ 4.7 (688)
+                            </p>
+                            <img src="static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>
+                        
+                        <div class="feed-item">
+                            <p class="feed-text">
+                                Pancake Paradise<br>
+                                345 Lakeside Blvd<br>
+                                $$<br>
+                                ⭐⭐⭐⭐⭐ 4.9 (2,314)
+                            </p>
+                            <img src="static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>
+                        
+                        <div class="feed-item" id="bottom-feed">
+                            <p class="feed-text">
+                                Veggie Delight<br>
+                                567 Elm Street<br>
+                                $$<br>
+                                ⭐⭐⭐⭐ 4.2 (1,045)
+                            </p>
+                            <img src="static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>                        
                     </div>
                 </div>
 
-                <div id="right-section" class="content-item"></div>
+                <div id="right-section"></div>
             </div>
         </div>
 
@@ -175,9 +227,9 @@
                 <div></div> <!-- spacing div do not delete -->
             </div>
 
-            <center>
+            <div id="copy-right-container">
                 <div id="copy-right">&copy;2024 Greenville Spotlight. All Rights Reserved.</div>
-            </center>
+            </div>
         </div>
     </div>
 </body>

@@ -6,7 +6,8 @@
     <link rel="icon" type="image/x-icon" href="static/img/icons/Favicon.png">
     <link rel="stylesheet" type="text/css" href="static/css/style.css"/>
     <script type="text/javascript" src="static/js/darkmode.js" defer></script>
-    <script type="text/javascript" src="hamburger-menu.js" defer></script>
+    <script type="text/javascript" src="static/js/hamburger-menu.js" defer></script>
+    <script type="text/javascript" src="static/js/map.js" defer></script>
 
     <!-- LEAFTLET CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -16,11 +17,9 @@
     <!-- LEAFLET JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-     crossorigin=""></script>   
-     
+     crossorigin=""></script>
 </head>
 
-<!-- NAV-BAR & IMG -->
 <body>    
     <div id="page">
         <div id="header">
@@ -62,10 +61,13 @@
             </div>
         </div>
 
-        <center><h1 id="about-us-title" class="interactive-map-title">Interactive Map</h1></center>
+        <div class="h1-container">
+            <h1>Interactive Map</h1>
+        </div>
 
-        <!-- MAP DIV -->
-        <div id="map"></div>
+        <div id="map-container">
+            <div id="map"></div>
+        </div>
 
         <div id="footer">
             <div id="footer-links">
@@ -90,40 +92,10 @@
                 <div></div> <!-- spacing div do not delete -->
             </div>
 
-            <center>
+            <div id="copy-right-container">
                 <div id="copy-right">&copy;2024 Greenville Spotlight. All Rights Reserved.</div>
-            </center>
+            </div>
         </div>
     </div>
-    <!-- MAP JS | CREDIT: LEAFLETJS.COM -->
-    <script>
-        // COORDINATE EDITS + ZOOM
-        var map = L.map('map').setView([34.8525, -82.394167], 13);
-        
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        }).addTo(map);
-        
-            L.marker([34.8482108, -82.3998427]).addTo(map)
-                .bindPopup('Soby\'s <br> Check our information on them here <sitelink>!')
-                .openPopup();
-
-            L.marker([34.850436, -82.398654]).addTo(map)
-            .bindPopup('Sulley Steamers <br> Check our information on them here <sitelink>!')
-            .openPopup();
-
-            L.marker([34.8490876, -82.3994831]).addTo(map)
-            .bindPopup('Carolina Ale House <br> Check our information on them here <sitelink>!')
-            .openPopup();
-
-            L.marker([34.96675109863281, -82.44255828857422]).addTo(map)
-            .bindPopup('Tandem <br> Check our information on them here <sitelink>!')
-            .openPopup();
-
-            L.marker([34.8450262, -82.4024397]).addTo(map)
-            .bindPopup('Chicora Alley <br> Check our information on them here <sitelink>! <br> Looking for their TR location, check <link-to-marker>!')
-            .openPopup();
-    </script>
 </body>
 </html>
