@@ -16,8 +16,8 @@
         <script>
             let groups;
 
-            //Grab the JSON, reference dropdown() when JSON needed
-            async function dropdown() {
+            // Acquires the JSON object from specified url, then saves it to 'groups'.
+            async function fetchJSON() {
                 const url = "http://127.0.0.1:5000/csc342groups";
             
                 try {
@@ -34,10 +34,10 @@
                 }
             }
 
-            //
-            async function grab_objects(groupId) {
-                //Call function w/ the JSON data
-                await dropdown();
+            // Populates the dropdown options based on the group IDs in 'groups'.
+            async function populateDropdown(groupId) {
+                // fetch 'groups'
+                await fetchJSON();
 
                 if (groups){
                     //Reference the dropdown menu we will populate
@@ -45,6 +45,7 @@
 
                     for (let groupId in groups){
                         //Create a dropdown menu object for each group
+
                         const option = document.createElement("option");
                         //Assign the groupId as the current option value for referencing later
                         option.value = groupId;
@@ -55,15 +56,17 @@
                 }
             }
 
-            //
+            // Creates elements and formats information about a group, given the group ID.
             function displayInfo(groupId) {
                 const show_info = document.getElementById("show-info");
-                show_info.innerHTML = "";
+                show_info.innerHTML = ""; // clear existing content
                 
                 let content;
                 let underlined;
 
                 let group = groups[groupId];
+
+                // iterate through each role in the given group
                 for (const role in group) {
                     let members = group[role];
 
@@ -79,28 +82,18 @@
                         content.innerHTML += `${name}` + ", ";
                     }
 
+                    // remove extra comma and space
+                    content.innerHTML = content.innerHTML.slice(0, -2);
+
                     show_info.appendChild(content);
                 }
-
-                content.textContent += "Content Specialist: ";
-                content.textContent += curr_group["Content Specialist"];
-                
-
-                let designer = document.createElement("p");
-                designer.textContent += "Designer: ";
-                designer.textContent += curr_group["Designer"];
-                show_info.appendChild(designer)
-
-                let programmer = document.createElement("p");
-                programmer.textContent += "Programmer(s): ";
-                programmer.textContent += curr_group["Programmer(s)"];
-                show_info.appendChild(programmer)
             }
+
             document.getElementById('drop-menu').addEventListener('change', function() {
                 displayInfo(this.value);
             });
 
-            grab_objects();
+            populateDropdown();
         </script>
     </body>
 
