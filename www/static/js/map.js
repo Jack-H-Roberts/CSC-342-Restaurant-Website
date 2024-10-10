@@ -20,16 +20,19 @@
     -Collin 10/9/24 
 */
 
-var map = L.map('map').setView([34.8525, -82.394167], 13);
+function map() {
+    console.log("runs");
+
+    var map = L.map('map').setView([34.8525, -82.394167], 13);
         
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-maxZoom: 19,
-attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-}).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
 
     L.marker([34.8482108, -82.3998427]).addTo(map)
-        .bindPopup('Soby\'s <br> Check our information on them here <sitelink>!')
-        .openPopup();
+    .bindPopup('Soby\'s <br> Check our information on them here <sitelink>!')
+    .openPopup();
 
     L.marker([34.850436, -82.398654]).addTo(map)
     .bindPopup('Sulley Steamers <br> Check our information on them here <sitelink>!')
@@ -46,3 +49,4 @@ attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreet
     L.marker([34.8450262, -82.4024397]).addTo(map)
     .bindPopup('Chicora Alley <br> Check our information on them here <sitelink>! <br> Looking for their TR location, check <link-to-marker>!')
     .openPopup();
+}
