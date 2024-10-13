@@ -21,8 +21,6 @@
 */
 
 function map() {
-    console.log("runs");
-
     var map = L.map('map').setView([34.8525, -82.394167], 13);
         
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
