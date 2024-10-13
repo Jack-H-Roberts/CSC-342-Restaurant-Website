@@ -85,14 +85,15 @@ async function init() {
     // hide all content until css is loaded to prevent CLS
     document.body.style.display = 'none';
     
-    addFavicon();
     await loadCommonCSS();
     await loadSpecificCSS();
-    await loadCommonScripts();
-    await loadSpecificScripts();
 
     // reveal content
     document.body.style.display = 'flex';
+
+    addFavicon();
+    await loadCommonScripts();
+    await loadSpecificScripts();
 }
 
 init();
