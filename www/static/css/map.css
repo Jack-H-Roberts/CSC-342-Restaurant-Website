@@ -1,0 +1,22 @@
+/*
+MAP
+*/
+#map-container {
+    max-width: 50%;
+    height: auto;
+    border-radius: 25px;
+    box-shadow: 0 0 25px var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+#map {
+    height: 50vw;
+    width: 50vw;
+    border-radius: 25px;
+    border: 5px solid var(--accent);
+}
+/************************************/

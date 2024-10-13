@@ -22,7 +22,7 @@ function loadCSS(href) {
 
 // loads css files that apply to all pages
 async function loadCommonCSS() {
-    await loadCSS('static/css/style.css');
+    await loadCSS('static/css/common.css');
 }
 
 // loads css files that do not apply to all pages
@@ -30,10 +30,12 @@ async function loadSpecificCSS() {
     const path = window.location.pathname;
 
     if (path.endsWith('/home.html')) {
-        //await loadCSS('static/css/home.css');
+        await loadCSS('static/css/home.css');
     } else if (path.endsWith('/map.html')) {
-        //await loadCSS('static/css/map.css');
+        await loadCSS('static/css/map.css');
         await loadCSS('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+    } else if (path.endsWith('/info.html')) {
+        await loadCSS('static/css/info.css');
     }
 }
 
