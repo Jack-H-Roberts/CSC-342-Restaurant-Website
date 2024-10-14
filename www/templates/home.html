@@ -12,12 +12,20 @@
                 <div class="spacer"></div>
 
                 <div id="search-bar">
-                    <div><input type="text" placeholder="Location, Restaurant, or Cuisine"></div>
-                    <div><button id="searchButton">Search</button>
+                    <select id="sort-by">
+                        <option value="highestRated">Highest Rated</option>
+                        <option value="lowestRated">Lowest Rated</option>
+                        <option value="mostReviews">Most Reviews</option>
+                        <option value="fewestReviews">Fewest Reviews</option>
+                        <option value="highestPrice">Highest Price</option>
+                        <option value="lowestPrice">Lowest Price</option>
+                        <option value="alphabeticalAZ">Alphabetical A-Z</option>
+                        <option value="alphabeticalZA">Alphabetical Z-A</option>
+                    </select>
 
-                    <!-- I would like to move this styling to the css file 
-                     but any changes wreck the entire home page. ¯\_(ツ)_/¯ -->
-                    <input type="text" id="searchBar" style="display: none;"></div>
+                    <input type="text" placeholder="Location, Restaurant, or Cuisine">
+
+                    <button id="searchButton">Search</button>
                 </div>
 
                 <div class="spacer"></div>
