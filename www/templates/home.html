@@ -23,6 +23,10 @@
                         <option value="alphabeticalZA">Alphabetical Z-A</option>
                     </select>
 
+                    <svg id="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M7 10l5 5 5-5H7z"/>
+                    </svg>
+
                     <input type="text" placeholder="Location, Restaurant, or Cuisine">
 
                     <button id="searchButton">Search</button>
@@ -57,12 +61,20 @@
                             </div>
                         </div>
                 
-                        <div class="filter" id="price-filter">
+                        <div class="filter">
+                            <h2>Availability <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">
+                                <label><input type="checkbox" class="all-checkbox" checked>All</label>
+                                <label><input type="checkbox" class="filter-checkbox">Open</label>
+                                <label><input type="checkbox" class="filter-checkbox">Opening Soon</label>
+                                <label><input type="checkbox" class="filter-checkbox">Closed</label>
+                            </div>
+                        </div>
+
+                        <div class="filter bottom-filter">
                             <h2>Price <span class="hide-filter">-</span></h2>
                             <div class="filter-content">price filter</div>
                         </div>
-                
-                        <div class="filter bottom-filter">filter</div>
                     </div>
                 </div>
 
