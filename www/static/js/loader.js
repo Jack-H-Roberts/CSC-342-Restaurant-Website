@@ -112,8 +112,11 @@ function setActiveTab() {
         tab.classList.remove('active-tab');
         tab.classList.add('inactive-tab');
 
-        if (tab.id === path.substring(1) || 
-            (path === '/' && tab.id === 'home')) {
+        // Adjust comparison to account for "nav-" prefix in the id
+        const tabIdWithoutPrefix = tab.id.replace('nav-', '');
+
+        if (tabIdWithoutPrefix === path.substring(1) || 
+            (path === '/' && tabIdWithoutPrefix === 'home')) {
             tab.classList.remove('inactive-tab');
             tab.classList.add('active-tab');
         }
