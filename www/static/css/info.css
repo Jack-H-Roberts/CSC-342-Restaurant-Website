@@ -11,7 +11,7 @@ TEAM
     grid-template-rows: 1fr 1fr;
     column-gap: 20%;
     row-gap: 10%;
-    padding-bottom: 15%;    /* should about equal to row-gap amount */
+    padding-bottom: 15%;    /* should be about equal to row-gap amount */
     justify-content: center;
     align-items: center;
     text-align: center;

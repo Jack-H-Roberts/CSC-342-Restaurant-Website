@@ -1,22 +1,46 @@
 /*
+STRUCTURE
+*/
+#content {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 10%;
+}
+
+#right-section {
+    /*
+    background-color: var(--alt-background);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 25px var(--shadow);
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    padding: 10px;
+    */
+    background-color: transparent;
+}
+/**************************************************/
+
+
+/*
 SEARCH BAR - ChatGPT assist for search bar changes -Jack 9/12/24 
 */
 #search-bar {
-    width: 100%;
-    max-width: 400px;
+    width: auto;
     justify-self: right;
     margin-bottom: 20px;
-    margin-right: 60px;
     display: flex;
     flex-direction: row;
     justify-content: center;
+    position: relative;
 }
 
 #search-bar input[type="text"] {
-    width: 300px;
-    padding: 9px 4px 9px 40px;
+    width: 400px;
+    padding: 9px;
     box-sizing: border-box;
     background-color: var(--alt-background);
+    box-shadow: 0 0 25px var(--shadow);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -29,9 +53,9 @@ SEARCH BAR - ChatGPT assist for search bar changes -Jack 9/12/24
 }
 
 #searchButton {
-    position: absolute;
     margin-left: 10px;
     background-color: var(--footer-background);
+    box-shadow: 0 0 25px var(--shadow);
     color:var(--light-text);
     border-radius:10px; 
     border: 10px;
@@ -42,13 +66,54 @@ SEARCH BAR - ChatGPT assist for search bar changes -Jack 9/12/24
 }
 
 #search-bar input[type="text"]::placeholder {
-    color: var(--light-background);
+    color: var(--text);
 }
 
 #search-bar input[type="text"]:focus {
     border-color: var(--accent);
     outline: none;
     box-shadow: 0 0 25px var(--shadow);
+}
+/**************************************************/
+
+
+/*
+DROPDOWN MENU
+*/
+#sort-by {
+    margin-right: 10px;
+    width: 175px;
+    padding: 9px;
+    background-color: var(--alt-background);
+    box-shadow: 0 0 25px var(--shadow);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 16px;
+    appearance: none;
+    cursor: pointer;
+}
+
+#sort-by:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 25px var(--shadow);
+}
+
+#sort-by option {
+    background-color: var(--alt-background);
+    color: var(--text);
+    border-radius: 10px;
+}
+
+#dropdown-arrow {
+    position: absolute;
+    left: 150px;
+    align-self: center;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    fill: var(--border);
 }
 /**************************************************/
 
@@ -139,7 +204,6 @@ label {
     align-items: center;
     margin-bottom: 10px;
     cursor: pointer;
-    max-width: 120px;
 }
 
 input[type="checkbox"] {

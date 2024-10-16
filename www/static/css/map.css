@@ -2,14 +2,8 @@
 MAP
 */
 #map-container {
-    max-width: 50%;
-    height: auto;
-    border-radius: 25px;
-    box-shadow: 0 0 25px var(--shadow);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    max-width: 50vw;
+    height: 50vw;
     margin: 0 auto;
 }
 
@@ -18,5 +12,6 @@ MAP
     width: 50vw;
     border-radius: 25px;
     border: 5px solid var(--accent);
+    box-shadow: 0 0 25px var(--shadow);
 }
 /************************************/

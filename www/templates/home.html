@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Greenville Spotlight</title>
+    <meta name="viewport" content="width=device-width">
+    <script type="text/javascript" src="/static/js/loader.js" defer></script>
+</head>
+<body>
+    <div id="page">
+        <div id="main">
+            <div id="content">
+                <div class="spacer"></div>
+
+                <div id="search-bar">
+                    <select id="sort-by">
+                        <option value="highestRated">Highest Rated</option>
+                        <option value="lowestRated">Lowest Rated</option>
+                        <option value="mostReviews">Most Reviews</option>
+                        <option value="fewestReviews">Fewest Reviews</option>
+                        <option value="highestPrice">Highest Price</option>
+                        <option value="lowestPrice">Lowest Price</option>
+                        <option value="alphabeticalAZ">Alphabetical A-Z</option>
+                        <option value="alphabeticalZA">Alphabetical Z-A</option>
+                    </select>
+
+                    <svg id="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M7 10l5 5 5-5H7z"/>
+                    </svg>
+
+                    <input type="text" placeholder="Location, Restaurant, or Cuisine">
+
+                    <button id="searchButton">Search</button>
+                </div>
+
+                <div class="spacer"></div>
+
+                <div id="filters-container">
+                    <div id="filters">
+                        <div class="filter top-filter">
+                            <h2>Service <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">
+                                <label><input type="checkbox" class="all-checkbox" checked>All</label>
+                                <label><input type="checkbox" class="filter-checkbox">Dine-in</label>
+                                <label><input type="checkbox" class="filter-checkbox">Takeout</label>
+                                <label><input type="checkbox" class="filter-checkbox">Delivery</label>
+                                <label><input type="checkbox" class="filter-checkbox">Drive Thru</label>
+                            </div>
+                        </div>
+                
+                        <div class="filter">
+                            <h2>Cuisine <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">
+                                <label><input type="checkbox" class="all-checkbox" checked>All</label>
+                                <label><input type="checkbox" class="filter-checkbox">American</label>
+                                <label><input type="checkbox" class="filter-checkbox">Chinese</label>
+                                <label class="hidden"><input type="checkbox" class="filter-checkbox">French</label>
+                                <label class="hidden"><input type="checkbox" class="filter-checkbox">Indian</label>
+                                <label class="hidden"><input type="checkbox" class="filter-checkbox">Italian</label>
+                                <label><input type="checkbox" class="filter-checkbox">Mexican</label>
+                                <label class="hidden"><input type="checkbox" class="filter-checkbox">Thai</label>
+                                <div class="show-more">Show more <span class="dropdown-arrow">▼</span></div>
+                            </div>
+                        </div>
+                
+                        <div class="filter">
+                            <h2>Availability <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">
+                                <label><input type="checkbox" class="all-checkbox" checked>All</label>
+                                <label><input type="checkbox" class="filter-checkbox">Open</label>
+                                <label><input type="checkbox" class="filter-checkbox">Opening Soon</label>
+                                <label><input type="checkbox" class="filter-checkbox">Closed</label>
+                            </div>
+                        </div>
+
+                        <div class="filter">
+                            <h2>Dietary Restrictions <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">
+                                <label><input type="checkbox" class="all-checkbox" checked>All</label>
+                                <label><input type="checkbox" class="filter-checkbox">Vegetarian</label>
+                                <label><input type="checkbox" class="filter-checkbox">Vegan</label>
+                                <label><input type="checkbox" class="filter-checkbox">Gluten-Free</label>
+                                <label><input type="checkbox" class="filter-checkbox">Halal</label>
+                                <label><input type="checkbox" class="filter-checkbox">Kosher</label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter">
+                            <h2>Ambiance <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">
+                                <label><input type="checkbox" class="all-checkbox" checked>All</label>
+                                <label><input type="checkbox" class="filter-checkbox">Casual</label>
+                                <label><input type="checkbox" class="filter-checkbox">Family-Friendly</label>
+                                <label><input type="checkbox" class="filter-checkbox">Fine Dining</label>
+                                <label><input type="checkbox" class="filter-checkbox">Romantic</label>
+                                <label><input type="checkbox" class="filter-checkbox">Outdoor Seating</label>
+                            </div>
+                        </div>
+
+                        <div class="filter">
+                            <h2>Special Features <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">
+                                <label><input type="checkbox" class="all-checkbox" checked>All</label>
+                                <label><input type="checkbox" class="filter-checkbox">Wheelchair Accessible</label>
+                                <label><input type="checkbox" class="filter-checkbox">Pet Friendly</label>
+                                <label><input type="checkbox" class="filter-checkbox">Kid Friendly</label>
+                                <label><input type="checkbox" class="filter-checkbox">Free Wi-Fi</label>
+                                <label><input type="checkbox" class="filter-checkbox">Live Music</label>
+                            </div>
+                        </div>                        
+
+                        <div class="filter">
+                            <h2>Rating <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">[range slider]</div>
+                        </div>
+
+                        <div class="filter">
+                            <h2>Price <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">[range slider]</div>
+                        </div>
+
+                        <div class="filter bottom-filter">
+                            <h2>Reviews <span class="hide-filter">-</span></h2>
+                            <div class="filter-content">[range slider]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="feed-container">
+                    <div id="feed">
+                        <div class="feed-item" id="top-feed">
+                            <p class="feed-text">
+                                Jill's Grille<br>
+                                101 Main Street<br>
+                                $$<br>
+                                ⭐⭐⭐⭐⭐ 4.9 (1,903)
+                            </p>
+                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>
+                        
+                        <div class="feed-item">
+                            <p class="feed-text">
+                                Kingdom of Pizza<br>
+                                4270 North Road<br>
+                                $<br>
+                                ⭐⭐⭐⭐⭐ 4.7 (872)
+                            </p>
+                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>
+
+                        <div class="feed-item">
+                            <p class="feed-text">
+                                Filet Buffet<br>
+                                326 Main Street<br>
+                                $$$$<br>
+                                ⭐⭐⭐⭐⭐ 4.5 (654)
+                            </p>
+                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>
+
+                        <div class="feed-item">
+                            <p class="feed-text">
+                                Salads and Shakes<br>
+                                5020 South Road<br>
+                                $$<br>
+                                ⭐⭐⭐⭐⭐ 4.8 (1,114)
+                            </p>
+                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>
+
+                        <div class="feed-item">
+                            <p class="feed-text">
+                                Tacos al Max<br>
+                                900 East Avenue<br>
+                                $<br>
+                                ⭐⭐⭐⭐⭐ 4.6 (1,245)
+                            </p>
+                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>
+                        
+                        <div class="feed-item">
+                            <p class="feed-text">
+                                The Spicy Wok<br>
+                                125 West Street<br>
+                                $$<br>
+                                ⭐⭐⭐⭐ 4.3 (902)
+                            </p>
+                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>
+                        
+                        <div class="feed-item">
+                            <p class="feed-text">
+                                Grill & Thrill<br>
+                                7720 Central Plaza<br>
+                                $$$<br>
+                                ⭐⭐⭐⭐⭐ 4.7 (688)
+                            </p>
+                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>
+                        
+                        <div class="feed-item">
+                            <p class="feed-text">
+                                Pancake Paradise<br>
+                                345 Lakeside Blvd<br>
+                                $$<br>
+                                ⭐⭐⭐⭐⭐ 4.9 (2,314)
+                            </p>
+                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>
+                        
+                        <div class="feed-item" id="bottom-feed">
+                            <p class="feed-text">
+                                Veggie Delight<br>
+                                567 Elm Street<br>
+                                $$<br>
+                                ⭐⭐⭐⭐ 4.2 (1,045)
+                            </p>
+                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
+                        </div>                        
+                    </div>
+                </div>
+
+                <div id="right-section"></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

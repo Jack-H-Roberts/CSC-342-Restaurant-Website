@@ -1,0 +1,81 @@
+/*
+STRUCTURE
+*/
+.restaurant_info{
+    display: flex;
+}
+/************************************/
+
+
+/*
+HEADING
+*/
+.restaurant_heading{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top: 30px;
+}
+
+#restaurant_photo{
+    width: 400px;
+    height: 400px;
+    box-shadow: 0 0 25px var(--shadow);
+    border-radius: 25%;
+}
+
+.restaurant_summary{
+    display:inline;
+    font-size: 20px;
+}
+/************************************/
+
+
+/*
+MENU
+*/
+#menu-title{
+    display: flex;
+    justify-content: center;
+}
+
+.menu-items{
+    display:flex;
+    justify-content: left;
+    padding-left: 5px;
+}
+
+#info-container {
+    margin: 0px 15% 0px 15%;
+}
+
+#restaurant_menu_container {
+    padding: 15px 20px;
+    margin: 20px 20px 60px 10px;
+}
+
+.food-name{
+    font-weight:bold;
+    text-decoration: underline;
+}
+
+.price{
+    margin-left: 20px;
+}
+/************************************/
+
+
+/*
+REVIEWS
+*/
+#reviews{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.review-line{
+    text-align:center;
+    padding: 5px;
+}
+/************************************/

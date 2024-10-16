@@ -3,62 +3,17 @@
 <head>
     <title>Greenville Spotlight</title>
     <meta name="viewport" content="width=device-width">
-    <script type="text/javascript" src="static/js/loader.js" defer></script>
+    <script type="text/javascript" src="/static/js/loader.js" defer></script>
 </head>
 <body>
     <div id="page">
-        <div id="header">
-            <div id="logo">
-                <a href="home.html">
-                    <p><u>(Greenville Spotlight)</u></p>
-                </a>
-            </div>
-
-            <div id="color-mode">
-                <img src="static/img/icons/DarkmodeIcon.png" class="color-mode-icon"/>
-                <img src="static/img/icons/LightmodeIcon.png" class="color-mode-icon"/>
-            </div>
-
-            <div id="banner-container">
-                <img id="banner-image" src="static/img/other/GreenvilleBanner.jpg"/>
-            </div>
-
-            <div id="nav-bar-container">
-                <a href ="home.html">
-                    <div class="inactive-tab" id="home">Home</div>
-                </a>
-
-                <a href ="map.html">
-                    <div class="inactive-tab" id="maps">Map</div>
-                </a>
-
-                <a href ="ads.html">
-                    <div class="inactive-tab" id="ads">Ads</div>
-                </a>
-
-                <a href="info.html">
-                    <div class="active-tab" id="info">Info</div>
-                </a>
-                
-                <a href ="contact.html">
-                    <div class="inactive-tab" id="contact">Contact</div>
-                </a>
-            </div>
-        </div>
-
         <div id="main">
-            <div href="#" class="toggle-button">
-                <span class="bar">---</span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-
             <h1>About Us</h1>
 
             <div id="team">
                 <a href="https://github.com/ELJ5">
                     <div class="member">
-                        <img src="static/img/defaults/DefaultProfile.png" class="headshot">
+                        <img src="/static/img/defaults/DefaultProfile.png" class="headshot">
                         <p class="name">Ellie</p>
                         <p class="member-title">Developer</p>
                         <p class="member-description">Hi! I'm Ellie. I'm a computer science and math major from Atlanta and am interested in software development and data science. My favorite restaurant in Greenville is Rock'y Hot Chicken Shack.</p>
@@ -67,7 +22,7 @@
 
                 <a href="https://github.com/CosmosSolitarus">
                     <div class="member">
-                        <img src="static/img/people/Jack.jpg" class="headshot">
+                        <img src="/static/img/people/Jack.jpg" class="headshot">
                         <p class="name">Jack</p>
                         <p class="member-title">Developer</p>
                         <p class="member-description">Hey I'm Jack and I'm majoring in math and computer science. I will be graduating in May of 2025 and I live in Atlanta, GA. After graduation I will be pursuing a career in data science.</p>
@@ -76,7 +31,7 @@
 
                 <a href="https://github.com/CaseRiddle056">
                     <div class="member">
-                        <img src="static/img/defaults/DefaultProfile.png" class="headshot">
+                        <img src="/static/img/defaults/DefaultProfile.png" class="headshot">
                         <p class="name">Case</p>
                         <p class="member-title">Designer</p>
                         <p class="member-description">I’m Case, I worked with CSS to tackle the design aspects of our website. I’m a computer science major with a career interest in data science.</p>
@@ -85,7 +40,7 @@
 
                 <a href="https://github.com/CollinRiddle">
                     <div class="member">
-                        <img src="static/img/people/Collin.jpg" class="headshot">
+                        <img src="/static/img/people/Collin.jpg" class="headshot">
                         <p class="name">Collin</p>
                         <p class="member-title">Content</p>
                         <p class="member-description">Hey all! I'm Collin Riddle and I'm the content specialist for this project. I'm a current Junior here at Furman with a strong interest in the fields of Cybersecurity.</p>
@@ -105,7 +60,7 @@
                         food type, price point, relative location, hours, and services they offer (dine-in, takout, delivery, etc.), 
                         popular food dishes, and many more features. We provide all the information you could possibly need in one 
                         easy-to-use location. Here, we love to listen to feedback and continually improve our website, so you can 
-                        always access our form below, or email us at <a href="contact.html"><u>TasteOfGreenville@gmail.com</u></a>. Enjoy and thanks for visiting!
+                        always access our form below, or email us at <a href="/contact"><u>TasteOfGreenville@gmail.com</u></a>. Enjoy and thanks for visiting!
                     </p>
                 </div>
 
@@ -128,7 +83,7 @@
                     </p>
 
                     <b>What if I don't see a restaurant I'm looking for?</b>
-                    <p>Send us a request below, or email us at <a href="contact.html"><u>TasteOfGreenville@gmail.com!</u></a></p>
+                    <p>Send us a request <a href="/contact">here</a>, or email us at <a href="/contact"><u>TasteOfGreenville@gmail.com!</u></a></p>
 
                     <div id="privacy-policy">
                         <b>What is your privacy policy? How is my data handled?</b>
@@ -138,34 +93,6 @@
                         </p>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <div id="footer">
-            <div id="footer-links">
-                <div></div> <!-- spacing div do not delete -->
-                
-                <div class="links-container">
-                    <div class="footer-title">Navigation</div>
-                    <div class="footer-link"><a href="home.html">Home</a></div>
-                    <div class="footer-link"><a href="map.html">Map</a></div>
-                    <div class="footer-link"><a href="ads.html">Ads</a></div>
-                    <div class="footer-link"><a href="info.html">Info</a></div>
-                    <div class="footer-link"><a href="contact.html">Contact</a></div>
-                </div>
-
-                <div class="links-container">
-                    <div class="footer-title">Information</div> 
-                    <div class="footer-link"><a href="info.html#privacy-policy">Privacy Policy</a></div>
-                    <div class="footer-link"><a href="contact.html">Email</a></div>
-                    <div class="footer-link"><a href="https://github.com/ELJ5/CSC-342-Restaurant-Website">Github Repository</a></div>
-                </div>
-
-                <div></div> <!-- spacing div do not delete -->
-            </div>
-
-            <div id="copy-right-container">
-                <div id="copy-right">&copy;2024 Greenville Spotlight. All Rights Reserved.</div>
             </div>
         </div>
     </div>
