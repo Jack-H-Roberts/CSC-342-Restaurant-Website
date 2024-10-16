@@ -1,0 +1,29 @@
+[
+    {
+        "name": "Jill's Grill",
+        "rating": [5],
+        "price": [
+            10, 20
+        ],
+        "cuisine": [
+	        "American",
+	        "Mexican"
+	    ],
+        "Service": [
+	        "All"
+	    ],
+        "address": "101 Main Street",
+        "reviews": [
+            "Love this place",
+            "fav restaurant"
+        ],
+	    "menu items" : [
+	        [
+		    "burger", 12, "bun, tomato, beef, lettuce, mayo"
+	        ],
+	        [
+		    "taco", 4, "chicken, cheese, tortilla"
+	        ]
+	    ]
+    }
+]
