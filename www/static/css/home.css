@@ -37,7 +37,7 @@ SEARCH BAR - ChatGPT assist for search bar changes -Jack 9/12/24
 
 #search-bar input[type="text"] {
     width: 400px;
-    padding: 9px 4px 9px 40px;
+    padding: 9px;
     box-sizing: border-box;
     background-color: var(--alt-background);
     box-shadow: 0 0 25px var(--shadow);
