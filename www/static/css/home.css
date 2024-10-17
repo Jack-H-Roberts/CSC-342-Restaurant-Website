@@ -291,3 +291,30 @@ FEED
     width: 99%;
 }
 /************************************/
+
+
+/*
+MOBILE
+*/
+@media (max-width: 600px) {
+    #right-section {
+        display: none;
+    }
+
+    #content {
+        column-gap: 5px;
+    }
+
+    #search-bar input[type="text"] {
+        font-size: 24px;
+    }
+    
+    #searchButton {
+        font-size: 24px;
+    }
+    
+    #sort-by {
+        font-size: 24px;
+    }
+}
+/************************************/
