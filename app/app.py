@@ -1,6 +1,7 @@
-from flask import Flask, render_template, redirect, url_for, send_from_directory
+from flask import Flask, render_template, redirect, url_for, send_from_directory, jsonify
 from flask_cors import CORS
 import os
+import json
 
 app = Flask(__name__, template_folder='../www/templates', static_folder='../www/static')
 cors = CORS(app)
@@ -39,6 +40,13 @@ def render_restaurant():
 @app.route('/static/html/<path:filename>')
 def serve_html(filename):
     return send_from_directory(os.path.join(app.root_path, '../www/static/html'), filename)
+
+@app.route('/data', methods=['GET'])
+def get_data():
+    # Load JSON data from the file
+    with open('sample json.json') as json_file:
+        data = json.load(json_file)
+    return jsonify(data)
 
 if __name__ == '__main__':
     app.run(debug=True)

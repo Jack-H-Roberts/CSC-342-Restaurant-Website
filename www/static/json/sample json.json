@@ -1,7 +1,8 @@
 [
     {
         "name": "Jill's Grill",
-        "rating": [5],
+        "rating": 5,
+        "review_count": "(20)",
         "price": [
             10, 20
         ],
@@ -25,5 +26,33 @@
 		    "taco", 4, "chicken, cheese, tortilla"
 	        ]
 	    ]
+    },
+    {
+        "name": "Bill's Grill",
+        "rating": 3,
+        "review_count": "(12)",
+        "price": [
+            5, 10
+        ],
+        "cuisine": [
+            "American"
+        ],
+        "Service": [
+            "Dine-in",
+            "Takeout"
+        ],
+        "address": "104 Main Street",
+        "reviews": [
+            "horrible place",
+            "least fav restaurant"
+        ],
+        "menu items" : [
+            [
+            "grilled cheese", 7, "bread and cheese duh"
+            ],
+            [
+            "steak", 4, "just a plain piece of steak"
+            ]
+        ]
     }
 ]

@@ -4,6 +4,8 @@
     <title>Greenville Spotlight</title>
     <meta name="viewport" content="width=device-width">
     <script type="text/javascript" src="/static/js/loader.js" defer></script>
+    <script type="text/javascript" src="/static/js/data.js"></script>
+    <link rel="stylesheet" href="/static/css/home.css">
 </head>
 <body>
     <div id="page">
@@ -29,7 +31,7 @@
 
                     <input type="text" placeholder="Location, Restaurant, or Cuisine">
 
-                    <button id="searchButton">Search</button>
+                    <button id="searchButton" onclick="search()">Search</button>
                 </div>
 
                 <div class="spacer"></div>
@@ -126,96 +128,7 @@
                 </div>
 
                 <div id="feed-container">
-                    <div id="feed">
-                        <div class="feed-item" id="top-feed">
-                            <p class="feed-text">
-                                Jill's Grille<br>
-                                101 Main Street<br>
-                                $$<br>
-                                ⭐⭐⭐⭐⭐ 4.9 (1,903)
-                            </p>
-                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
-                        </div>
-                        
-                        <div class="feed-item">
-                            <p class="feed-text">
-                                Kingdom of Pizza<br>
-                                4270 North Road<br>
-                                $<br>
-                                ⭐⭐⭐⭐⭐ 4.7 (872)
-                            </p>
-                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
-                        </div>
-
-                        <div class="feed-item">
-                            <p class="feed-text">
-                                Filet Buffet<br>
-                                326 Main Street<br>
-                                $$$$<br>
-                                ⭐⭐⭐⭐⭐ 4.5 (654)
-                            </p>
-                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
-                        </div>
-
-                        <div class="feed-item">
-                            <p class="feed-text">
-                                Salads and Shakes<br>
-                                5020 South Road<br>
-                                $$<br>
-                                ⭐⭐⭐⭐⭐ 4.8 (1,114)
-                            </p>
-                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
-                        </div>
-
-                        <div class="feed-item">
-                            <p class="feed-text">
-                                Tacos al Max<br>
-                                900 East Avenue<br>
-                                $<br>
-                                ⭐⭐⭐⭐⭐ 4.6 (1,245)
-                            </p>
-                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
-                        </div>
-                        
-                        <div class="feed-item">
-                            <p class="feed-text">
-                                The Spicy Wok<br>
-                                125 West Street<br>
-                                $$<br>
-                                ⭐⭐⭐⭐ 4.3 (902)
-                            </p>
-                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
-                        </div>
-                        
-                        <div class="feed-item">
-                            <p class="feed-text">
-                                Grill & Thrill<br>
-                                7720 Central Plaza<br>
-                                $$$<br>
-                                ⭐⭐⭐⭐⭐ 4.7 (688)
-                            </p>
-                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
-                        </div>
-                        
-                        <div class="feed-item">
-                            <p class="feed-text">
-                                Pancake Paradise<br>
-                                345 Lakeside Blvd<br>
-                                $$<br>
-                                ⭐⭐⭐⭐⭐ 4.9 (2,314)
-                            </p>
-                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
-                        </div>
-                        
-                        <div class="feed-item" id="bottom-feed">
-                            <p class="feed-text">
-                                Veggie Delight<br>
-                                567 Elm Street<br>
-                                $$<br>
-                                ⭐⭐⭐⭐ 4.2 (1,045)
-                            </p>
-                            <img src="/static/img/defaults/DefaultRestaurant.png" class="feed-picture"/>
-                        </div>                        
+                    <div id="feed">                                 
                     </div>
                 </div>
 
@@ -223,5 +136,6 @@
             </div>
         </div>
     </div>
+    <script>loadAll()</script>
 </body>
 </html>
