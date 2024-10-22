@@ -1,0 +1,4 @@
+from CSC-342-Resaurant-Website import app
+
+if __name__ == "__main__":
+    app.run()
