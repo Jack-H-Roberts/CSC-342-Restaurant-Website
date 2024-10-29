@@ -18,7 +18,8 @@ async function search() {
         }
         let places = await response.json();
         console.log(places);
-        // Sort the songs based on the `sortBy` criteria
+        
+        // Sort the restaurants based on the `sortBy` criteria
         places = places.sort((a, b) => {
             if (sortBy === "highestRated") {
                 return b.rating - a.rating; 
