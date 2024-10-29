@@ -230,10 +230,6 @@ nav li:first-child{
 .side-bar.visible {
     display: flex; /* Visible when 'visible' class is added */
 }
-/* 
-.side-bar.close {
-    display: none;
-} */
 
 .side-bar li{
     width: 100%;

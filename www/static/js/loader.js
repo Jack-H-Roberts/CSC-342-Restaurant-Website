@@ -66,9 +66,7 @@ function loadScript(src) {
 // loads js scripts that apply to all pages
 async function loadCommonScripts() {
     await loadScript('/static/js/darkmode.js');
-    await loadScript('/static/js/hamburgerMenu.js');
     darkmode();
-    hamburgerMenu();
 }
 
 // loads js scripts that do not apply to all pages
