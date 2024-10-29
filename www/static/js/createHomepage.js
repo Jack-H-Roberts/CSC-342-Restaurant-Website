@@ -1,59 +1,105 @@
+/**
+ * This code populates the filters on the home page.
+ * 
+ * -Ellie and Jack 10/29/24
+ */
+
 async function loadHome(){
-    getSortBy();
-    const filterTitles = ["Services", "Ambiance", "Cuisine", "Availability", "Special Features"];
-    const filterData = [["All", "Dine-in", "Takeout", "Delivery", "Drive Thru"], ["All", "Casual", "Family-Friendly", "Fine-Dining", "Romantic", "Outdoor Seating"], ["All", "American", "Mexican", "Thai"], ["All", "Open", "Opening Soon", "Closed"],
-                    ["All", "Wheelchair Accessible", "Pet Friendly", "Kid Friendly", "Free Wi-fi", "Live Music"]];
+    createSortBy();
+
+    const filterTitles = ["Services", "Ambiance", "Cuisine", "Availability", "Special Features", "Rating", "Price", "Reviews"];
+    const filterData = [
+        ["All", "Dine-in", "Takeout", "Delivery", "Drive Thru"], 
+        ["All", "Casual", "Family-Friendly", "Fine-Dining", "Romantic", "Outdoor Seating"], 
+        ["All", "American", "Mexican", "Chinese", "French", "Indian", "Italian", "Mexican", "Thai"], 
+        ["All", "Open", "Opening Soon", "Closed"],
+        ["All", "Wheelchair Accessible", "Pet Friendly", "Kid Friendly", "Free Wi-Fi", "Live Music"],
+        ["[range slider]"],  // placeholder for rating
+        ["[range slider]"],  // placeholder for price
+        ["[range slider]"]   // placeholder for reviews
+    ];
+
     createFilters(filterTitles, filterData);
 }
 
-function getSortBy(){
-    const sortByValues = ["Highest Rated", "Lowest Rated", "Most Reviews", "Highest Price", "Lowest Price", "Alphabetical A-Z", "Alphabetical Z-A"]
-    const sort_by = document.getElementById("sort-by");
-    for (const value in sortByValues){
-        const newOption = document.createElement("option");
-        newOption.setAttribute("value", sortByValues[value]);
-        newOption.text =  sortByValues[value];
-        sort_by.append(newOption);
-    }
+/* Creates the #sort-by dropdown div for search. */
+function createSortBy(){
+    const sortByValues = ["Highest Rated", "Lowest Rated", "Most Reviews", "Highest Price", "Lowest Price", "Alphabetical A-Z", "Alphabetical Z-A"];
+    const sortBy = document.getElementById("sort-by");
+
+    // for each way to sort, create it as an option in #sort-by dropdown
+    sortByValues.forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        sortBy.appendChild(option);
+    });
 }
 
+/* Creates each filter and filter options for search. */
 function createFilters(titles, values){
-    const mainFilter = document.getElementById("filters");
+    const filtersContainer = document.getElementById("filters");
 
-    for(i in titles){
-        let filter = document.createElement("div");
-        filter.setAttribute("class", "filter");
+    titles.forEach((title, i) => {
+        const filter = document.createElement("div");
+        filter.className = "filter";
+        
+        // adds top and bottom filter classes (for css styling)
+        // a filter can be BOTH the top and the bottom filter, so no "else if"
+        if (i === 0) filter.classList.add("top-filter");
+        if (i === titles.length - 1) filter.classList.add("bottom-filter");
 
-        let title = document.createElement("h2");
-        let titleText = document.createTextNode(titles[i]);
-        //creates span section of h2
-        let span = document.createElement("span");
-        span.setAttribute("class", "hide-filter");
-        span.textContent = "-";
-        title.appendChild(titleText);
-        title.appendChild(span);
-        filter.appendChild(title);
+        // title
+        const filterTitle = document.createElement("h2");
+        filterTitle.textContent = title;
+        
+        // hide/show button
+        const hideButton = document.createElement("span");
+        hideButton.className = "hide-filter";
+        hideButton.textContent = "-";
+        filterTitle.appendChild(hideButton);
 
-        for(y in values[i]){
-            //create label element
-            const newLabel = document.createElement("label");
-            //create input element
-            newInput = document.createElement("input");
-            newInput.type = "checkbox";
-            newInput.className = "filter-checkbox";
-            //get the text then add to label
-            text = document.createTextNode(values[i][y]);
-            newLabel.appendChild(newInput);
-            newLabel.appendChild(text);
-            filter.appendChild(newLabel);
+        filter.appendChild(filterTitle);
+
+        // Create filter content div
+        const filterContent = document.createElement("div");
+        filterContent.className = "filter-content";
+
+        // populate filter options
+        values[i].forEach((value, index) => {
+            if (value === "[range slider]") {
+                filterContent.textContent = value; // placeholder for range slider
+            } else {
+                const label = document.createElement("label");
+                const input = document.createElement("input");
+                input.type = "checkbox";
+                
+                if (index === 0) {
+                    input.className = "all-checkbox";
+                    input.checked = true;
+                } else {
+                    input.className = "filter-checkbox";
+                }
+                
+                label.appendChild(input);
+                label.appendChild(document.createTextNode(value));
+
+                // hide options past the 3rd (not including the "All" option)
+                if (index >= 4) label.classList.add("hidden");
+
+                filterContent.appendChild(label);
+            }
+        });
+
+        // add a "Show more" button if the filter has more than 4 options ("All" + 3 defaults)
+        if (values[i].length >= 5) {
+            const showMore = document.createElement("div");
+            showMore.className = "show-more";
+            showMore.innerHTML = `Show more <span class="dropdown-arrow">▼</span>`;
+            filterContent.appendChild(showMore);
         }
-        // let completeLabel = createFilterData(values, filter);
-        // filter.appendChild(completeLabel);
 
-        mainFilter.appendChild(filter);
-    }
-}
-
-function createFilterData(values){
-
+        filter.appendChild(filterContent);
+        filtersContainer.appendChild(filter);
+    });
 }
