@@ -4,7 +4,7 @@
  * -Ellie and Jack 10/29/24
  */
 
-async function loadHome(){
+function createHomepage(){
     createSortBy();
 
     const filterTitles = ["Services", "Ambiance", "Cuisine", "Availability", "Special Features", "Rating", "Price", "Reviews"];
@@ -22,7 +22,7 @@ async function loadHome(){
     createFilters(filterTitles, filterData);
 }
 
-/* Creates the #sort-by dropdown div for search. */
+// creates the #sort-by dropdown div for search
 function createSortBy(){
     const sortByValues = ["Highest Rated", "Lowest Rated", "Most Reviews", "Highest Price", "Lowest Price", "Alphabetical A-Z", "Alphabetical Z-A"];
     const sortBy = document.getElementById("sort-by");
@@ -36,7 +36,7 @@ function createSortBy(){
     });
 }
 
-/* Creates each filter and filter options for search. */
+// creates each filter and filter options for search
 function createFilters(titles, values){
     const filtersContainer = document.getElementById("filters");
 
@@ -44,7 +44,7 @@ function createFilters(titles, values){
         const filter = document.createElement("div");
         filter.className = "filter";
         
-        // adds top and bottom filter classes (for css styling)
+        // adds top and bottom filter classes for css styling
         // a filter can be BOTH the top and the bottom filter, so no "else if"
         if (i === 0) filter.classList.add("top-filter");
         if (i === titles.length - 1) filter.classList.add("bottom-filter");

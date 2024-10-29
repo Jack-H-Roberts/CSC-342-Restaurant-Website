@@ -77,7 +77,11 @@ async function loadSpecificScripts() {
 
     if (path === '/' || path === '/home') {
         await loadScript('/static/js/filters.js');
+        await loadScript('/static/js/createHomepage.js')
+        await loadScript('/static/js/data.js')
         filters();
+        createHomepage();
+        data();
     } else if (path === '/map') {
         await loadScript('/static/js/map.js');
         await loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
