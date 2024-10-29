@@ -1,10 +1,8 @@
 from flask import Flask, render_template, redirect, url_for, send_from_directory, jsonify
-from flask_cors import CORS
 import os
 import json
 
 app = Flask(__name__, template_folder='../www/templates', static_folder='../www/static')
-cors = CORS(app)
 
 @app.route('/')
 def index():
