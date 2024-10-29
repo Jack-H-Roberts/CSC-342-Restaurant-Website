@@ -98,7 +98,6 @@ async function loadHeaderFooter() {
 
         setActiveTab();
 
-        //When loading, 
         document.getElementById('drop-menu-icon').addEventListener('click', showSidebar);
         document.getElementById('close-icon').addEventListener('click', hideSidebar);
 
