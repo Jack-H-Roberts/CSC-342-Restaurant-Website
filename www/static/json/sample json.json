@@ -54,5 +54,147 @@
             "steak", 4, "just a plain piece of steak"
             ]
         ]
+    },
+    {
+        "name": "Sushi Spot",
+        "rating": 4,
+        "review_count": "(45)",
+        "price": [
+            15, 30
+        ],
+        "cuisine": [
+            "Japanese"
+        ],
+        "Service": [
+            "Dine-in",
+            "Takeout"
+        ],
+        "address": "202 Sushi Ave",
+        "reviews": [
+            "Great sushi and ambiance!",
+            "Fresh fish, will be back soon!"
+        ],
+        "menu items": [
+            [
+                "Salmon Roll", 12, "salmon, rice, seaweed, cucumber"
+            ],
+            [
+                "Tuna Sashimi", 18, "tuna, soy sauce, wasabi"
+            ]
+        ]
+    },
+    {
+        "name": "Pasta Palace",
+        "rating": 5,
+        "review_count": "(90)",
+        "price": [
+            20, 40
+        ],
+        "cuisine": [
+            "Italian"
+        ],
+        "Service": [
+            "Dine-in",
+            "Takeout",
+            "Delivery"
+        ],
+        "address": "303 Pasta Blvd",
+        "reviews": [
+            "Best pasta outside of Italy!",
+            "Perfect for a date night!"
+        ],
+        "menu items": [
+            [
+                "Spaghetti Carbonara", 15, "spaghetti, eggs, pancetta, Parmesan, pepper"
+            ],
+            [
+                "Margherita Pizza", 18, "tomato, mozzarella, basil, olive oil"
+            ]
+        ]
+    },
+    {
+        "name": "The Vegan Vibe",
+        "rating": 4,
+        "review_count": "(30)",
+        "price": [
+            12, 25
+        ],
+        "cuisine": [
+            "Vegan",
+            "Healthy"
+        ],
+        "Service": [
+            "All"
+        ],
+        "address": "404 Green Way",
+        "reviews": [
+            "Amazing vegan options!",
+            "Healthy and delicious."
+        ],
+        "menu items": [
+            [
+                "Vegan Burger", 14, "plant-based patty, lettuce, tomato, vegan mayo, whole-grain bun"
+            ],
+            [
+                "Kale Caesar Salad", 10, "kale, vegan Caesar dressing, croutons, capers"
+            ]
+        ]
+    },
+    {
+        "name": "Spice Hub",
+        "rating": 4,
+        "review_count": "(75)",
+        "price": [
+            10, 25
+        ],
+        "cuisine": [
+            "Indian"
+        ],
+        "Service": [
+            "Dine-in",
+            "Takeout",
+            "Delivery"
+        ],
+        "address": "505 Curry Lane",
+        "reviews": [
+            "Authentic flavors, highly recommend!",
+            "Loved the spice and freshness."
+        ],
+        "menu items": [
+            [
+                "Butter Chicken", 15, "chicken, butter, cream, spices, tomatoes"
+            ],
+            [
+                "Vegetable Biryani", 12, "rice, vegetables, saffron, spices"
+            ]
+        ]
+    },
+    {
+        "name": "Ocean's Catch",
+        "rating": 3,
+        "review_count": "(22)",
+        "price": [
+            20, 35
+        ],
+        "cuisine": [
+            "Seafood"
+        ],
+        "Service": [
+            "Dine-in",
+            "Delivery"
+        ],
+        "address": "606 Ocean Dr",
+        "reviews": [
+            "Good seafood but pricey.",
+            "Nice view but slow service."
+        ],
+        "menu items": [
+            [
+                "Lobster Roll", 22, "lobster, butter, brioche bun, lemon"
+            ],
+            [
+                "Fish Tacos", 18, "grilled fish, slaw, tortilla, lime"
+            ]
+        ]
     }
 ]
