@@ -1,6 +1,5 @@
 async function search() {
     // Clear search div
-    document.getElementById("feed").innerHTML = "";
     document.getElementById("feed-container").innerHTML = "";
 
     //need to implement
@@ -42,7 +41,7 @@ async function search() {
 
         // Handle empty search result
         if (places.length === 0) {
-            document.getElementById("feed").innerHTML = "No Results";
+            document.getElementById("feed-container").innerHTML = "No Results";
         } else {
             // create each item
             for (const currPlace of places) {

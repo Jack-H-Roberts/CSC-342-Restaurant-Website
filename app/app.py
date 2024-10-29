@@ -10,10 +10,9 @@ cors = CORS(app)
 def index():
     return render_template('home.html')
 
-# Redirect '/home' to '/'
 @app.route('/home')
-def redirect_home():
-    return redirect(url_for('index'))
+def home():
+    return render_template('home.html')
 
 @app.route('/ads')
 def render_ads():

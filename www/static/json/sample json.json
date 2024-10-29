@@ -1,5 +1,6 @@
 [
     {
+        "id": 1,
         "name": "Jill's Grill",
         "rating": 5,
         "review_count": "(20)",
@@ -28,6 +29,7 @@
 	    ]
     },
     {
+        "id": 2,
         "name": "Bill's Grill",
         "rating": 3,
         "review_count": "(12)",
@@ -54,5 +56,33 @@
             "steak", 4, "just a plain piece of steak"
             ]
         ]
+    },
+    {
+        "id": 3,
+        "name": "Bob's Burgers",
+        "rating": 3.6,
+        "review_count": "(1)",
+        "price": [
+            5, 10
+        ],
+        "cuisine": [
+	        "American"
+	    ],
+        "Service": [
+	        "Dine-in"
+	    ],
+        "address": "10 Second Street",
+        "reviews": [
+            "Saw a rat but good burger",
+            "Staff is funny"
+        ],
+	    "menu items" : [
+	        [
+		    "burger", 5, "bun, tomato, beef, lettuce"
+	        ],
+	        [
+		    "Supreme Cheesecurger", 10, "bun, cheese, beef, lettuce, tomato, grilled onion, special sause"
+	        ]
+	    ]
     }
 ]

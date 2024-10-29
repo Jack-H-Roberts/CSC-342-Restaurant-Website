@@ -1,5 +1,9 @@
 _pycache_/
 .DS_Store
 .venv/
-app/__pycache__/app.cpython-310.pyc
+.venv-wsl
 .venv-wsl/
+app/__pycache__/app.cpython-310.pyc
+
+app/__pycache__/app.cpython-312.pyc
+app/__pycache__/wsgi.cpython-312.pyc
