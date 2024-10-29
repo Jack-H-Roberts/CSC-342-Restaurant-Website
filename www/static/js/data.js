@@ -80,13 +80,9 @@ function createRestaurantInfo(currPlace) {
     const feedItem = document.createElement("div");
     feedItem.className = "feed-item";
 
-    // Create a URL-safe restaurant name
-    const urlSafeName = currPlace.name.toLowerCase().replace(/ /g, '-');
-
-    // Create an anchor element
     const link = document.createElement("a");
-    link.href = `/restaurant/${urlSafeName}`;  // Use the URL-safe name in the link
-    link.style.textDecoration = 'none'; // Optional: Remove underline from the link
+    link.href = `/restaurant/${currPlace.id}`;
+    link.style.textDecoration = 'none';
 
     const paragraph = document.createElement("p");
     paragraph.className = "feed-text";
@@ -97,20 +93,15 @@ function createRestaurantInfo(currPlace) {
         ${"⭐".repeat(Math.round(currPlace.rating))} ${currPlace.rating} ${currPlace.review_count}
     `;
 
-    // Append paragraph to the link
     link.appendChild(paragraph);
 
     const image = document.createElement("img");
     image.src = "/static/img/defaults/DefaultRestaurant.png";
     image.className = "feed-picture";
     
-    // Append the image to the link
     link.appendChild(image);
     
-    // Append the link to the feed item
     feedItem.appendChild(link);
 
     return feedItem;
 }
-
-

@@ -1,5 +1,6 @@
 [
     {
+        "id": 1,
         "name": "Jill's Grill",
         "rating": 5,
         "review_count": "(20)",
@@ -28,6 +29,7 @@
 	    ]
     },
     {
+        "id": 2,
         "name": "Bill's Grill",
         "rating": 3,
         "review_count": "(12)",
@@ -56,6 +58,7 @@
         ]
     },
     {
+        "id": 3,
         "name": "Sushi Spot",
         "rating": 4,
         "review_count": "(45)",
@@ -84,6 +87,7 @@
         ]
     },
     {
+        "id": 4,
         "name": "Pasta Palace",
         "rating": 5,
         "review_count": "(90)",
@@ -113,6 +117,7 @@
         ]
     },
     {
+        "id": 5,
         "name": "The Vegan Vibe",
         "rating": 4,
         "review_count": "(30)",
@@ -141,6 +146,7 @@
         ]
     },
     {
+        "id": 6,
         "name": "Spice Hub",
         "rating": 4,
         "review_count": "(75)",
@@ -170,6 +176,7 @@
         ]
     },
     {
+        "id": 7,
         "name": "Ocean's Catch",
         "rating": 3,
         "review_count": "(22)",
