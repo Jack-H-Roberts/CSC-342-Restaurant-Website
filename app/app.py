@@ -31,10 +31,23 @@ def render_info():
 def render_map():
     return render_template('map.html')
 
-# THIS WILL NEED TO BE CHANGED TO HANDLE ALL RESTAURANTS
-@app.route('/restaurant')
-def render_restaurant():
-    return render_template('restaurant-page.html')
+@app.route('/restaurant/<name>')
+def render_restaurant(name):
+    json_file_path = os.path.join(app.root_path, '../www/static/json/sample json.json')
+
+    with open(json_file_path) as json_file:
+        data = json.load(json_file)
+
+        original_name = name.replace('-', ' ')
+        restaurant = next((item for item in data if item['name'].lower() == original_name.lower()), None)
+
+        print(f"Looking for restaurant with name: {original_name}")
+        print(f"Restaurant found: {restaurant}")
+
+    if restaurant is None:
+        return "Restaurant not found", 404
+
+    return render_template('restaurant-page.html', restaurant=restaurant)
 
 # allows the header and footer to get appended to pages
 @app.route('/static/html/<path:filename>')
