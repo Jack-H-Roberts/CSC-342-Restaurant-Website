@@ -97,16 +97,32 @@ async function loadHeaderFooter() {
         document.getElementById('page').insertAdjacentHTML('beforeend', footerHTML);
 
         setActiveTab();
+
+        document.getElementById('drop-menu-icon').addEventListener('click', showSidebar);
+        document.getElementById('close-icon').addEventListener('click', hideSidebar);
+
     } catch (error) {
         console.error('Error loading header or footer: ', error);
     }
+}
+
+// Adds visible class (referencing CSS) to show sidebar 
+function showSidebar() {
+    const sidebar = document.querySelector('.side-bar');
+    sidebar.classList.add('visible');
+}
+
+// Remove visible class and reset so hamburger menu can be open and closed
+function hideSidebar() {
+    const sidebar = document.querySelector('.side-bar');
+    sidebar.classList.remove('visible');
 }
 
 // sets active and inactive tabs of the nav bar
 function setActiveTab() {
     const path = window.location.pathname;
 
-    const tabs = document.querySelectorAll('#nav-bar-container a div');
+    const tabs = document.querySelectorAll('#nav-bar-container ul li div');
 
     tabs.forEach(tab => {
         tab.classList.remove('active-tab');

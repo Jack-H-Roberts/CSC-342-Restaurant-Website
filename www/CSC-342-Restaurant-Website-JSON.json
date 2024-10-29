@@ -1,0 +1,68 @@
+{
+    "1": {
+        "No": "1",
+        "Name": "Carolina Ale House",
+        "Location": "113 South Main St Greenville, SC 29601",
+        "Stars": "2.5",
+        "Open": "SMTWTHFSA",
+        "Ambiance": "",
+        "Cuisine": "",
+        "Special": "",
+        "Services": "Takeout, dine-in, delivery"
+    },
+    "2": {
+        "No": "2",
+        "Name": "Tupelo Honey Souther Kitchen & Bar",
+        "Location": "1 N Main St, Greenville, SC 29601\n",
+        "Stars": "4.2",
+        "Open": "SMTWTHFSA",
+        "Ambiance": "",
+        "Cuisine": "",
+        "Special": "",
+        "Services": ""
+    },
+    "3": {
+        "No": "3",
+        "Name": "UP on the Roof",
+        "Location": "250 Riverplace #800, Greenville, SC 29601\n",
+        "Stars": "3.7",
+        "Open": "SMTWTHFSA",
+        "Ambiance": "",
+        "Cuisine": "",
+        "Special": "",
+        "Services": ""
+    },
+    "4": {
+        "No": "4",
+        "Name": "Soby's New South Cuisine",
+        "Location": "207 South Main Street Greenville, SC 29601",
+        "Stars": "4.4",
+        "Open": "SMTWTHFSA",
+        "Ambiance": "",
+        "Cuisine": "",
+        "Special": "",
+        "Services": ""
+    },
+    "5": {
+        "No": "5",
+        "Name": "Spoonbread",
+        "Location": "120 S Main St, Greenville, SC 29601",
+        "Stars": "4",
+        "Open": "SMTWTHFSA",
+        "Ambiance": "",
+        "Cuisine": "",
+        "Special": "",
+        "Services": ""
+    },
+    "6": {
+        "No": "6",
+        "Name": "Nose Dive",
+        "Location": "116 S Main St, Greenville, SC 29601",
+        "Stars": "3.7",
+        "Open": "SMTWTHFSA",
+        "Ambiance": "",
+        "Cuisine": "",
+        "Special": "",
+        "Services": ""
+    }
+}
