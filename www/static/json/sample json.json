@@ -26,7 +26,8 @@
 	        [
 		    "taco", 4, "chicken, cheese, tortilla"
 	        ]
-	    ]
+	    ],
+        "image": "/static/img/defaults/DefaultRestaurant.png"
     },
     {
         "id": 2,
@@ -55,7 +56,8 @@
             [
             "steak", 4, "just a plain piece of steak"
             ]
-        ]
+        ],
+        "image": "/static/img/defaults/DefaultRestaurant.png"
     },
     {
         "id": 3,
@@ -83,6 +85,7 @@
 	        [
 		    "Supreme Cheesecurger", 10, "bun, cheese, beef, lettuce, tomato, grilled onion, special sause"
 	        ]
-	    ]
+	    ],
+        "image": "/static/img/defaults/DefaultRestaurant.png"
     }
 ]
