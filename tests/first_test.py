@@ -1,8 +1,8 @@
 import sys, os, pytest
 
-base_dir = os.path.dirname(os.path.abspath(__file__))
+proj_path = os.path.abspath(os.getcwd()).split()[0]
+app_path = os.path.join(proj_path, 'app')
 
-app_path = os.path.join(base_dir, 'app')
 sys.path.insert(0, app_path)
 os.chdir(app_path)
 
