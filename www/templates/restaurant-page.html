@@ -12,11 +12,11 @@
                     <h2>{{ restaurant.name }}</h2>
                     <p>
                         {{ restaurant.address }}<br>
-                        {{ "$" * restaurant.price.length }}<br>
-                        {{ "⭐" * Math.round(restaurant.rating) }} {{ restaurant.rating }} {{ restaurant.review_count }}
+                        {{ "$" * restaurant.price }}<br>
+                        {{ "⭐" * restaurant.rating }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
                     </p>
                 </div>
-                <img src="/static/img/defaults/DefaultRestaurant.png" id="restaurant_photo">
+                <img src="/static/img/defaults/DefaultRestaurant.png" id="restaurant_photo" alt="{{ restaurant.name }}">
             </div>
 
             <div id="restaurant_menu_container">
