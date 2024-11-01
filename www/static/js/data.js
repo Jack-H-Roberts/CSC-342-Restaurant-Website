@@ -84,24 +84,28 @@ function createRestaurantInfo(currPlace) {
     link.href = `/restaurant/${currPlace.id}`;
     link.style.textDecoration = 'none';
 
-    const paragraph = document.createElement("p");
-    paragraph.className = "feed-text";
-    paragraph.innerHTML = `
+    const textContent = document.createElement("div");
+    textContent.className = "feed-text";
+    textContent.innerHTML = `
         ${currPlace.name}<br>
         ${currPlace.address}<br>
-        ${"$".repeat(currPlace.price.length)}<br>
-        ${"⭐".repeat(Math.round(currPlace.rating))} ${currPlace.rating} ${currPlace.review_count}
+        ${"$".repeat(currPlace.price)}<br>
+        ${"⭐".repeat(Math.round(currPlace.rating))} ${currPlace.rating} (${currPlace.review_count})
     `;
 
-    link.appendChild(paragraph);
+    link.appendChild(textContent);
+
+    const imageWrapper = document.createElement("div");
 
     const image = document.createElement("img");
     image.src = "/static/img/defaults/DefaultRestaurant.png";
     image.className = "feed-picture";
     
-    link.appendChild(image);
-    
-    feedItem.appendChild(link);
+    imageWrapper.appendChild(image);
+
+    feedItem.appendChild(textContent);
+    feedItem.appendChild(imageWrapper);
 
     return feedItem;
 }
+

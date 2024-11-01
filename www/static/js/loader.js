@@ -66,9 +66,7 @@ function loadScript(src) {
 // loads js scripts that apply to all pages
 async function loadCommonScripts() {
     await loadScript('/static/js/darkmode.js');
-    await loadScript('/static/js/hamburgerMenu.js');
     darkmode();
-    hamburgerMenu();
 }
 
 // loads js scripts that do not apply to all pages
@@ -91,19 +89,15 @@ async function loadSpecificScripts() {
 
 // load and insert header and footer to all pages
 async function loadHeaderFooter() {
-    try {
-        const headerResponse = await fetch('/static/html/header.html');
-        const headerHTML = await headerResponse.text();
-        document.getElementById('page').insertAdjacentHTML('afterbegin', headerHTML);
+    const headerResponse = await fetch('/static/html/header.html');
+    const headerHTML = await headerResponse.text();
+    document.getElementById('page').insertAdjacentHTML('afterbegin', headerHTML);
 
-        const footerResponse = await fetch('/static/html/footer.html');
-        const footerHTML = await footerResponse.text();
-        document.getElementById('page').insertAdjacentHTML('beforeend', footerHTML);
+    const footerResponse = await fetch('/static/html/footer.html');
+    const footerHTML = await footerResponse.text();
+    document.getElementById('page').insertAdjacentHTML('beforeend', footerHTML);
 
-        setActiveTab();
-    } catch (error) {
-        console.error('Error loading header or footer: ', error);
-    }
+    setActiveTab();
 }
 
 // sets active and inactive tabs of the nav bar

@@ -4,30 +4,15 @@ import json
 
 app = Flask(__name__, template_folder='../www/templates', static_folder='../www/static')
 
-@app.route('/')
-def index():
-    return render_template('home.html')
+@app.route('/', defaults={'page': 'home'})
+@app.route('/<page>')
+def render_page(page):
+    valid_pages = ['home', 'ads', 'contact', 'info', 'map']
 
-# Redirect '/home' to '/'
-@app.route('/home')
-def redirect_home():
-    return redirect(url_for('index'))
-
-@app.route('/ads')
-def render_ads():
-    return render_template('ads.html')
-
-@app.route('/contact')
-def render_contact():
-    return render_template('contact.html')
-
-@app.route('/info')
-def render_info():
-    return render_template('info.html')
-
-@app.route('/map')
-def render_map():
-    return render_template('map.html')
+    if page in valid_pages:
+        return render_template(f'{page}.html')
+    
+    return redirect(url_for('render_page', page='home'))  # redirect to home page if not valid
 
 @app.route('/restaurant/<id>')
 def render_restaurant(id):
@@ -43,7 +28,6 @@ def render_restaurant(id):
         return "Restaurant not found", 404
 
     return render_template('restaurant-page.html', restaurant=restaurant)
-
 
 # allows the header and footer to get appended to pages
 @app.route('/static/html/<path:filename>')

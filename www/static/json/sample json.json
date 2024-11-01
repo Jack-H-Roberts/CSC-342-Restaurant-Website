@@ -3,10 +3,8 @@
         "id": 1,
         "name": "Jill's Grill",
         "rating": 5,
-        "review_count": "(20)",
-        "price": [
-            10, 20
-        ],
+        "review_count": 20,
+        "price": 2,
         "cuisine": [
 	        "American",
 	        "Mexican"
@@ -32,10 +30,8 @@
         "id": 2,
         "name": "Bill's Grill",
         "rating": 3,
-        "review_count": "(12)",
-        "price": [
-            5, 10
-        ],
+        "review_count": 12,
+        "price": 3,
         "cuisine": [
             "American"
         ],
@@ -61,10 +57,8 @@
         "id": 3,
         "name": "Sushi Spot",
         "rating": 4,
-        "review_count": "(45)",
-        "price": [
-            15, 30
-        ],
+        "review_count": 45,
+        "price": 1,
         "cuisine": [
             "Japanese"
         ],
@@ -90,10 +84,8 @@
         "id": 4,
         "name": "Pasta Palace",
         "rating": 5,
-        "review_count": "(90)",
-        "price": [
-            20, 40
-        ],
+        "review_count": 90,
+        "price": 5,
         "cuisine": [
             "Italian"
         ],
@@ -120,10 +112,8 @@
         "id": 5,
         "name": "The Vegan Vibe",
         "rating": 4,
-        "review_count": "(30)",
-        "price": [
-            12, 25
-        ],
+        "review_count": 30,
+        "price": 4,
         "cuisine": [
             "Vegan",
             "Healthy"
@@ -149,10 +139,8 @@
         "id": 6,
         "name": "Spice Hub",
         "rating": 4,
-        "review_count": "(75)",
-        "price": [
-            10, 25
-        ],
+        "review_count": 75,
+        "price": 3,
         "cuisine": [
             "Indian"
         ],
@@ -179,10 +167,8 @@
         "id": 7,
         "name": "Ocean's Catch",
         "rating": 3,
-        "review_count": "(22)",
-        "price": [
-            20, 35
-        ],
+        "review_count": 22,
+        "price": 2,
         "cuisine": [
             "Seafood"
         ],
