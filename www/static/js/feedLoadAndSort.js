@@ -5,6 +5,8 @@
  */
 
 // load all restaurants without sorting by default
+loadFeed();
+
 async function loadFeed() {
     await loadRestaurants();
 }
@@ -47,8 +49,8 @@ async function loadRestaurants(sortBy = null) {
                 case "Lowest Rated":        return a.rating - b.rating;
                 case "Most Reviews":        return parseInt(b.review_count) - parseInt(a.review_count);
                 case "Fewest Reviews":      return parseInt(a.review_count) - parseInt(b.review_count);
-                case "Highest Price":       return b.price[1] - a.price[1];
-                case "Lowest Price":        return a.price[1] - b.price[1];
+                case "Highest Price":       return b.price - a.price;
+                case "Lowest Price":        return a.price - b.price;
                 case "Alphabetical A-Z":    return a.name.localeCompare(b.name);
                 case "Alphabetical Z-A":    return b.name.localeCompare(a.name);
                 default: return 0;

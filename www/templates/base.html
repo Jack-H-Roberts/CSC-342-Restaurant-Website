@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenville Spotlight</title>
+    <link rel="icon" href="{{ url_for('static', filename='img/icons/Favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <script src="{{ url_for('static', filename='js/darkmode.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/setActiveTab.js') }}" defer></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div id="page">
+        {% include 'header.html' %}
+
+        <div id="main">
+            <div id="content">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+
+        {% include 'footer.html' %}
+    </div>
+</body>
+</html>

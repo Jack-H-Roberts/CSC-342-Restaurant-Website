@@ -1,10 +1,10 @@
-<html>
-<head>
-    <title>{{ restaurant.name }} - Greenville Spotlight</title>
-    <meta name="viewport" content="width=device-width">
-    <script type="text/javascript" src="/static/js/loader.js" defer></script>
-</head>
-<body>
+{% extends 'base.html' %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/restaurant-page.css') }}">
+{% endblock %}
+
+{% block content %}
     <div id="page">             
         <div id="restaurant_info">
             <div class="restaurant_heading">
@@ -43,5 +43,4 @@
             </div>
         </div>
     </div>
-</body>
-</html>
+{% endblock %}

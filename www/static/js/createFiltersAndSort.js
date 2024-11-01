@@ -4,6 +4,8 @@
  * -Ellie and Jack 10/29/24
  */
 
+createFiltersAndSort();
+
 function createFiltersAndSort(){
     createSortBy();
 
