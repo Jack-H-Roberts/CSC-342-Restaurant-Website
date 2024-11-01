@@ -9,16 +9,18 @@
     4. If some other filter is unchecked, and no other filter is checked, 
         the "All" filter is checked.
     5. If the "All" filter is checked, all other filters are unchecked.
+    6. If the "All" filter is checked, checked hidden filters are reset to hidden.
 
-    6. Clicking the "-" hides the filters. "+" reveals them again.
+    7. Clicking the "-" hides the filters. "+" reveals them again.
 
-    7. Clicking the "show more" hides or reveals other options.
+    8. Clicking the "show more" hides or reveals other options.
+    9. Checked filters remain displayed after "show less" is clicked.
 
-    -Jack 9/18/24
+    -Jack 10/31/24
 */
 
 function filters() {
-    /* 1-5 */
+    /* 1-6 */
     function handleAllCheckboxChange(allCheckbox, filterCheckboxes) {
         if (allCheckbox.checked) {
             filterCheckboxes.forEach(cb => cb.checked = false);
@@ -28,6 +30,13 @@ function filters() {
     function updateAllCheckboxState(allCheckbox, filterCheckboxes) {
         const anyChecked = Array.from(filterCheckboxes).some(cb => cb.checked);
         allCheckbox.checked = !anyChecked;
+    }
+
+    function resetHiddenItems(filterGroup) {
+        const hiddenItems = filterGroup.querySelectorAll('.hidden');
+        hiddenItems.forEach(item => {
+            item.style.display = 'none';
+        });
     }
 
     const filterGroups = document.querySelectorAll('.filter');
@@ -42,6 +51,7 @@ function filters() {
                     this.checked = true;
                 } else {
                     handleAllCheckboxChange(allCheckbox, filterCheckboxes);
+                    resetHiddenItems(group);
                 }
             });
 
@@ -54,9 +64,9 @@ function filters() {
             updateAllCheckboxState(allCheckbox, filterCheckboxes);
         }
     });
-    /* 1-5 */
+    /* 1-6 */
 
-    /* 6 */
+    /* 7 */
     document.querySelectorAll('.hide-filter').forEach(toggle => {
         toggle.addEventListener('click', function() {
             const filterContent = this.closest('.filter').querySelector('.filter-content');     
@@ -69,16 +79,23 @@ function filters() {
             }
         });
     });
-    /* 6 */
-
     /* 7 */
+
+    /* 8-9 */
     document.querySelectorAll('.show-more').forEach(showMore => {
         showMore.addEventListener('click', function() {
             const hiddenItems = this.closest('.filter-content').querySelectorAll('.hidden');
+            
             hiddenItems.forEach(item => {
-                item.style.display = item.style.display === 'none' || item.style.display === '' ? 'flex' : 'none';
+                const checkbox = item.querySelector('input[type="checkbox"]');
+                
+                if (!checkbox.checked) {
+                    item.style.display = item.style.display === 'none' || item.style.display === '' ? 'flex' : 'none';
+                } else {
+                    item.style.display = 'flex'; // keep checked items visible
+                }
             });
-
+    
             const dropdownArrow = this.querySelector('.dropdown-arrow');
             dropdownArrow.classList.toggle('rotate');
             
@@ -88,6 +105,6 @@ function filters() {
                 this.innerHTML = 'Show more <span class="dropdown-arrow">▼</span>';
             }
         });
-    });
-    /* 7 */
+    });    
+    /* 8-9 */
 }
