@@ -136,7 +136,7 @@ async function init() {
     await loadSpecificCSS();
 
     // html
-    //await loadHeaderFooter();
+    await loadHeaderFooter();
 
     // reveal content
     document.body.style.display = 'flex';
@@ -156,30 +156,4 @@ async function init() {
     }
 }
 
-//init();
-
-document.addEventListener('DOMContentLoaded', async () => {
-    // hide all content until css is loaded to prevent CLS
-    document.body.style.display = 'none';
-    
-    // css
-    await loadCommonCSS();
-    await loadSpecificCSS();
-
-    // reveal content
-    document.body.style.display = 'flex';
-
-    // js + favicon
-    addFavicon();
-    await loadCommonScripts();
-    await loadSpecificScripts();
-
-    // move to ID if applicable
-    const hash = window.location.hash;
-    if (hash) {
-        const targetElement = document.querySelector(hash);
-        if (targetElement) {
-            targetElement.scrollIntoView({behavior: 'smooth'});
-        }
-    }
-});
+init();
