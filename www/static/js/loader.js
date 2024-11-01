@@ -74,15 +74,17 @@ async function loadSpecificScripts() {
     const path = window.location.pathname;
 
     if (path === '/' || path === '/home') {
+        await loadScript('/static/js/createFiltersAndSort.js')
         await loadScript('/static/js/filters.js');
-        await loadScript('/static/js/createHomepage.js')
-        await loadScript('/static/js/data.js')
+        await loadScript('/static/js/feedLoadAndSort.js')
+
+        await createFiltersAndSort(); // must occur before filters()
         filters();
-        createHomepage();
-        data();
+        loadFeed();
     } else if (path === '/map') {
         await loadScript('/static/js/map.js');
         await loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
+
         map();
     }
 }

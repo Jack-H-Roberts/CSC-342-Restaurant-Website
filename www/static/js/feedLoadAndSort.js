@@ -5,12 +5,12 @@
  */
 
 // load all restaurants without sorting by default
-async function data() {
+async function loadFeed() {
     await loadRestaurants();
 }
 
 // load all restaurants with sorting
-async function search() {
+async function sortFeed() {
     const sortBy = document.getElementById("sort-by").value;
     await loadRestaurants(sortBy);
 }

@@ -4,7 +4,7 @@
  * -Ellie and Jack 10/29/24
  */
 
-function createHomepage(){
+function createFiltersAndSort(){
     createSortBy();
 
     const filterTitles = ["Services", "Ambiance", "Cuisine", "Availability", "Special Features", "Rating", "Price", "Reviews"];
