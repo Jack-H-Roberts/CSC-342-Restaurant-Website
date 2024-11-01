@@ -34,6 +34,11 @@ function createSortBy(){
         option.textContent = value;
         sortBy.appendChild(option);
     });
+
+    // call sortFeed() from feedLoadAndSort.js every time the dropdown is changed
+    sortBy.onchange = function() {
+        sortFeed();
+    }
 }
 
 // creates each filter and filter options for search
