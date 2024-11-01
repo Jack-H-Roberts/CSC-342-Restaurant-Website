@@ -36,8 +36,9 @@ def serve_html(filename):
 
 @app.route('/data', methods=['GET'])
 def get_data():
-    # Load JSON data from the file
-    with open('sample json.json') as json_file:
+    json_file_path = os.path.join(app.root_path, '../www/static/json/sample json.json')
+    
+    with open(json_file_path) as json_file:
         data = json.load(json_file)
     return jsonify(data)
 
