@@ -9,18 +9,24 @@
 
 {% block content %}
     <div class="spacer"></div>
+
     <div id="search-bar">
         <select id="sort-by"></select>
+
         <svg id="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <path d="M7 10l5 5 5-5H7z"/>
         </svg>
+
         <input type="text" placeholder="Location, Restaurant, or Cuisine">
         <button id="searchButton" onclick="sortFeed()">Search</button>
     </div>
+
     <div class="spacer"></div>
+
     <div id="filters-container">
         <div id="filters"></div>
     </div>
+
     <div id="feed-container"></div>
-    <div id="right-section"></div>
+    <div class="spacer"></div>
 {% endblock %}

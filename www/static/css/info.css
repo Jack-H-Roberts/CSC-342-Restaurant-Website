@@ -91,43 +91,4 @@ INFO ITEMS
     color: var(--accent);
     opacity: 0.8;
 }
-
-@media (max-width: 600px) {
-    #team {
-        grid-template-columns: 1fr;
-        column-gap: 0;
-        row-gap: 20px; 
-        padding-bottom: 0;
-    }
-
-    .member {
-        max-width: 100%; 
-        padding: 10px;
-    }
-
-    .headshot {
-        width: 150px;
-        height: 150px;
-    }
-
-    .name {
-        font-size: 24px;
-    }
-
-    .member-title {
-        font-size: 18px;
-    }
-
-    #info-container {
-        margin: 0 5%;
-    }
-
-    .info-item {
-        margin: 0 0 40px 0;
-    }
-
-    .member-description {
-        padding: 0 10px; 
-    }
-}
 /************************************/
