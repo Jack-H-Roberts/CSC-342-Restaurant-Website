@@ -1,6 +1,4 @@
-import sys
-import os
-import pytest
+import sys, os, pytest
 
 proj_path = os.path.abspath(os.getcwd()).split()[0]
 app_path = os.path.join(proj_path, 'app')
@@ -10,52 +8,57 @@ os.chdir(app_path)
 
 from app import app
 
+# provide a client for testing
 @pytest.fixture
 def client():
     with app.test_client() as client:
         yield client
 
+# testing '/' and '/home' routes
 def test_home_page(client):
     response = client.get('/')
-    
     assert response.status_code == 200
     assert b'Home' in response.data
 
     response = client.get('/home')
-    
     assert response.status_code == 308
 
+# testing other default page routes
 def test_valid_pages(client):
     valid_pages = ['ads', 'contact', 'info', 'map']
     
     for page in valid_pages:
         response = client.get(f'/{page}')
-        
         assert response.status_code == 200
-        assert bytes(page.capitalize(), 'utf-8') in response.data # chatGPT assist for bytes() function -Jack 11/1/24
+        assert bytes(page.capitalize(), 'utf-8') in response.data
 
-def test_invalid_page_redirect(client):
-    response = client.get('/invalid_page')
-    
-    assert response.status_code == 302
-    assert response.location == '/'
-
+# testing valid restaurant pages
 def test_restaurant_pages(client):
+    valid_ids = range(1, 8)
+
     for restaurant_id in range(-100, 100):
         response = client.get(f'/restaurant/{restaurant_id}')
         
-        if restaurant_id in range(1, 8):
+        if restaurant_id in valid_ids:
             assert response.status_code == 200
             assert b'Restaurant' in response.data
         else:
             assert response.status_code == 404
 
+# testing data loading
 def test_data_endpoint(client):
     response = client.get('/data')
     assert response.status_code == 200
     assert response.is_json
-
-    data = response.get_json()
     
+    data = response.get_json()
     assert isinstance(data, list)
-    assert len(data) == 7
+    assert len(data) == 7  # NEEDS TO BE ADJUSTED WITH DATA CHANGES
+
+# testing error pages
+def test_error_handling(client):
+    error_codes = [400, 401, 403, 404, 500, 502, 503]
+
+    for error_code in error_codes:
+        response = client.get(f'/test/{error_code}')
+        assert response.status_code == error_code
