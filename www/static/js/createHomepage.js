@@ -69,34 +69,34 @@ async function search() {
         if (!response.ok) {
             throw new Error(`Response status: ${response.status}`);
         }
-        
+
         let places = await response.json();
         
+        // Filter based on search query
         places = places.filter(place => 
             place.name.toLowerCase().includes(keyValue) ||
             place.address.toLowerCase().includes(keyValue) ||
             place.cuisine.some(cuisine => cuisine.toLowerCase().includes(keyValue))
         );
 
-        // Sort based on `sortBy` criteria
-        places = places.sort((a, b) => {
-            switch (sortBy) {
-                case "Highest Rated":
-                    return b.rating - a.rating;
-                case "Lowest Rated":
-                    return a.rating - b.rating;
-                case "Most Reviews":
-                    return parseInt(b.review_count.replace(/\D/g, '')) - parseInt(a.review_count.replace(/\D/g, ''));
-                case "Highest Price":
-                    return b.price[1] - a.price[1];
-                case "Lowest Price":
-                    return a.price[1] - b.price[1];
-                case "Alphabetical A-Z":
-                    return a.name.localeCompare(b.name);
-                case "Alphabetical Z-A":
-                    return b.name.localeCompare(a.name);
-                default:
-                    return 0;
+        // Sorting logic based on selected criteria
+        places.sort((a, b) => {
+            if (sortBy === "Highest Rated") {
+                return b.rating - a.rating;
+            } else if (sortBy === "Lowest Rated") {
+                return a.rating - b.rating;
+            } else if (sortBy === "Most Reviews") {
+                return parseInt(b.review_count.replace(/\D/g, '')) - parseInt(a.review_count.replace(/\D/g, ''));
+            } else if (sortBy === "Highest Price") {
+                return b.price[1] - a.price[1];
+            } else if (sortBy === "Lowest Price") {
+                return a.price[1] - b.price[1];
+            } else if (sortBy === "Alphabetical A-Z") {
+                return a.name.localeCompare(b.name);
+            } else if (sortBy === "Alphabetical Z-A") {
+                return b.name.localeCompare(a.name);
+            } else {
+                return 0; // default case if no sort option matches
             }
         });
 
