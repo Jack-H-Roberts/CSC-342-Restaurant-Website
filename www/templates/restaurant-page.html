@@ -5,42 +5,38 @@
 {% endblock %}
 
 {% block content %}
-    <div id="page">             
-        <div id="restaurant_info">
-            <div class="restaurant_heading">
-                <div class="restaurant_summary">
-                    <h2>{{ restaurant.name }}</h2>
-                    <p>
-                        {{ restaurant.address }}<br>
-                        {{ "$" * restaurant.price }}<br>
-                        {{ "⭐" * restaurant.rating }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
-                    </p>
-                </div>
-                <img src="/static/img/defaults/DefaultRestaurant.png" id="restaurant_photo" alt="{{ restaurant.name }}">
-            </div>
+    <div class="restaurant_heading">
+        <div class="restaurant_summary">
+            <h2>{{ restaurant.name }}</h2>
+            <p>
+                {{ restaurant.address }}<br>
+                {{ "$" * restaurant.price }}<br>
+                {{ "⭐" * restaurant.rating }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
+            </p>
+        </div>
+        <img src="/static/img/defaults/DefaultRestaurant.png" id="restaurant_photo" alt="{{ restaurant.name }}">
+    </div>
 
-            <div id="restaurant_menu_container">
-                <div class="center-container">
-                    <h1>Menu Items</h1>
-                </div>
-                
-                <div class="info-item">
-                    {% for menu_item in restaurant['menu items'] %}
-                        <p class="menu-item">
-                            <span class="food-name">{{ menu_item[0] }}</span>: 
-                            <span class="food-description">{{ menu_item[2] }}</span>
-                        </p>
-                        <span class="price">${{ menu_item[1] }}</span>
-                    {% endfor %}
-                </div>
+    <div id="restaurant_menu_container">
+        <div class="center-container">
+            <h1>Menu Items</h1>
+        </div>
+        
+        <div class="info-item">
+            {% for menu_item in restaurant['menu items'] %}
+                <p class="menu-item">
+                    <span class="food-name">{{ menu_item[0] }}</span>: 
+                    <span class="food-description">{{ menu_item[2] }}</span>
+                </p>
+                <span class="price">${{ menu_item[1] }}</span>
+            {% endfor %}
+        </div>
 
-                <div id="reviews">
-                    <h2>Reviews</h2>
-                    {% for review in restaurant.reviews %}
-                        <span class="review-line">{{ review }}</span><br>
-                    {% endfor %}
-                </div>
-            </div>
+        <div id="reviews">
+            <h2>Reviews</h2>
+            {% for review in restaurant.reviews %}
+                <span class="review-line">{{ review }}</span><br>
+            {% endfor %}
         </div>
     </div>
 {% endblock %}

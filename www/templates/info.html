@@ -5,83 +5,81 @@
 {% endblock %}
 
 {% block content %}
-    <div id="main">
-        <h1>About Us</h1>
-        <div id="team">
-            <a href="https://github.com/ELJ5">
-                <div class="member">
-                    <img src="/static/img/defaults/DefaultProfile.png" class="headshot">
-                    <p class="name">Ellie</p>
-                    <p class="member-title">Developer</p>
-                    <p class="member-description">Hi! I'm Ellie. I'm a computer science and math major from Atlanta and am interested in software development and data science. My favorite restaurant in Greenville is Rock'y Hot Chicken Shack.</p>
-                </div>
-            </a>
-            <a href="https://github.com/CosmosSolitarus">
-                <div class="member">
-                    <img src="/static/img/people/Jack.jpg" class="headshot">
-                    <p class="name">Jack</p>
-                    <p class="member-title">Developer</p>
-                    <p class="member-description">Hey I'm Jack and I'm majoring in math and computer science. I will be graduating in May of 2025 and I live in Atlanta, GA. After graduation I will be pursuing a career in data science.</p>
-                </div>
-            </a>
-            <a href="https://github.com/CaseRiddle056">
-                <div class="member">
-                    <img src="/static/img/defaults/DefaultProfile.png" class="headshot">
-                    <p class="name">Case</p>
-                    <p class="member-title">Designer</p>
-                    <p class="member-description">I’m Case, I worked with CSS to tackle the design aspects of our website. I’m a computer science major with a career interest in data science.</p>
-                </div>
-            </a>
-            <a href="https://github.com/CollinRiddle">
-                <div class="member">
-                    <img src="/static/img/people/Collin.jpg" class="headshot">
-                    <p class="name">Collin</p>
-                    <p class="member-title">Content</p>
-                    <p class="member-description">Hey all! I'm Collin Riddle and I'm the content specialist for this project. I'm a current Junior here at Furman with a strong interest in the fields of Cybersecurity.</p>
-                </div>
-            </a>
+    <h1>About Us</h1>
+    <div id="team">
+        <a href="https://github.com/ELJ5">
+            <div class="member">
+                <img src="/static/img/defaults/DefaultProfile.png" class="headshot">
+                <p class="name">Ellie</p>
+                <p class="member-title">Developer</p>
+                <p class="member-description">Hi! I'm Ellie. I'm a computer science and math major from Atlanta and am interested in software development and data science. My favorite restaurant in Greenville is Rock'y Hot Chicken Shack.</p>
+            </div>
+        </a>
+        <a href="https://github.com/CosmosSolitarus">
+            <div class="member">
+                <img src="/static/img/people/Jack.jpg" class="headshot">
+                <p class="name">Jack</p>
+                <p class="member-title">Developer</p>
+                <p class="member-description">Hey I'm Jack and I'm majoring in math and computer science. I will be graduating in May of 2025 and I live in Atlanta, GA. After graduation I will be pursuing a career in data science.</p>
+            </div>
+        </a>
+        <a href="https://github.com/CaseRiddle056">
+            <div class="member">
+                <img src="/static/img/defaults/DefaultProfile.png" class="headshot">
+                <p class="name">Case</p>
+                <p class="member-title">Designer</p>
+                <p class="member-description">I’m Case, I worked with CSS to tackle the design aspects of our website. I’m a computer science major with a career interest in data science.</p>
+            </div>
+        </a>
+        <a href="https://github.com/CollinRiddle">
+            <div class="member">
+                <img src="/static/img/people/Collin.jpg" class="headshot">
+                <p class="name">Collin</p>
+                <p class="member-title">Content</p>
+                <p class="member-description">Hey all! I'm Collin Riddle and I'm the content specialist for this project. I'm a current Junior here at Furman with a strong interest in the fields of Cybersecurity.</p>
+            </div>
+        </a>
+    </div>
+
+    <div id="info-container">
+        <div class="center-container">
+            <h1>Our Site</h1>
+        </div>
+        <div class="info-item">
+            <p>
+                Here on Taste of Greenville, we have a goal which is to provide easy access to information 
+                about restaurants in Greenville and the surrounding areas. We provide the ability to filter restaurants by 
+                food type, price point, relative location, hours, and services they offer (dine-in, takeout, delivery, etc.), 
+                popular food dishes, and many more features. We provide all the information you could possibly need in one 
+                easy-to-use location. Here, we love to listen to feedback and continually improve our website, so you can 
+                always access our form below, or email us at <a href="/contact"><u>TasteOfGreenville@gmail.com</u></a>. Enjoy and thanks for visiting!
+            </p>
         </div>
 
-        <div id="info-container">
-            <div class="center-container">
-                <h1>Our Site</h1>
-            </div>
-            <div class="info-item">
+        <div class="center-container">
+            <h1>FAQ</h1>
+        </div>
+        
+        <div class="info-item">
+            <b>Why did you make this?</b>
+            <p>
+                We are students working on a project for our web design class. Our inspiration is <a href="https://www.matchgame.info"><u>matchgame.info</u></a>.
+            </p>
+            <b>How does this website work?</b>
+            <p>
+                Our main functions of the website is to use our navigation and selection menus to choose exactly what you would like
+                whether that be how late they open, or if they can deliver right to your door, the choice is yours! After selecting,
+                we will show you a list of fitting restaurants with all kinds of details relative to it, and a few recommendations on
+                others you might like.
+            </p>
+            <b>What if I don't see a restaurant I'm looking for?</b>
+            <p>Send us a request <a href="/contact">here</a>, or email us at <a href="/contact"><u>TasteOfGreenville@gmail.com!</u></a></p>
+            <div id="privacy-policy">
+                <b>What is your privacy policy? How is my data handled?</b>
                 <p>
-                    Here on Taste of Greenville, we have a goal which is to provide easy access to information 
-                    about restaurants in Greenville and the surrounding areas. We provide the ability to filter restaurants by 
-                    food type, price point, relative location, hours, and services they offer (dine-in, takeout, delivery, etc.), 
-                    popular food dishes, and many more features. We provide all the information you could possibly need in one 
-                    easy-to-use location. Here, we love to listen to feedback and continually improve our website, so you can 
-                    always access our form below, or email us at <a href="/contact"><u>TasteOfGreenville@gmail.com</u></a>. Enjoy and thanks for visiting!
+                    We respect your privacy. As such, our website does not collect or store any data about you, including cookies. 
+                    No personal information is tracked, saved, or shared.
                 </p>
-            </div>
-
-            <div class="center-container">
-                <h1>FAQ</h1>
-            </div>
-            
-            <div class="info-item">
-                <b>Why did you make this?</b>
-                <p>
-                    We are students working on a project for our web design class. Our inspiration is <a href="https://www.matchgame.info"><u>matchgame.info</u></a>.
-                </p>
-                <b>How does this website work?</b>
-                <p>
-                    Our main functions of the website is to use our navigation and selection menus to choose exactly what you would like
-                    whether that be how late they open, or if they can deliver right to your door, the choice is yours! After selecting,
-                    we will show you a list of fitting restaurants with all kinds of details relative to it, and a few recommendations on
-                    others you might like.
-                </p>
-                <b>What if I don't see a restaurant I'm looking for?</b>
-                <p>Send us a request <a href="/contact">here</a>, or email us at <a href="/contact"><u>TasteOfGreenville@gmail.com!</u></a></p>
-                <div id="privacy-policy">
-                    <b>What is your privacy policy? How is my data handled?</b>
-                    <p>
-                        We respect your privacy. As such, our website does not collect or store any data about you, including cookies. 
-                        No personal information is tracked, saved, or shared.
-                    </p>
-                </div>
             </div>
         </div>
     </div>
