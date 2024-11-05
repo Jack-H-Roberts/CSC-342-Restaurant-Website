@@ -72,6 +72,11 @@ async function loadRestaurants(sortBy = null, searchQuery = "") {
 function displayRestaurants(places) {
     const feedContainer = document.getElementById("feed-container");
 
+    if (places.length === 0) {
+        feedContainer.innerHTML = "No results found";
+        return;
+    }
+
     places.forEach((currPlace, index) => {
         const newItem = createRestaurantInfo(currPlace);
 
