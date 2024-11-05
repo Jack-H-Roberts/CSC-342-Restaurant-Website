@@ -7,8 +7,20 @@ MAP
     border-radius: 15px;
     border: 5px solid var(--accent);
     box-shadow: 0 0 25px var(--shadow);
-    display: block;
-    margin: auto;
+    display: inline-block;
+    vertical-align: top;
+    margin: 0px;
 }
+/************************************/
 
+
+/*
+MOBILE
+*/
+@media (max-width: 1150px) {
+    #map {
+        height: 75vw;
+        width: 75vw;
+    }
+}
 /************************************/
