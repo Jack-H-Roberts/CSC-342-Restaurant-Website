@@ -43,9 +43,11 @@ async function loadRestaurants(sortBy = null, searchQuery = "") {
         return;
     }
 
+    // NEEDS TO SEARCH OTHER ATTRIBUTES WHEN WE GET REAL DATA
     // filters out by title according to search query
     const filteredPlaces = places.filter(place => 
         place.name.toLowerCase().includes(searchQuery)
+        // || place.cuisine.toLowerCase().includes(searchQuery)   // example
     );
 
     // determines sorting method
