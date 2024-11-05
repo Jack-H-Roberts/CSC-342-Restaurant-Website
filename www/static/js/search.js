@@ -1,7 +1,7 @@
 /**
  * This code populates the feed on the home page.
  * 
- * -Ellie and Jack 10/29/24
+ * -Ellie, Case, and Jack 11/5/24
  */
 
 // load all restaurants without sorting by default
@@ -16,6 +16,13 @@ async function sortFeed() {
     const sortBy = document.getElementById("sort-by").value;
     const searchQuery = document.querySelector("#search-bar input").value.toLowerCase();
     await loadRestaurants(sortBy, searchQuery);
+}
+
+// allows user to press `ENTER` to search
+function trySearch(e) {
+    if (e.keyCode === 13) {
+        sortFeed();
+    }
 }
 
 // fetch data from json file
