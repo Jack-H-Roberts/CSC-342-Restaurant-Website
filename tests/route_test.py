@@ -30,7 +30,7 @@ def test_valid_pages(client):
     for page in valid_pages:
         response = client.get(f'/{page}')
         assert response.status_code == 200
-        assert bytes(page.capitalize(), 'utf-8') in response.data
+        assert bytes(page.capitalize(), 'utf-8') in response.data   # ChatGPT assisted for bytes() function -Jack 11/5/24
 
 # testing valid restaurant pages
 def test_restaurant_pages(client):

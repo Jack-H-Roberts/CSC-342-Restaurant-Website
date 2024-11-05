@@ -18,7 +18,6 @@ async function sortFeed() {
     await loadRestaurants(sortBy, searchQuery);
 }
 
-
 // fetch data from json file
 async function fetchData(file) {
     try {
