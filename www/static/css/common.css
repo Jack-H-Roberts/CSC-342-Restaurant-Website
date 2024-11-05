@@ -213,38 +213,6 @@ NAV BAR
 
 
 /*
-HAMBURGER MENU
-*/
-#hamburger-menu {
-    position: absolute;
-    top: 168px;
-    left: 10px;
-    background-color: var(--foreground-transparent);
-    border-radius: 10px;
-    flex-direction: column;
-    padding: 10px;
-    cursor: pointer;
-}
-
-#hamburger-menu svg {
-    display: block;
-    width: 32px;
-    padding: 10px;
-    fill: var(--text);
-}
-
-#hamburger-menu svg:hover {
-    fill: var(--accent);
-}
-
-#hamburger-menu-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-}
-/********************************************/
-
-
-/*
 PAGE
 */
 #page {
@@ -408,15 +376,6 @@ MOBILE
 
     #copy-right {
         font-size: 16px;
-    }
-
-    #hamburger-menu {
-        display: block;
-    }
-
-    #hamburger-menu-container {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
     }
 }
 /********************************************/
