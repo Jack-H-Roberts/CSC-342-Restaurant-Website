@@ -1,0 +1,127 @@
+/**
+ * This code populates the feed on the home page.
+ * 
+ * -Ellie and Jack 10/29/24
+ */
+
+// load all restaurants without sorting by default
+loadFeed();
+
+async function loadFeed() {
+    await loadRestaurants();
+}
+
+// load all restaurants with sorting
+async function sortFeed() {
+    const sortBy = document.getElementById("sort-by").value;
+    const searchQuery = document.querySelector("#search-bar input").value.toLowerCase();
+    await loadRestaurants(sortBy, searchQuery);
+}
+
+
+// fetch data from json file
+async function fetchData(file) {
+    try {
+        const response = await fetch(file);
+        if (!response.ok) throw new Error(`Response status: ${response.status}`);
+        return await response.json();
+    } catch (error) {
+        console.error(error.message);
+        return [];
+    }
+}
+
+// sorts restaurants according to #sort-by dropdown, if provided
+async function loadRestaurants(sortBy = null, searchQuery = "") {
+    const file = "/static/json/sample json.json";
+    document.getElementById("feed-container").innerHTML = "";
+
+    const places = await fetchData(file);
+
+    if (!places.length) {
+        document.getElementById("feed-container").innerHTML = "No Results";
+        return;
+    }
+
+    // NEEDS TO SEARCH OTHER ATTRIBUTES WHEN WE GET REAL DATA
+    // filters out by title according to search query
+    const filteredPlaces = places.filter(place => 
+        place.name.toLowerCase().includes(searchQuery)
+        // || place.cuisine.toLowerCase().includes(searchQuery)   // example
+    );
+
+    // determines sorting method
+    if (sortBy) {
+        filteredPlaces.sort((a, b) => {
+            switch (sortBy) {
+                case "Highest Rated":       return b.rating - a.rating;
+                case "Lowest Rated":        return a.rating - b.rating;
+                case "Most Reviews":        return parseInt(b.review_count) - parseInt(a.review_count);
+                case "Fewest Reviews":      return parseInt(a.review_count) - parseInt(b.review_count);
+                case "Highest Price":       return b.price - a.price;
+                case "Lowest Price":        return a.price - b.price;
+                case "Alphabetical A-Z":    return a.name.localeCompare(b.name);
+                case "Alphabetical Z-A":    return b.name.localeCompare(a.name);
+                default: return 0;
+            }
+        });
+    }
+
+    displayRestaurants(filteredPlaces);
+}
+
+// displays the restuarants in the feed
+function displayRestaurants(places) {
+    const feedContainer = document.getElementById("feed-container");
+
+    if (places.length === 0) {
+        feedContainer.innerHTML = "No results found";
+        return;
+    }
+
+    places.forEach((currPlace, index) => {
+        const newItem = createRestaurantInfo(currPlace);
+
+        // adds top and bottom feed item classes for css styling
+        // a feed item can be BOTH the top and the bottom filter, so no "else if"
+        if (index === 0) newItem.classList.add("top-feed");
+        if (index === places.length - 1) newItem.classList.add("bottom-feed");
+
+        feedContainer.appendChild(newItem);
+    });
+}
+
+// builds a feed-item div with all of the restaurant info
+function createRestaurantInfo(currPlace) {
+    const feedItem = document.createElement("div");
+    feedItem.className = "feed-item";
+
+    const link = document.createElement("a");
+    link.href = `/restaurant/${currPlace.id}`;
+    link.style.textDecoration = 'none';
+
+    const textContent = document.createElement("div");
+    textContent.className = "feed-text";
+    textContent.innerHTML = `
+        ${currPlace.name}<br>
+        ${currPlace.address}<br>
+        ${"$".repeat(currPlace.price)}<br>
+        ${"⭐".repeat(Math.round(currPlace.rating))} ${currPlace.rating} (${currPlace.review_count})
+    `;
+
+    link.appendChild(textContent);
+
+    const imageWrapper = document.createElement("div");
+
+    const image = document.createElement("img");
+    image.src = "/static/img/defaults/DefaultRestaurant.png";
+    image.className = "feed-picture";
+    
+    imageWrapper.appendChild(image);
+
+    feedItem.appendChild(textContent);
+    feedItem.appendChild(imageWrapper);
+
+    return feedItem;
+}
+

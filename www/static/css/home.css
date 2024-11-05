@@ -7,18 +7,6 @@ STRUCTURE
     grid-template-rows: auto auto;
     column-gap: 10%;
 }
-
-#right-section {
-    /*
-    background-color: var(--alt-background);
-    border: 1px solid var(--border);
-    box-shadow: 0 0 25px var(--shadow);
-    border-top-left-radius: 10px;
-    border-bottom-left-radius: 10px;
-    padding: 10px;
-    */
-    background-color: transparent;
-}
 /**************************************************/
 
 
@@ -132,6 +120,7 @@ FILTERS
     border-left: 0px;
     border-bottom: none;
     padding: 10px;
+    min-width: 250px;
     position: relative;
 }
 
@@ -155,7 +144,7 @@ FILTERS
 .filter-content {
     display: block;
     overflow: hidden;
-    max-height: 300px;
+    max-height: 350px;
     transition: max-height 0.3s ease-in-out;
 }
 
@@ -249,36 +238,29 @@ input[type="checkbox"]:checked::after {
 /*
 FEED
 */
-#feed {
+/*
+#feed-container {
     box-shadow: 0 0 25px var(--shadow);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    max-height: 1000px;
-    overflow-y: auto;
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none;  /* Internet Explorer */
 }
-
-#feed::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, and Edge */
-}
+*/
 
 .feed-item {
     background-color: var(--alt-background);
-    border-top: 1px solid var(--border);
+    border: 1px solid var(--border);
+    border-bottom: none;
     display: grid;
     grid-template-columns: auto 250px;
 }
 
-#top-feed {
+.top-feed {
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
-    border-top: none;
 }
 
-#bottom-feed {
+.bottom-feed {
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
+    border-bottom: 1px solid var(--border);;
 }
 
 .feed-text {
@@ -292,29 +274,26 @@ FEED
 }
 /************************************/
 
-
+ 
 /*
 MOBILE
 */
-@media (max-width: 600px) {
-    #right-section {
+@media (max-width: 1150px) {
+    #content {
+        display: block;
+    }
+
+    #filters-container {
         display: none;
     }
 
-    #content {
-        column-gap: 5px;
+    #feed-container {
+        margin-left: 10%;
+        margin-right: 10%;
     }
 
-    #search-bar input[type="text"] {
-        font-size: 24px;
-    }
-    
-    #searchButton {
-        font-size: 24px;
-    }
-    
-    #sort-by {
-        font-size: 24px;
+    #search-bar {
+        justify-self: center;
     }
 }
 /************************************/
