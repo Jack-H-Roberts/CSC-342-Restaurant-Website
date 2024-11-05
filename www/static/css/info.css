@@ -41,7 +41,7 @@ TEAM
     font-size: 20px;
 }
 
-#team > a > div {
+#team a div {
     background-color: var(--foreground-transparent);
     padding: 20px;
     border-radius: 15px;
@@ -49,7 +49,7 @@ TEAM
 }
 
 /* ChatGPT assist for the hover element - Case Riddle 9/22/24 */
-#team > a > div:hover {
+#team a div:hover {
     transform: translateY(-10px);
     box-shadow: 0 10px 20px var(--shadow);
 }
@@ -91,43 +91,76 @@ INFO ITEMS
     color: var(--accent);
     opacity: 0.8;
 }
+/************************************/
 
-@media (max-width: 600px) {
+
+/*
+MOBILE
+*/
+@media (max-width: 1150px) {
     #team {
-        grid-template-columns: 1fr;
-        column-gap: 0;
-        row-gap: 20px; 
-        padding-bottom: 0;
+        display: block;
+    }
+
+    #team a {
+        display: block;
+        width: 80vw;
+        margin-bottom: 40px;
     }
 
     .member {
-        max-width: 100%; 
-        padding: 10px;
+        max-width: none;
+        font-size: 30px;
     }
 
-    .headshot {
-        width: 150px;
-        height: 150px;
+    .name {
+        font-size: 40px;
+    }
+    
+    .member-title {
+        font-size: 34px;
+    }
+
+    .info-item {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 800px) {
+    .member {
+        font-size: 20px;
     }
 
     .name {
         font-size: 24px;
     }
+    
+    .member-title {
+        font-size: 22px;
+    }
 
+    .info-item {
+        font-size: 20px;
+    }
+}
+
+/*
+@media (max-width: 450px) {
+    .member {
+        font-size: 16px;
+    }
+
+    .name {
+        font-size: 20px;
+    }
+    
     .member-title {
         font-size: 18px;
     }
 
-    #info-container {
-        margin: 0 5%;
-    }
-
     .info-item {
-        margin: 0 0 40px 0;
-    }
-
-    .member-description {
-        padding: 0 10px; 
+        font-size: 16px;
     }
 }
+*/
 /************************************/

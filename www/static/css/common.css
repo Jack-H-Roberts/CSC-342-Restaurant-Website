@@ -36,7 +36,7 @@ a {
     text-decoration: none;
 }
 
-.h1-container {
+.center-container {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -45,8 +45,9 @@ a {
 h1 {
     border-radius: 25px;
     background: var(--alt-background);
-    width: 600px;
-    height: 40px;
+    width: 60vw;
+    max-width: 600px;
+    height: auto;
     box-shadow: 2px 5px var(--border);
     margin: 0px 0px 40px 0px;
     text-align: center;
@@ -178,82 +179,11 @@ BANNER
 /*
 NAV BAR
 */
-
-nav {
-    box-shadow: 0 10px 10px -1px var(--shadow);
-}
-
-nav ul {
-    /* width: 100%; */
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(6, auto); /*Maintains consistent gaps between 6 nav bar elements*/
-    grid-column-gap: 230px; 
-    width: auto; 
-    justify-content: center; 
-    padding: 0;
-}
-
-nav li {
-    width: 80%;
-    height: 100%;
-}
-
-nav a {
-    height: 100%;
-    /* padding: 0 30px; */
-    /* text-decoration:none; */
-    display: flex;
-    align-items: center;
-}
-
-nav li:first-child{
-    margin-right: auto;
-}
-
-.side-bar{
-    position: fixed;
-    top: 0;
-    right: 0;
-    grid-template-columns: repeat(6, auto); /*Maintains consistent gaps between 6 nav bar elements*/
-    grid-column-gap: 150px; 
-    height: 100vh;
-    width: 250px;
-    z-index: 999;
-    backdrop-filter: blur(10px);
-    display: none;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-}
-
-.side-bar.visible {
-    display: flex; /* Visible when 'visible' class is added */
-}
-
-.side-bar li{
-    width: 100%;
-}
-
-.side-bar a{
-    width: 100%;
-}
-
-@media(max-width: 800px) {
-    .hideOnMobile{
-        display: none;
-    }
-
-    .hamburger-menu-class {
-        margin-left: 94vw;
-    }
-} 
-
-/* #nav-bar-container {
+#nav-bar-container {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
     box-shadow: 0 6px 8px -1px var(--shadow);
-} */
+}
 
 .active-tab {
     background-color: var(--alt-background);
@@ -270,13 +200,17 @@ nav li:first-child{
     font-size: 25px;
 }
 
+#nav-contact {
+    border-right: none;
+}
+
 .inactive-tab:hover {
     background-color: var(--alt-background);
     color: var(--accent);
     cursor: pointer;
 }
+/********************************************/
 
-/*******************************************/
 
 /*
 PAGE
@@ -295,17 +229,6 @@ HEADER
 #header {
     background-color: var(--alt-background);
     margin-bottom: 50px;
-}
-/********************************************/
-
-
-/*
-MAIN
-*/
-#main {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
 }
 /********************************************/
 
@@ -374,25 +297,85 @@ FOOTER
 /*
 MOBILE
 */
-@media (max-width: 600px) {
+@media (max-width: 1150px) {
+    h1 {
+        font-size: 40px;
+    }
+
     .active-tab {
-        font-size: 30px;
+        font-size: 40px;
     }
     
     .inactive-tab {
+        font-size: 40px;
+    }
+
+    #footer a {
         font-size: 30px;
     }
 
-    #footer {
-        font-size: 24px;
+    .footer-title {
+        font-size: 40px;
     }
 
-    #footer div {
-        font-size: 24px;
-    }
-
-    #footer div a {
-        font-size: 24px;
+    #copy-right {
+        font-size: 28px;
     }
 }
-/************************************/
+
+@media (max-width: 800px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    .active-tab {
+        font-size: 24px;
+    }
+    
+    .inactive-tab {
+        font-size: 24px;
+    }
+
+    #footer a {
+        font-size: 20px;
+    }
+
+    .footer-title {
+        font-size: 24px;
+    }
+
+    #copy-right {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 450px) {
+    #logo {
+        font-size: 18px;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+
+    #nav-bar-container {
+        display: none;
+    }
+
+    #footer-links {
+        display: block;
+    }
+
+    #footer a {
+        font-size: 18px;
+    }
+
+    .footer-title {
+        font-size: 22px;
+    }
+
+    #copy-right {
+        font-size: 16px;
+    }
+}
+/********************************************/

@@ -3,10 +3,8 @@
         "id": 1,
         "name": "Jill's Grill",
         "rating": 5,
-        "review_count": "(20)",
-        "price": [
-            10, 20
-        ],
+        "review_count": 20,
+        "price": 2,
         "cuisine": [
 	        "American",
 	        "Mexican"
@@ -26,17 +24,14 @@
 	        [
 		    "taco", 4, "chicken, cheese, tortilla"
 	        ]
-	    ],
-        "image": "/static/img/defaults/DefaultRestaurant.png"
+	    ]
     },
     {
         "id": 2,
         "name": "Bill's Grill",
         "rating": 3,
-        "review_count": "(12)",
-        "price": [
-            5, 10
-        ],
+        "review_count": 12,
+        "price": 3,
         "cuisine": [
             "American"
         ],
@@ -56,36 +51,143 @@
             [
             "steak", 4, "just a plain piece of steak"
             ]
-        ],
-        "image": "/static/img/defaults/DefaultRestaurant.png"
+        ]
     },
     {
         "id": 3,
-        "name": "Bob's Burgers",
-        "rating": 3.6,
-        "review_count": "(1)",
-        "price": [
-            5, 10
-        ],
+        "name": "Sushi Spot",
+        "rating": 4,
+        "review_count": 45,
+        "price": 1,
         "cuisine": [
-	        "American"
-	    ],
-        "Service": [
-	        "Dine-in"
-	    ],
-        "address": "10 Second Street",
-        "reviews": [
-            "Saw a rat but good burger",
-            "Staff is funny"
+            "Japanese"
         ],
-	    "menu items" : [
-	        [
-		    "burger", 5, "bun, tomato, beef, lettuce"
-	        ],
-	        [
-		    "Supreme Cheesecurger", 10, "bun, cheese, beef, lettuce, tomato, grilled onion, special sause"
-	        ]
-	    ],
-        "image": "/static/img/defaults/DefaultRestaurant.png"
+        "Service": [
+            "Dine-in",
+            "Takeout"
+        ],
+        "address": "202 Sushi Ave",
+        "reviews": [
+            "Great sushi and ambiance!",
+            "Fresh fish, will be back soon!"
+        ],
+        "menu items": [
+            [
+                "Salmon Roll", 12, "salmon, rice, seaweed, cucumber"
+            ],
+            [
+                "Tuna Sashimi", 18, "tuna, soy sauce, wasabi"
+            ]
+        ]
+    },
+    {
+        "id": 4,
+        "name": "Pasta Palace",
+        "rating": 5,
+        "review_count": 90,
+        "price": 5,
+        "cuisine": [
+            "Italian"
+        ],
+        "Service": [
+            "Dine-in",
+            "Takeout",
+            "Delivery"
+        ],
+        "address": "303 Pasta Blvd",
+        "reviews": [
+            "Best pasta outside of Italy!",
+            "Perfect for a date night!"
+        ],
+        "menu items": [
+            [
+                "Spaghetti Carbonara", 15, "spaghetti, eggs, pancetta, Parmesan, pepper"
+            ],
+            [
+                "Margherita Pizza", 18, "tomato, mozzarella, basil, olive oil"
+            ]
+        ]
+    },
+    {
+        "id": 5,
+        "name": "The Vegan Vibe",
+        "rating": 4,
+        "review_count": 30,
+        "price": 4,
+        "cuisine": [
+            "Vegan",
+            "Healthy"
+        ],
+        "Service": [
+            "All"
+        ],
+        "address": "404 Green Way",
+        "reviews": [
+            "Amazing vegan options!",
+            "Healthy and delicious."
+        ],
+        "menu items": [
+            [
+                "Vegan Burger", 14, "plant-based patty, lettuce, tomato, vegan mayo, whole-grain bun"
+            ],
+            [
+                "Kale Caesar Salad", 10, "kale, vegan Caesar dressing, croutons, capers"
+            ]
+        ]
+    },
+    {
+        "id": 6,
+        "name": "Spice Hub",
+        "rating": 4,
+        "review_count": 75,
+        "price": 3,
+        "cuisine": [
+            "Indian"
+        ],
+        "Service": [
+            "Dine-in",
+            "Takeout",
+            "Delivery"
+        ],
+        "address": "505 Curry Lane",
+        "reviews": [
+            "Authentic flavors, highly recommend!",
+            "Loved the spice and freshness."
+        ],
+        "menu items": [
+            [
+                "Butter Chicken", 15, "chicken, butter, cream, spices, tomatoes"
+            ],
+            [
+                "Vegetable Biryani", 12, "rice, vegetables, saffron, spices"
+            ]
+        ]
+    },
+    {
+        "id": 7,
+        "name": "Ocean's Catch",
+        "rating": 3,
+        "review_count": 22,
+        "price": 2,
+        "cuisine": [
+            "Seafood"
+        ],
+        "Service": [
+            "Dine-in",
+            "Delivery"
+        ],
+        "address": "606 Ocean Dr",
+        "reviews": [
+            "Good seafood but pricey.",
+            "Nice view but slow service."
+        ],
+        "menu items": [
+            [
+                "Lobster Roll", 22, "lobster, butter, brioche bun, lemon"
+            ],
+            [
+                "Fish Tacos", 18, "grilled fish, slaw, tortilla, lime"
+            ]
+        ]
     }
 ]

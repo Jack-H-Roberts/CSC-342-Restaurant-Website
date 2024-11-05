@@ -1,51 +1,53 @@
-from flask import Flask, render_template, redirect, url_for, send_from_directory, jsonify
-from flask_cors import CORS
-import os
-import json
+from flask import Flask, render_template, jsonify, abort
+import os, json
 
 app = Flask(__name__, template_folder='../www/templates', static_folder='../www/static')
-cors = CORS(app)
 
-@app.route('/')
-def index():
-    return render_template('home.html')
+# load restaurant data once at startup
+def load_restaurant_data():
+    json_file_path = os.path.join(app.root_path, '../www/static/json/sample json.json')
+    with open(json_file_path) as json_file:
+        return json.load(json_file)
 
-@app.route('/home')
-def home():
-    return render_template('home.html')
+restaurant_data = load_restaurant_data()
 
-@app.route('/ads')
-def render_ads():
-    return render_template('ads.html')
+# render default pages
+@app.route('/', defaults={'page': 'home'})
+@app.route('/<page>')
+def render_page(page):
+    valid_pages = ['home', 'ads', 'contact', 'info', 'map']
 
-@app.route('/contact')
-def render_contact():
-    return render_template('contact.html')
+    if page not in valid_pages:
+        abort(404)
 
-@app.route('/info')
-def render_info():
-    return render_template('info.html')
+    return render_template(f'{page}.html')
 
-@app.route('/map')
-def render_map():
-    return render_template('map.html')
+# render each restaurant
+@app.route('/restaurant/<int:id>')
+def render_restaurant(id):
+    if id < 1 or id > len(restaurant_data):
+        abort(404)
 
-# THIS WILL NEED TO BE CHANGED TO HANDLE ALL RESTAURANTS
-@app.route('/restaurant')
-def render_restaurant():
-    return render_template('restaurant-page.html')
+    return render_template('restaurant-page.html', restaurant=restaurant_data[id - 1])
 
-# allows the header and footer to get appended to pages
-@app.route('/static/html/<path:filename>')
-def serve_html(filename):
-    return send_from_directory(os.path.join(app.root_path, '../www/static/html'), filename)
-
+# get restaurant data
 @app.route('/data', methods=['GET'])
 def get_data():
-    # Load JSON data from the file
-    with open('sample json.json') as json_file:
-        data = json.load(json_file)
-    return jsonify(data)
+    return jsonify(restaurant_data)
+
+# error handling
+@app.errorhandler(Exception)
+def handle_error(e):
+    code = getattr(e, 'code', 500)
+    description = getattr(e, 'description', "An unexpected error occurred.")
+    
+    return render_template("error.html", code=code, description=description), code
+
+# COMMENT OUT OR REMOVE BEFORE GOING LIVE
+# error testing
+@app.route('/test/<int:error_code>')
+def test_error(error_code):
+    abort(error_code)
 
 if __name__ == '__main__':
     app.run(debug=True)
