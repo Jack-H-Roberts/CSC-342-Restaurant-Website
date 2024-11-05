@@ -14,8 +14,10 @@ async function loadFeed() {
 // load all restaurants with sorting
 async function sortFeed() {
     const sortBy = document.getElementById("sort-by").value;
-    await loadRestaurants(sortBy);
+    const searchQuery = document.querySelector("#search-bar input").value.toLowerCase();
+    await loadRestaurants(sortBy, searchQuery);
 }
+
 
 // fetch data from json file
 async function fetchData(file) {
@@ -30,7 +32,7 @@ async function fetchData(file) {
 }
 
 // sorts restaurants according to #sort-by dropdown, if provided
-async function loadRestaurants(sortBy = null) {
+async function loadRestaurants(sortBy = null, searchQuery = "") {
     const file = "/static/json/sample json.json";
     document.getElementById("feed-container").innerHTML = "";
 
@@ -41,9 +43,14 @@ async function loadRestaurants(sortBy = null) {
         return;
     }
 
+    // filters out by title according to search query
+    const filteredPlaces = places.filter(place => 
+        place.name.toLowerCase().includes(searchQuery)
+    );
+
     // determines sorting method
     if (sortBy) {
-        places.sort((a, b) => {
+        filteredPlaces.sort((a, b) => {
             switch (sortBy) {
                 case "Highest Rated":       return b.rating - a.rating;
                 case "Lowest Rated":        return a.rating - b.rating;
@@ -58,7 +65,7 @@ async function loadRestaurants(sortBy = null) {
         });
     }
 
-    displayRestaurants(places);
+    displayRestaurants(filteredPlaces);
 }
 
 // displays the restuarants in the feed
