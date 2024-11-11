@@ -1,4 +1,5 @@
-from flask import Flask, render_template, jsonify, abort
+import csv
+from flask import Flask, render_template, jsonify, abort, request
 import os, json
 
 app = Flask(__name__, template_folder='../www/templates', static_folder='../www/static')
@@ -48,6 +49,24 @@ def handle_error(e):
 @app.route('/test/<int:error_code>')
 def test_error(error_code):
     abort(error_code)
+
+@app.route('/formSubmit')
+def render_contact_submission():
+    return render_template("formSubmit.html")
+
+@app.route("/contact", methods=['POST'])
+def add_contact_info():
+    name = request.form.get('name')
+    email = request.form.get('email')
+    request_type = request.form.get('request_type')
+    information = request.form.get('information')
+
+    # Open or create CSV file and write the data
+    with open('contact-form.csv', mode='a', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow([name, email, request_type, information])
+    
+    return render_contact_submission()
 
 if __name__ == '__main__':
     app.run(debug=True)
