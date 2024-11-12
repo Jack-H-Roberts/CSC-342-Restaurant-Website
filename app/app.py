@@ -2,71 +2,81 @@ import csv
 from flask import Flask, render_template, jsonify, abort, request
 import os, json
 
-app = Flask(__name__, template_folder='../www/templates', static_folder='../www/static')
 
 # load restaurant data once at startup
-def load_restaurant_data():
+def load_restaurant_data(app):
     json_file_path = os.path.join(app.root_path, '../www/static/json/sample json.json')
     with open(json_file_path) as json_file:
         return json.load(json_file)
 
-restaurant_data = load_restaurant_data()
+def create_app(test_config=False):
+    app = Flask(__name__, template_folder='../www/templates', static_folder='../www/static')
+    app.config['TESTING'] = test_config
+    contact_csv = 'contact-form.csv'
 
-# render default pages
-@app.route('/', defaults={'page': 'home'})
-@app.route('/<page>')
-def render_page(page):
-    valid_pages = ['home', 'ads', 'contact', 'info', 'map']
+    if (test_config==True):
+        contact_csv = 'test-contact.csv'
 
-    if page not in valid_pages:
-        abort(404)
+    restaurant_data = load_restaurant_data(app)
 
-    return render_template(f'{page}.html')
+    # render default pages
+    @app.route('/', defaults={'page': 'home'})
+    @app.route('/<page>')
+    def render_page(page):
+        valid_pages = ['home', 'ads', 'contact', 'info', 'map']
 
-# render each restaurant
-@app.route('/restaurant/<int:id>')
-def render_restaurant(id):
-    if id < 1 or id > len(restaurant_data):
-        abort(404)
+        if page not in valid_pages:
+            abort(404)
 
-    return render_template('restaurant-page.html', restaurant=restaurant_data[id - 1])
+        return render_template(f'{page}.html')
 
-# get restaurant data
-@app.route('/data', methods=['GET'])
-def get_data():
-    return jsonify(restaurant_data)
+    # render each restaurant
+    @app.route('/restaurant/<int:id>')
+    def render_restaurant(id):
+        if id < 1 or id > len(restaurant_data):
+            abort(404)
 
-# error handling
-@app.errorhandler(Exception)
-def handle_error(e):
-    code = getattr(e, 'code', 500)
-    description = getattr(e, 'description', "An unexpected error occurred.")
+        return render_template('restaurant-page.html', restaurant=restaurant_data[id - 1])
+
+    # get restaurant data
+    @app.route('/data', methods=['GET'])
+    def get_data():
+        return jsonify(restaurant_data)
+
+    # error handling
+    @app.errorhandler(Exception)
+    def handle_error(e):
+        code = getattr(e, 'code', 500)
+        description = getattr(e, 'description', "An unexpected error occurred.")
+        
+        return render_template("error.html", code=code, description=description), code
+
+    # COMMENT OUT OR REMOVE BEFORE GOING LIVE
+    # error testing
+    @app.route('/test/<int:error_code>')
+    def test_error(error_code):
+        abort(error_code)
+
+    @app.route('/formSubmit')
+    def render_contact_submission():
+        return render_template("formSubmit.html")
+
+    @app.route("/contact", methods=['POST'])
+    def add_contact_info():
+        name = request.form.get('name')
+        email = request.form.get('email')
+        request_type = request.form.get('request_type')
+        information = request.form.get('information')
+
+        # Open or create CSV file and write the data
+        with open(contact_csv, mode='a', newline='') as file:
+            writer = csv.writer(file)
+            writer.writerow([name, email, request_type, information])
+        
+        return render_contact_submission()
     
-    return render_template("error.html", code=code, description=description), code
-
-# COMMENT OUT OR REMOVE BEFORE GOING LIVE
-# error testing
-@app.route('/test/<int:error_code>')
-def test_error(error_code):
-    abort(error_code)
-
-@app.route('/formSubmit')
-def render_contact_submission():
-    return render_template("formSubmit.html")
-
-@app.route("/contact", methods=['POST'])
-def add_contact_info():
-    name = request.form.get('name')
-    email = request.form.get('email')
-    request_type = request.form.get('request_type')
-    information = request.form.get('information')
-
-    # Open or create CSV file and write the data
-    with open('contact-form.csv', mode='a', newline='') as file:
-        writer = csv.writer(file)
-        writer.writerow([name, email, request_type, information])
-    
-    return render_contact_submission()
+    return app
 
 if __name__ == '__main__':
+    app = create_app()
     app.run(debug=True)

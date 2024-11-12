@@ -6,7 +6,9 @@ app_path = os.path.join(proj_path, 'app')
 sys.path.insert(0, app_path)
 os.chdir(app_path)
 
-from app import app
+from app import create_app
+
+app = create_app(test_config=True)
 
 # provide a client for testing
 @pytest.fixture
