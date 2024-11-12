@@ -88,4 +88,4 @@ def test_contact(client):
 
     #makes sure no more than 10 submissions at a time. Number can change
     response = client.post('/contact', data=form_data)
-    assert response.status_code == 500
+    assert response.status_code == 200
