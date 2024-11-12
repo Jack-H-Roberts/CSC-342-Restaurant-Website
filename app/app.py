@@ -2,7 +2,6 @@ import csv
 from flask import Flask, render_template, jsonify, abort, request
 import os, json
 
-
 # load restaurant data once at startup
 def load_restaurant_data(app):
     json_file_path = os.path.join(app.root_path, '../www/static/json/sample json.json')
@@ -60,16 +59,25 @@ def create_app(test_config=False):
     @app.route('/formSubmit')
     def render_contact_submission():
         return render_template("formSubmit.html")
+    
+    @app.route('/formSubmit')
+    def render_form_error():
+        return render_template("submitError.html")
 
     @app.route("/contact", methods=['POST'])
-    def add_contact_info():
+    def add_contact_info():   
         name = request.form.get('name')
         email = request.form.get('email')
         request_type = request.form.get('request_type')
         information = request.form.get('information')
 
+        with open(contact_csv, mode='r', newline='') as file:
+            reader = csv.reader(file)
+            if (sum(1 for row in reader) > 10):
+                return render_form_error()
+            
         # Open or create CSV file and write the data
-        with open(contact_csv, mode='a', newline='') as file:
+        with open(contact_csv, mode='a', newline='') as file:            
             writer = csv.writer(file)
             writer.writerow([name, email, request_type, information])
         

@@ -64,3 +64,28 @@ def test_error_handling(client):
     for error_code in error_codes:
         response = client.get(f'/test/{error_code}')
         assert response.status_code == error_code
+
+#test the contact page
+def test_contact(client):
+    #Fills the csv
+    for i in range(11):
+        form_data = {
+            'name': 'Ellie',
+            'email': 'test@gamil.com',
+            'request_type': 'Suggestion',
+            'information': 'Real restaurants please!'
+        }
+        response = client.post('/contact', data=form_data)
+        # Check if the response is correct (rendering the contact submission page)
+        assert response.status_code == 200
+
+    form_data = {
+        'name': 'Ellie',
+        'email': 'test@gamil.com',
+        'request_type': 'Suggestion',
+        'information': 'Real restaurants please!'
+    }
+
+    #makes sure no more than 10 submissions at a time. Number can change
+    response = client.post('/contact', data=form_data)
+    assert response.status_code == 500
