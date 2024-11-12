@@ -2,8 +2,24 @@
 
 {% block head %}
 <style>
+
     #content-container{
         margin: 0px 15% 0px 15%;
+        }
+
+    #content-container-mobile{
+        display:none;
+    }
+
+    @media(max-width: 800px) {
+    #content-container-mobile{
+        margin: 0px 15% 0px 15%;
+        display:flex;
+        }
+    #content-container{
+        margin: 0px 15% 0px 15%;
+        display:none;
+        }
     }
 
     .content-item{
@@ -117,6 +133,37 @@
             </p>
         </div>
         <div class="content-item" id="form">
+        <form action="/contact" method="post">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required><br><br>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required><br><br>
+
+            <select class="sort-content" id="contact-filter" name="request_type">
+                <option value="Missing Restaurant">Missing Restaurant</option>
+                <option value="Suggestion">Suggestion</option>
+                <option value="Bug">Found a Bug</option>
+            </select>
+            <br><br>
+            <textarea id="input-stuff" type="text" rows="20" cols="60" name="information" maxlength="10000" placeholder="Tell us something here!"></textarea><br><br>
+            
+            <input type="submit" value="Submit" id="contentButton">
+        </form>
+        </div>
+
+    </div>
+
+    <div id="content-container-mobile">
+        <div class="content-item" id="title-block">
+            <h2 id="content-title">We want to hear from you!</h2>
+
+            <p>
+                Our website is in constant development. There are many, many restaurants in Greenville and we could have potentially missed one. 
+                If we did, please let us know, as every restaurant in Greenville matters to us. Additionally, if there are any bugs, or pages that cannot be
+                found, we would like to hear about that too. Finally, any suggestions to make our website better for you, we would love to hear.
+                Please no spamming, we are trying our best out here. Thanks!
+            </p>
         <form action="/contact" method="post">
             <label for="name">Name:</label>
             <input type="text" id="name" name="name" required><br><br>
