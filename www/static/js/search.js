@@ -102,21 +102,27 @@ function createRestaurantInfo(currPlace) {
     const feedItem = document.createElement("div");
     feedItem.className = "feed-item";
 
+    //created the link element
     const link = document.createElement("a");
     link.href = `/restaurant/${currPlace.id}`;
-    link.style.textDecoration = 'none';
+    link.style.textDecoration = 'underline';
+    link.style.fontWeight = 'bold';
+    const title = document.createElement("div");
+    title.appendChild(document.createTextNode(currPlace.name));
+    link.appendChild(title);
 
+    //add all the elements of the restaurant info
     const textContent = document.createElement("div");
     textContent.className = "feed-text";
-    textContent.innerHTML = `
-        ${currPlace.name}<br>
-        ${currPlace.address}<br>
-        ${"$".repeat(currPlace.price)}<br>
-        ${"⭐".repeat(Math.round(currPlace.rating))} ${currPlace.rating} (${currPlace.review_count})
-    `;
+    textContent.appendChild(link);
+    textContent.appendChild(document.createTextNode(currPlace.address));
+    textContent.appendChild(document.createElement("br"));
+    textContent.appendChild(document.createTextNode( "$".repeat(currPlace.price)));
+    textContent.appendChild(document.createElement("br"));
+    const stars = document.createTextNode(`${"⭐".repeat(Math.round(currPlace.rating))} ${currPlace.rating} (${currPlace.review_count})`)
+    textContent.appendChild(stars)
 
-    link.appendChild(textContent);
-
+    //adds the image
     const imageWrapper = document.createElement("div");
 
     const image = document.createElement("img");
