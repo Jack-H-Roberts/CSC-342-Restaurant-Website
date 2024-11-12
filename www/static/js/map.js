@@ -20,29 +20,29 @@
     -Collin 10/9/24 
 */
 
-var map = L.map('map').setView([34.8525, -82.394167], 13);
-    
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-}).addTo(map);
+const map = createMap(34.8525, -82.394167, 13);
 
-L.marker([34.8482108, -82.3998427]).addTo(map)
-.bindPopup('Soby\'s <br> Check our information on them here <sitelink>!')
-.openPopup();
+addMarker(map, 34.8482108, -82.3998427, 'Soby\'s <br> Check our information on them here <sitelink>!');
+addMarker(map, 34.850436, -82.398654, 'Sulley Steamers <br> Check our information on them here <sitelink>!');
+addMarker(map, 34.8490876, -82.3994831, 'Carolina Ale House <br> Check our information on them here <sitelink>!');
+addMarker(map, 34.96675109863281, -82.44255828857422, 'Tandem <br> Check our information on them here <sitelink>!');
+addMarker(map, 34.8450262, -82.4024397, 'Chicora Alley <br> Check our information on them here <sitelink>! <br> Looking for their TR location, check <link-to-marker>!');
 
-L.marker([34.850436, -82.398654]).addTo(map)
-.bindPopup('Sulley Steamers <br> Check our information on them here <sitelink>!')
-.openPopup();
+// creates the map with a give latitude, longitude, and zoom level
+function createMap(lat, lng, zoomLevel) {
+    const map = L.map('map').setView([lat, lng], zoomLevel);
 
-L.marker([34.8490876, -82.3994831]).addTo(map)
-.bindPopup('Carolina Ale House <br> Check our information on them here <sitelink>!')
-.openPopup();
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
 
-L.marker([34.96675109863281, -82.44255828857422]).addTo(map)
-.bindPopup('Tandem <br> Check our information on them here <sitelink>!')
-.openPopup();
+    return map;
+}
 
-L.marker([34.8450262, -82.4024397]).addTo(map)
-.bindPopup('Chicora Alley <br> Check our information on them here <sitelink>! <br> Looking for their TR location, check <link-to-marker>!')
-.openPopup();
+// adds markers to the map
+function addMarker(map, lat, lng, popupText) {
+    L.marker([lat, lng]).addTo(map)
+      .bindPopup(popupText)
+      .openPopup();
+}
