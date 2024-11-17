@@ -279,21 +279,26 @@ FEED
 MOBILE
 */
 @media (max-width: 1150px) {
-    #content {
-        display: block;
-    }
-
-    #filters-container {
-        display: none;
-    }
-
-    #feed-container {
-        margin-left: 10%;
-        margin-right: 10%;
-    }
-
     #search-bar {
-        justify-self: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+    }
+
+    #sort-by {
+        width: 80%;
+        align-self: center;
+    }
+
+    #search-bar input[type="text"] {
+        width: 80%;
+    }
+
+    #searchButton {
+        margin-left: 0;
+        width: 40%;
     }
 }
 /************************************/
