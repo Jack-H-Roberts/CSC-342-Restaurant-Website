@@ -1,3 +1,4 @@
+from random import randint
 from flask import Flask, render_template, jsonify, abort, request
 import csv, json, os
 
@@ -35,6 +36,11 @@ def create_app(test_config=False):
             abort(404)
 
         return render_template('restaurant-page.html', restaurant=restaurant_data[id - 1])
+    
+    @app.route('/discover')
+    def render_discover():
+        random_id = randint(0,7)
+        return render_template('discover.html', restaurant=restaurant_data[random_id])
 
     # get restaurant data
     @app.route('/data', methods=['GET'])
