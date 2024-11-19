@@ -8,9 +8,9 @@
 <div class="restaurant_summary" id="rsmobile">
     <h2>{{ restaurant.name }}</h2>
     <p>
-        {{ restaurant.address }}<br>
-        {{ "$" * restaurant.price }}<br>
-        {{ "⭐" * restaurant.rating }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
+        {{ restaurant.location.address1 }}<br>
+        {{ restaurant.price }}<br>
+        {{ "⭐" * restaurant.rating|int }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
     </p>
 </div>
 
