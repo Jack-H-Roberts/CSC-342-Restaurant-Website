@@ -39,7 +39,8 @@ def create_app(test_config=False):
     
     @app.route('/discover')
     def render_discover():
-        random_id = randint(0,7)
+        num = len(restaurant_data)
+        random_id = randint(0,num-1)
         return render_template('discover.html', restaurant=restaurant_data[random_id])
 
     # get restaurant data
