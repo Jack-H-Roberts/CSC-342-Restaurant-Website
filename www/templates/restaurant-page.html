@@ -5,8 +5,17 @@
 {% endblock %}
 
 {% block content %}
+<div class="restaurant_summary" id="rsmobile">
+    <h2>{{ restaurant.name }}</h2>
+    <p>
+        {{ restaurant.address }}<br>
+        {{ "$" * restaurant.price }}<br>
+        {{ "⭐" * restaurant.rating }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
+    </p>
+</div>
+
     <div class="restaurant_heading">
-        <div class="restaurant_summary">
+        <div class="restaurant_summary" id="rsdesktop">
             <h2>{{ restaurant.name }}</h2>
             <p>
                 {{ restaurant.address }}<br>
