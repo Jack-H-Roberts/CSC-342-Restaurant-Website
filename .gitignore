@@ -4,3 +4,4 @@ __pycache__/
 .venv-wsl/
 .vscode/
 tests/__pycache__/
+app/__pycache__/app.cpython-312.pyc
