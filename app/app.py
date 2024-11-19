@@ -4,7 +4,7 @@ import csv, json, os
 
 # load restaurant data
 def load_restaurant_data(app):
-    json_file_path = os.path.join(app.root_path, '../www/static/json/sample json.json')
+    json_file_path = os.path.join(app.root_path, '../www/static/json/data.json')
     with open(json_file_path) as json_file:
         return json.load(json_file)
 
@@ -16,7 +16,7 @@ def create_app(test_config=False):
     if (test_config==True):
         contact_csv = 'data/test-contact.csv'
 
-    restaurant_data = load_restaurant_data(app)
+    data = load_restaurant_data(app)
 
     # render default pages
     @app.route('/', defaults={'page': 'home'})
@@ -30,22 +30,24 @@ def create_app(test_config=False):
         return render_template(f'{page}.html')
 
     # render each restaurant
-    @app.route('/restaurant/<int:id>')
+    @app.route('/restaurant/<string:id>')
     def render_restaurant(id):
-        if id < 1 or id > len(restaurant_data):
+        restaurant = next((business for business in data['businesses'] if business['id'] == id), None)
+
+        if restaurant is None:
             abort(404)
 
-        return render_template('restaurant-page.html', restaurant=restaurant_data[id - 1])
+        return render_template('restaurant-page.html', restaurant=restaurant)
     
     @app.route('/discover')
     def render_discover():
-        random_id = randint(0,7)
-        return render_template('discover.html', restaurant=restaurant_data[random_id])
+        random_id = randint(0, len(data['businesses'])-1)
+        return render_template('discover.html', restaurant=data['businesses'][random_id])
 
     # get restaurant data
     @app.route('/data', methods=['GET'])
     def get_data():
-        return jsonify(restaurant_data)
+        return jsonify(data)
 
     # error handling
     @app.errorhandler(Exception)
