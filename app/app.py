@@ -1,28 +1,28 @@
-import csv
+from random import randint
 from flask import Flask, render_template, jsonify, abort, request
-import os, json
+import csv, json, os
 
-# load restaurant data once at startup
+# load restaurant data
 def load_restaurant_data(app):
-    json_file_path = os.path.join(app.root_path, '../www/static/json/sample json.json')
+    json_file_path = os.path.join(app.root_path, '../www/static/json/data.json')
     with open(json_file_path) as json_file:
         return json.load(json_file)
 
 def create_app(test_config=False):
     app = Flask(__name__, template_folder='../www/templates', static_folder='../www/static')
     app.config['TESTING'] = test_config
-    contact_csv = 'contact-form.csv'
+    contact_csv = 'data/contact-form.csv'
 
     if (test_config==True):
-        contact_csv = 'test-contact.csv'
+        contact_csv = 'data/test-contact.csv'
 
-    restaurant_data = load_restaurant_data(app)
+    data = load_restaurant_data(app)
 
     # render default pages
     @app.route('/', defaults={'page': 'home'})
     @app.route('/<page>')
     def render_page(page):
-        valid_pages = ['home', 'ads', 'contact', 'info', 'map']
+        valid_pages = ['home', 'map', 'discover', 'info', 'contact']
 
         if page not in valid_pages:
             abort(404)
@@ -30,17 +30,24 @@ def create_app(test_config=False):
         return render_template(f'{page}.html')
 
     # render each restaurant
-    @app.route('/restaurant/<int:id>')
+    @app.route('/restaurant/<string:id>')
     def render_restaurant(id):
-        if id < 1 or id > len(restaurant_data):
+        restaurant = next((business for business in data['businesses'] if business['id'] == id), None)
+
+        if restaurant is None:
             abort(404)
 
-        return render_template('restaurant-page.html', restaurant=restaurant_data[id - 1])
+        return render_template('restaurant-page.html', restaurant=restaurant)
+    
+    @app.route('/discover')
+    def render_discover():
+        random_id = randint(0, len(data['businesses'])-1)
+        return render_template('discover.html', restaurant=data['businesses'][random_id])
 
     # get restaurant data
     @app.route('/data', methods=['GET'])
     def get_data():
-        return jsonify(restaurant_data)
+        return jsonify(data)
 
     # error handling
     @app.errorhandler(Exception)
@@ -50,7 +57,6 @@ def create_app(test_config=False):
         
         return render_template("error.html", code=code, description=description), code
 
-    # COMMENT OUT OR REMOVE BEFORE GOING LIVE
     # error testing
     @app.route('/test/<int:error_code>')
     def test_error(error_code):
@@ -71,20 +77,16 @@ def create_app(test_config=False):
         request_type = request.form.get('request_type')
         information = request.form.get('information')
 
-        with open(contact_csv, mode='r', newline='') as file:
+        with open(contact_csv, mode='r+', newline='') as file:
             reader = csv.reader(file)
-            if (sum(1 for row in reader) > 10):
+            line_count = sum(1 for _ in reader)
+            
+            if line_count >= 10:
                 return render_form_error()
             
-        # Open or create CSV file and write the data
-        with open(contact_csv, mode='a', newline='') as file:            
             writer = csv.writer(file)
             writer.writerow([name, email, request_type, information])
         
         return render_contact_submission()
     
     return app
-
-if __name__ == '__main__':
-    app = create_app()
-    app.run(debug=True)

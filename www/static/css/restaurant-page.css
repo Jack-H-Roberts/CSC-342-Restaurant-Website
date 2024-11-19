@@ -28,6 +28,20 @@ HEADING
     display:inline;
     font-size: 20px;
 }
+
+#rsmobile{
+    display:none;
+}
+
+@media(max-width: 800px) {
+    #rsmobile{
+        display:flex;
+        }
+    #rsdesktop{
+        margin: 0px 15% 0px 15%;
+        display:none;
+        }
+    }
 /************************************/
 
 

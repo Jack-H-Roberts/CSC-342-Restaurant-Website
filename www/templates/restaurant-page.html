@@ -5,16 +5,25 @@
 {% endblock %}
 
 {% block content %}
+<div class="restaurant_summary" id="rsmobile">
+    <h2>{{ restaurant.name }}</h2>
+    <p>
+        {{ restaurant.address }}<br>
+        {{ "$" * restaurant.price }}<br>
+        {{ "⭐" * restaurant.rating }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
+    </p>
+</div>
+
     <div class="restaurant_heading">
-        <div class="restaurant_summary">
+        <div class="restaurant_summary" id="rsdesktop">
             <h2>{{ restaurant.name }}</h2>
             <p>
-                {{ restaurant.address }}<br>
-                {{ "$" * restaurant.price }}<br>
-                {{ "⭐" * restaurant.rating }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
+                {{ restaurant.location.address1 }}<br>
+                {{ restaurant.price }}<br>
+                {{ "⭐" * restaurant.rating|int }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
             </p>
         </div>
-        <img src="/static/img/defaults/DefaultRestaurant.png" id="restaurant_photo" alt="{{ restaurant.name }}">
+        <img src="{{ restaurant.image_url if restaurant.image_url else '/static/img/defaults/DefaultRestaurant.png' }}" id="restaurant_photo" alt="{{ restaurant.name }}">
     </div>
 
     <div id="restaurant_menu_container">
@@ -23,7 +32,7 @@
         </div>
         
         <div class="info-item">
-            {% for menu_item in restaurant['menu items'] %}
+            {% for menu_item in restaurant.get('menu items', []) %}
                 <p class="menu-item">
                     <span class="food-name">{{ menu_item[0] }}</span>: 
                     <span class="food-description">{{ menu_item[2] }}</span>
@@ -34,7 +43,7 @@
 
         <div id="reviews">
             <h2>Reviews</h2>
-            {% for review in restaurant.reviews %}
+            {% for review in restaurant.get('reviews', []) %}
                 <span class="review-line">{{ review }}</span><br>
             {% endfor %}
         </div>
