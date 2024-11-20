@@ -207,11 +207,10 @@ NAV BAR
 .inactive-tab:hover {
     background-color: var(--alt-background);
     color: var(--accent);
-    cursor: pointer;
 }
 
-#right-nav {
-    border-right: none;
+.last-tab {
+    border: none;
 }
 /********************************************/
 
@@ -367,20 +366,12 @@ MOBILE
         font-size: 24px;
     }
 
-    #logo-desktop {
-        display: none;
+    .active-tab {
+        font-size: 20px;
     }
-
-    #nav-bar {
-        display: none;
-    }
-
-    #hamburger-mode {
-        display: block;
-    }
-
-    #logo-mobile {
-        display: block;
+    
+    .inactive-tab {
+        font-size: 20px;
     }
 
     #footer-links {
@@ -397,6 +388,44 @@ MOBILE
 
     #copy-right {
         font-size: 16px;
+    }
+}
+
+@media (max-width: 425px) {
+    #logo-desktop {
+        display: none;
+    }
+
+    #nav-bar {
+        display: none;
+    }
+
+    .active-tab {
+        font-size: 40px;
+        z-index: 1000;
+        padding: 10px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+    
+    .inactive-tab {
+        font-size: 40px;
+        z-index: 1000;
+        padding: 10px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .last-tab {
+        border: none;
+    }
+
+    #hamburger-mode {
+        display: block;
+    }
+
+    #logo-mobile {
+        display: block;
     }
 }
 /********************************************/

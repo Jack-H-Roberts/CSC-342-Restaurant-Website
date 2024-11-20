@@ -30,7 +30,7 @@ document.addEventListener("click", (event) => {
 
 // resets menu if window is resized to nav-bar size
 window.addEventListener('resize', () => {
-    if (window.innerWidth > 768) {
+    if (window.innerWidth > 425) {
         resetMenu();
     }
 });

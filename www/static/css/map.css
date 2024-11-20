@@ -2,6 +2,7 @@
 MAP
 */
 #map {
+    z-index: 1;
     height: 60vw;
     width: 60vw;
     border-radius: 15px;
