@@ -189,8 +189,6 @@ NAV BAR
     box-shadow: 0 6px 8px -1px var(--shadow);
 }
 
-
-
 .active-tab {
     background-color: var(--alt-background);
     border-right: 1px solid var(--border);
@@ -239,10 +237,6 @@ HAMBURGER MENU
     background-color: var(--foreground-transparent);
     border-radius: 10px;
     cursor: pointer;
-}
-
-#hamburger-mode:hover {
-    background-color: var(--shadow);
 }
 
 .hamburger-mode-icon {
