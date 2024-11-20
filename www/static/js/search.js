@@ -40,13 +40,13 @@ async function fetchData(file) {
 // sorts restaurants according to #sort-by dropdown, if provided
 async function loadRestaurants(sortBy = null, searchQuery = "") {
     const file = "/static/json/data.json";
-    document.getElementById("feed-container").innerHTML = "";
+    document.getElementById("feed").innerHTML = "";
 
     const data = await fetchData(file);
     const places = data.businesses
 
     if (!places.length) {
-        document.getElementById("feed-container").innerHTML = "No Results";
+        document.getElementById("feed").innerHTML = "No Results";
         return;
     }
 
@@ -79,7 +79,7 @@ async function loadRestaurants(sortBy = null, searchQuery = "") {
 
 // displays the restuarants in the feed
 function displayRestaurants(places) {
-    const feedContainer = document.getElementById("feed-container");
+    const feedContainer = document.getElementById("feed");
 
     if (places.length === 0) {
         feedContainer.innerHTML = "No results found";

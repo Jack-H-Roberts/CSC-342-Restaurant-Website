@@ -238,15 +238,17 @@ input[type="checkbox"]:checked::after {
 /*
 FEED
 */
-#feed-container {
-    box-shadow: 0 0 25px var(--shadow);
+#feed {
+    background-color: var(--alt-background);
+    padding: 10px;
+    border: 1px solid var(--border);
     border-radius: 10px;
+    box-shadow: 0 0 25px var(--shadow);
 }
 
 .feed-item {
     background-color: var(--alt-background);
-    border: 1px solid var(--border);
-    border-bottom: none;
+    border-bottom: 1px solid var(--border);
     display: grid;
     grid-template-columns: auto 250px;
 }
@@ -259,7 +261,7 @@ FEED
 .bottom-feed {
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: none;
 }
 
 .feed-text {
