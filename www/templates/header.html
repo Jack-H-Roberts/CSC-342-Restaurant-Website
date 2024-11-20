@@ -1,7 +1,13 @@
 <div id="header">
-    <div id="logo">
+    <div id="logo-desktop" class="logo">
         <a href="/home">
             <p><u>(Greenville Spotlight)</u></p>
+        </a>
+    </div>
+
+    <div id="logo-mobile" class="logo">
+        <a href="/home">
+            <p><u>(GS)</u></p>
         </a>
     </div>
     
@@ -14,25 +20,37 @@
         <img id="banner-image" src="/static/img/other/GreenvilleBanner.jpg"/>
     </div>
 
-    <div id="nav-bar-container">
-        <a href="/home">
-            <div id="nav-home">Home</div>
-        </a>
+    <div id="nav-bar">
+        <a href="/home">Home</a>
 
-        <a href="/map">
-            <div id="nav-map">Map</div>
-        </a>
+        <a href="/map">Map</a>
 
-        <a href="/ads">
-            <div id="nav-ads">Ads</div>
-        </a>
+        <a href="/discover">Discover</a>
 
-        <a href="/info">
-            <div id="nav-info">Info</div>
-        </a>
+        <a href="/info">Info</a>
         
-        <a href="/contact">
-            <div id="nav-contact">Contact</div>
-        </a>
+        <a href="/contact" id="right-nav">Contact</a>
+    </div>
+
+    <div id="hamburger-mode">
+        <svg class="hamburger-mode-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+            <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/>
+        </svg>
+
+        <svg class="hamburger-mode-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+            <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
+        </svg>
+    </div>
+    
+    <div id="hamburger-menu">
+        <a href="/home">Home</a>
+
+        <a href="/map">Map</a>
+
+        <a href="/discover">Discover</a>
+
+        <a href="/info">Info</a>
+        
+        <a href="/contact" id="bottom-nav">Contact</a>
     </div>
 </div>

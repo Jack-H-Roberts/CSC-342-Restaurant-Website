@@ -1,0 +1,114 @@
+#content-container {
+    margin: 0px 15% 0px 15%;
+}
+
+#content-container-mobile {
+    display:none;
+}
+
+@media(max-width: 750px) {
+    #content-container-mobile {
+        margin: 0px 15% 0px 15%;
+        display:flex;
+    }
+
+    #content-container {
+        margin: 0px 15% 0px 15%;
+        display:none;
+    }
+}
+
+.content-item {
+    background-color: var(--foreground-transparent);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin: 0px 0px 80px 0px;
+    box-shadow: 0 5px 15px var(--shadow);
+    display:flex;
+    flex-direction:center;
+    align-items:center;
+}
+
+#form {
+    display:flex;
+    justify-content:left;
+    align-items:center;
+}
+
+#contentButton:hover {
+    background-color:var(--accent);
+    cursor: pointer;
+}
+
+#contentButton {
+    margin-left: 10px;
+    background-color: var(--footer-background);
+    box-shadow: 0 0 25px var(--shadow);
+    color:var(--light-text);
+    border-radius:10px; 
+    border: 10px;
+    font-weight: bold;
+    padding:11px;
+    min-height:25px; 
+    min-width: 100px;
+}
+
+#sort-content {
+    margin-right: 10px;
+    width: 175px;
+    padding: 9px;
+    background-color: var(--alt-background);
+    box-shadow: 0 0 25px var(--shadow);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 16px;
+    appearance: none;
+    cursor: pointer;
+}
+
+#sort-content:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 25px var(--shadow);
+}
+
+#sort-content option {
+    background-color: var(--alt-background);
+    color: var(--text);
+    border-radius: 10px;
+}
+#input-stuff {
+    width:80%;
+    height: 50%;
+    vertical-align: top;
+}
+
+#contact-filter {
+    margin-right: 10px;
+    width: 175px;
+    padding: 9px;
+    background-color: var(--alt-background);
+    box-shadow: 0 0 25px var(--shadow);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 16px;
+    appearance: none;
+    cursor: pointer;
+}       
+
+#content-title {
+    display: flex;
+    justify-content: center;
+    align-self: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+#title-block {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}

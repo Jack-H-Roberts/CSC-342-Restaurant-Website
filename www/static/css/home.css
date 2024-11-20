@@ -279,7 +279,11 @@ FEED
 MOBILE
 */
 @media (max-width: 1150px) {
-    /* Collapse grid into a single column */
+    #content {
+        margin-left: 10%;
+        margin-right: 10%;
+    }
+    
     #content {
         display: flex;
         flex-direction: column;
