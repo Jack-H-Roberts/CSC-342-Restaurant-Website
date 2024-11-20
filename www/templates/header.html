@@ -14,66 +14,25 @@
         <img id="banner-image" src="/static/img/other/GreenvilleBanner.jpg"/>
     </div>
 
-    <nav id="nav-bar-container">
-        <!-- Nav-bar for mobile -->
-        <ul class="side-bar" id="testing">
-            <li onclick=hideSidebar()>
-                <a href="#">
-                    <div id="close-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
-                    </div>
-                </a>
-            </li>
-            <li><a href="/home" class="sidebaredit">
-                <div id="nav-home">Home</div> 
-            </a></li>
+    <div id="nav-bar-container">
+        <a href="/home">
+            <div id="nav-home">Home</div>
+        </a>
 
-            <li><a href="/map" class="sidebaredit">
-                <div id="nav-map">Map</div>
-            </a></li>
+        <a href="/map">
+            <div id="nav-map">Map</div>
+        </a>
 
-            <li><a href="/discover" class="sidebaredit">
-                <div id="nav-discover">Discover</div>
-            </a></li>
+        <a href="/ads">
+            <div id="nav-ads">Ads</div>
+        </a>
 
-            <li><a href="/info" class="sidebaredit">
-                <div id="nav-info">Info</div>
-            </a></li>
-            
-            <li><a href="/contact" class="sidebaredit">
-                <div id="nav-contact">Contact</div>
-            </a></li>
-        </ul>
+        <a href="/info">
+            <div id="nav-info">Info</div>
+        </a>
         
-        <!-- Nav bar for desktop -->
-        <ul>
-            <li class="hideOnMobile"><a href="/home">
-                <div id="nav-home">Home</div>
-            </a></li>
-
-            <li class="hideOnMobile"><a href="/map">
-                <div id="nav-map">Map</div>
-            </a></li>
-
-            <li class="hideOnMobile"><a href="/discover">
-                <div id="nav-discover">Discover</div>
-            </a></li>
-
-            <li class="hideOnMobile"><a href="/info">
-                <div id="nav-info">Info</div> 
-            </a></li>
-            
-            <li class="hideOnMobile"><a href="/contact">
-                <div id="nav-contact">Contact</div>
-            </a></li>
-
-            <li class="hamburger-menu-class" onclick=showSidebar()>
-                <a href="#">
-                    <div id="drop-menu-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" height="30px" viewBox="0 -960 960 960" width="30px" fill="currentColor"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg>
-                    </div>
-                </a>
-            </li>
-        </ul>
-    </nav>
+        <a href="/contact">
+            <div id="nav-contact">Contact</div>
+        </a>
+    </div>
 </div>
