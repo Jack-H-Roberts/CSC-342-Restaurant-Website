@@ -238,11 +238,10 @@ input[type="checkbox"]:checked::after {
 /*
 FEED
 */
-/*
 #feed-container {
     box-shadow: 0 0 25px var(--shadow);
+    border-radius: 10px;
 }
-*/
 
 .feed-item {
     background-color: var(--alt-background);
@@ -268,9 +267,17 @@ FEED
     font-size: 20px;
 }
 
-/* THIS WIDTH WILL NOT WORK LONG-TERM */
+.feed-picture-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
 .feed-picture {
-    width: 99%;
+    width: 90%;
+    height: 250px;
+    object-fit: cover;
+    overflow: hidden;
+    padding: 10px;
 }
 /************************************/
 
@@ -328,16 +335,34 @@ MOBILE
         width: 100%;
     }
 
-    .feed-picture {
-        width: 100%;
-    }
-
     .feed-text {
         font-size: 16px;
     }
 
     .spacer {
         height: 20px;
+    }
+}
+
+@media (max-width: 850px) {
+    #feed-container {
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 600px) {
+    #feed-container {
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 425px) {
+    #content {
+        margin: 0px;
+    }
+    
+    #feed-container {
+        width: 100%;
     }
 }
 /************************************/

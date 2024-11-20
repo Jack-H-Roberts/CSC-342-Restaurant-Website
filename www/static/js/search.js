@@ -136,6 +136,7 @@ function createRestaurantInfo(currPlace) {
     image.className = "feed-picture";
     
     imageWrapper.appendChild(image);
+    imageWrapper.className = "feed-picture-wrapper";
 
     feedItem.appendChild(textContent);
     feedItem.appendChild(imageWrapper);
