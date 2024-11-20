@@ -43,3 +43,23 @@ function resetMenu() {
     hamburgerMenu.style.display = "none";
     hamburgerMenu.classList.remove("menu-open");
 }
+
+// sets active and inactive tabs
+const path = window.location.pathname;
+
+const tabs = document.querySelectorAll('#hamburger-menu a');
+
+console.log(tabs.length)
+
+tabs.forEach(tab => {
+    tab.classList.remove('active-tab');
+    tab.classList.add('inactive-tab');
+
+    const tabText = tab.textContent.trim();
+
+    if (tabText.toLowerCase() === path.substring(1).toLowerCase() || 
+        (path === '/' && tabText.toLowerCase() === 'home')) {
+        tab.classList.remove('inactive-tab');
+        tab.classList.add('active-tab');
+    }
+});
