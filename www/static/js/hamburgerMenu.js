@@ -1,65 +1,57 @@
 /**
- * This code sets active and inactive tabs of the 
- * hamburger menu, as well as swaps the open and 
- * close svg icons and handles responsive menu visibility.
+ * This handles the nav-bar and hamburger menu
+ * display logic.
  * 
  * -Jack 11/20/24
  */
 
 const hamburgerMode = document.getElementById("hamburger-mode");
-const hamburgerMenu = document.getElementById("hamburger-menu");
+const navBar = document.getElementById("nav-bar");
 const icons = hamburgerMode.querySelectorAll(".hamburger-mode-icon");
 let isMenuOpen = false;
 
+// icons[0] is CloseNav.svg
+// icons[1] is OpenNav.svg
+
 // toggle between icons
 hamburgerMode.addEventListener("click", () => {
-    isMenuOpen = !isMenuOpen;
-    
-    icons[0].style.display = isMenuOpen ? "block" : "none";
-    icons[1].style.display = isMenuOpen ? "none" : "block";
-
-    hamburgerMenu.style.display = isMenuOpen ? "grid" : "none";
-});
-
-// reset the icons if user clicks off of them
-document.addEventListener("click", (event) => {
-    if (!hamburgerMode.contains(event.target) && !hamburgerMenu.contains(event.target) && isMenuOpen) {
-        resetMenu();
+    if (isMenuOpen) {
+        resetNav();
+    } else {
+        isMenuOpen = true;
+        icons[0].style.display = "block";
+        icons[1].style.display = "none"; 
+        navBar.style.display = "grid";
     }
 });
 
-// resets menu if window is resized to nav-bar size
+// reset the nav if it is open and the user clicks off
+document.addEventListener("click", (event) => {
+    if (!hamburgerMode.contains(event.target) && !navBar.contains(event.target) && isMenuOpen) {
+        resetNav();
+    }
+});
+
+// reset the nav if a link is clicked
+navBar.addEventListener("click", () => {
+    if (window.innerWidth <= 425) {
+        resetNav();
+    }
+});
+
+// reset the nav if the window is resized to desktop size
 window.addEventListener('resize', () => {
     if (window.innerWidth > 425) {
-        resetMenu();
+        resetNav("grid");
+    } else {
+        navBar.style.display = "none";
     }
 });
 
-// reset icons and hamburger menu
-function resetMenu() {
+// resets the nav bar to the desktop state
+function resetNav(navDisplay="none") {
     isMenuOpen = false;
     icons[0].style.display = "none";
     icons[1].style.display = "block";
-    hamburgerMenu.style.display = "none";
-    hamburgerMenu.classList.remove("menu-open");
+    navBar.style.display = navDisplay;
 }
-
-// sets active and inactive tabs
-const path = window.location.pathname;
-
-const tabs = document.querySelectorAll('#hamburger-menu a');
-
-console.log(tabs.length)
-
-tabs.forEach(tab => {
-    tab.classList.remove('active-tab');
-    tab.classList.add('inactive-tab');
-
-    const tabText = tab.textContent.trim();
-
-    if (tabText.toLowerCase() === path.substring(1).toLowerCase() || 
-        (path === '/' && tabText.toLowerCase() === 'home')) {
-        tab.classList.remove('inactive-tab');
-        tab.classList.add('active-tab');
-    }
-});
