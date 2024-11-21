@@ -20,19 +20,30 @@
     -Collin 10/9/24 
 */
 
-const map = createMap(34.8525, -82.394167, 13);
+latitude = 34.85154690731477
+longitude = -82.39859504777532
 
-addMarker(map, 34.8482108, -82.3998427, 'Soby\'s <br> Check our information on them here <sitelink>!');
-addMarker(map, 34.850436, -82.398654, 'Sulley Steamers <br> Check our information on them here <sitelink>!');
-addMarker(map, 34.8490876, -82.3994831, 'Carolina Ale House <br> Check our information on them here <sitelink>!');
-addMarker(map, 34.96675109863281, -82.44255828857422, 'Tandem <br> Check our information on them here <sitelink>!');
-addMarker(map, 34.8450262, -82.4024397, 'Chicora Alley <br> Check our information on them here <sitelink>! <br> Looking for their TR location, check <link-to-marker>!');
+const map = createMap(latitude, longitude, 14);
+addMarkers(map);
+
+// fetch data from json file
+async function fetchData(file) {
+    try {
+        const response = await fetch(file);
+        if (!response.ok) throw new Error(`Response status: ${response.status}`);
+        return await response.json();
+    } catch (error) {
+        console.error(error.message);
+        return [];
+    }
+}
 
 // creates the map with a give latitude, longitude, and zoom level
 function createMap(lat, lng, zoomLevel) {
     const map = L.map('map').setView([lat, lng], zoomLevel);
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        minZoom: 14,
         maxZoom: 19,
         attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
@@ -40,9 +51,24 @@ function createMap(lat, lng, zoomLevel) {
     return map;
 }
 
-// adds markers to the map
+// adds all of the restaurants to the map
+async function addMarkers(map) {
+    const file = "/static/json/data.json";
+    const data = await fetchData(file);
+    const restaurants = data.businesses
+
+    for (let restaurant of restaurants) {
+        if (restaurant.coordinates && restaurant.coordinates.latitude && restaurant.coordinates.longitude) {
+            addMarker(map, restaurant.coordinates.latitude, restaurant.coordinates.longitude, restaurant.name);
+        }
+    }
+}
+
+// adds a marker to the map
 function addMarker(map, lat, lng, popupText) {
-    L.marker([lat, lng]).addTo(map)
-      .bindPopup(popupText)
-      .openPopup();
+    L.marker([lat, lng], {
+        riseOnHover: true,
+        autoPanOnFocus: false
+    }).addTo(map)
+      .bindPopup(popupText);
 }
