@@ -20,10 +20,27 @@
     -Collin 10/9/24 
 */
 
-latitude = 34.85154690731477
-longitude = -82.39859504777532
+const defaultLatitude = 34.85154690731477;
+const defaultLongitude = -82.39859504777532;
 
-const map = createMap(latitude, longitude, 14);
+const urlParams = new URLSearchParams(window.location.search);
+const lat = parseFloat(urlParams.get('lat'));
+const lng = parseFloat(urlParams.get('lng'));
+const name = urlParams.get('name');
+
+let mapLatitude, mapLongitude, zoomLevel;
+
+if (!isNaN(lat) && !isNaN(lng)) {
+    mapLatitude = lat;
+    mapLongitude = lng;
+    zoomLevel = 19;
+} else {
+    mapLatitude = defaultLatitude;
+    mapLongitude = defaultLongitude;
+    zoomLevel = 16;
+}
+
+const map = createMap(mapLatitude, mapLongitude, zoomLevel);
 addMarkers(map);
 
 // fetch data from json file
@@ -38,7 +55,7 @@ async function fetchData(file) {
     }
 }
 
-// creates the map with a give latitude, longitude, and zoom level
+// creates the map with a given latitude, longitude, and zoom level
 function createMap(lat, lng, zoomLevel) {
     const map = L.map('map').setView([lat, lng], zoomLevel);
 

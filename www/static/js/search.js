@@ -103,7 +103,7 @@ function createRestaurantInfo(currPlace) {
     const feedItem = document.createElement("div");
     feedItem.className = "feed-item";
 
-    //created the link element
+    // created the link element
     const link = document.createElement("a");
     link.href = `/restaurant/${currPlace.id}`;
     link.style.textDecoration = 'underline';
@@ -112,7 +112,7 @@ function createRestaurantInfo(currPlace) {
     title.appendChild(document.createTextNode(currPlace.name));
     link.appendChild(title);
 
-    //add all the elements of the restaurant info
+    // add all the elements of the restaurant info
     const textContent = document.createElement("div");
     textContent.className = "feed-text";
     textContent.appendChild(link);
@@ -123,7 +123,22 @@ function createRestaurantInfo(currPlace) {
     const stars = document.createTextNode(`${"⭐".repeat(Math.round(currPlace.rating))} ${currPlace.rating} (${currPlace.review_count})`)
     textContent.appendChild(stars)
 
-    //adds the image
+    // Create map link (ChatGPT assist for linking - Jack 11/20/24)
+    const mapLink = document.createElement("a");
+    mapLink.href = `/map?lat=${currPlace.coordinates.latitude}&lng=${currPlace.coordinates.longitude}&name=${encodeURIComponent(currPlace.name)}`;
+    mapLink.title = "View on Map";
+    
+    const mapIcon = document.createElement("img");
+    mapIcon.src = "/static/img/icons/MapIcon.png";
+    mapIcon.alt = "Map Icon";
+    mapIcon.style.width = "32px";
+    mapIcon.style.marginLeft = "10px";
+    mapIcon.style.verticalAlign = "middle";
+    
+    mapLink.appendChild(mapIcon);
+    textContent.appendChild(mapLink);
+
+    // adds the image
     const imageWrapper = document.createElement("div");
     const image = document.createElement("img");
 
