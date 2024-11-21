@@ -5,6 +5,7 @@
     <script src="{{ url_for('static', filename='js/searchBuilder.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/filters.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/search.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/scrollToTop.js') }}" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -19,7 +20,7 @@
             </svg>
     
             <input type="text" placeholder="Location, Restaurant, or Cuisine" onkeydown="trySearch(event)">
-            <button id="search-button" onclick="sortFeed()">Search</button>
+            <button id="search-button" onclick="sortFeed()">Search!</button>
         </div>
     
         <div class="spacer"></div>
@@ -30,6 +31,12 @@
     
         <div id="feed-container">
             <div id="feed"></div>
+
+            <button id="scroll-to-top" aria-label="Scroll to Top">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M7 11l5-5 5 5z"/>
+                </svg>
+            </button>
         </div>
         <div class="spacer"></div>
     </div>

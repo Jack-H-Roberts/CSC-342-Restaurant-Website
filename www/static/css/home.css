@@ -36,7 +36,8 @@ SEARCH BAR - ChatGPT assist for search bar changes -Jack 9/12/24
 }
 
 #search-button:hover {
-    border-color:var(--accent);
+    border-color: var(--accent);
+    color: var(--accent);
     cursor: pointer;
 }
 
@@ -283,7 +284,44 @@ FEED
 }
 /************************************/
 
- 
+
+/*
+SCROLL TO TOP
+*/
+#scroll-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background-color: var(--alt-background);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#scroll-to-top svg {
+    width: 60px;
+    height: 60px;
+    overflow: hidden;
+    fill: var(--text);
+    transform: translateY(3px);
+}
+
+#scroll-to-top:hover {
+    border: 1px solid var(--accent);
+}
+
+#scroll-to-top svg:hover {
+    fill: var(--accent);
+}
+/************************************/
+
+
 /*
 MOBILE
 */
