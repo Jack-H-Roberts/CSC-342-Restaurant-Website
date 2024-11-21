@@ -305,9 +305,8 @@ SCROLL TO TOP
 }
 
 #scroll-to-top svg {
-    width: 60px;
-    height: 60px;
-    overflow: hidden;
+    width: 48px;
+    height: 48px;
     fill: var(--text);
     transform: translateY(3px);
 }
@@ -316,7 +315,7 @@ SCROLL TO TOP
     border: 1px solid var(--accent);
 }
 
-#scroll-to-top svg:hover {
+#scroll-to-top:hover svg {
     fill: var(--accent);
 }
 /************************************/
