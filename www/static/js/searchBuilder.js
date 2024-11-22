@@ -6,9 +6,14 @@
 
 createFiltersAndSort();
 
+// defines the categories and options in each category for checkbox filters
 function createFiltersAndSort(){
     createSortBy();
 
+    const filterTitles = ["Categories"];
+    const filterData = [["All", "American", "New American", "Breakfast & Brunch", "Sandwiches", "Burgers", "Bars", "Fast Food", "Cocktail Bars", "Pizza", "Seafood"]]
+
+    /*
     const filterTitles = ["Services", "Ambiance", "Cuisine", "Availability", "Special Features", "Rating", "Price", "Reviews"];
     const filterData = [
         ["All", "Dine-in", "Takeout", "Delivery", "Drive Thru"], 
@@ -20,6 +25,7 @@ function createFiltersAndSort(){
         ["[range slider]"],  // placeholder for price
         ["[range slider]"]   // placeholder for reviews
     ];
+    */
 
     createFilters(filterTitles, filterData);
 }
@@ -37,9 +43,9 @@ function createSortBy(){
         sortBy.appendChild(option);
     });
 
-    // call sortFeed() from feedLoadAndSort.js every time the dropdown is changed
+    // call updateFilters() from search.js every time the dropdown is changed
     sortBy.onchange = function() {
-        sortFeed();
+        updateFilters();
     }
 }
 

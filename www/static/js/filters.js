@@ -50,7 +50,7 @@ filterGroups.forEach(group => {
                 this.checked = true;
             } else {
                 handleAllCheckboxChange(allCheckbox, filterCheckboxes);
-                resetHiddenItems(group);
+                //resetHiddenItems(group); BAD FEATURE?
             }
         });
 

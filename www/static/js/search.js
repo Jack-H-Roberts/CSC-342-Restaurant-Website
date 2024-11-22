@@ -5,25 +5,21 @@
  */
 
 // load all restaurants without sorting by default
-loadFeed();
+let selectedFilters = { Categories: ["All"] };
 
-async function loadFeed() {
-    await loadRestaurants();
-}
-
-// load all restaurants with sorting
-async function sortFeed() {
-    const sortBy = document.getElementById("sort-by").value;
-    const searchQuery = document.querySelector("#search-bar input").value.toLowerCase();
-    await loadRestaurants(sortBy, searchQuery);
-}
+updateFilters();
 
 // allows user to press `ENTER` to search
-function trySearch(e) {
+const searchBar = document.querySelector("#search-bar input");
+
+searchBar.addEventListener('keyup', (e) => {
     if (e.keyCode === 13) {
-        sortFeed();
+        updateFilters();
     }
-}
+});
+
+// add event listener to sort dropdown
+document.getElementById("sort-by").addEventListener('change', updateFilters);
 
 // fetch data from json file
 async function fetchData(file) {
@@ -50,12 +46,15 @@ async function loadRestaurants(sortBy = null, searchQuery = "") {
         return;
     }
 
-    // NEEDS TO SEARCH OTHER ATTRIBUTES WHEN WE GET REAL DATA
-    // filters out by title according to search query
-    const filteredPlaces = places.filter(place => 
-        place.name.toLowerCase().includes(searchQuery)
-        // || place.cuisine.toLowerCase().includes(searchQuery)   // example
-    );
+    // filters restaurants according to search query and checkbox filters
+    const filteredPlaces = places.filter(place => {
+        const matchesSearch = place.name.toLowerCase().includes(searchQuery.toLowerCase());
+
+        const matchesCategories = selectedFilters.Categories.includes("All") ||
+            place.categories.some(cat => selectedFilters.Categories.includes(cat.title));
+        
+        return matchesSearch && matchesCategories;
+    });
 
     // determines sorting method
     if (sortBy) {
@@ -157,5 +156,24 @@ function createRestaurantInfo(currPlace) {
     feedItem.appendChild(imageWrapper);
 
     return feedItem;
+}
+
+// determines category filters from checkboxes
+function updateFilters() {
+    const categoryFilter = document.querySelector('#filters .filter');
+    const checkedCheckboxes = categoryFilter.querySelectorAll('.filter-checkbox:checked, .all-checkbox:checked');
+
+    selectedFilters.Categories = Array.from(checkedCheckboxes).map(cb =>
+        cb.parentElement.textContent.trim()
+    );
+
+    if (selectedFilters.Categories.includes("All")) {
+        selectedFilters.Categories = ["All"];
+    }
+
+    const sortBy = document.getElementById("sort-by").value;
+    const searchQuery = document.querySelector("#search-bar input").value;
+
+    loadRestaurants(sortBy, searchQuery);
 }
 
