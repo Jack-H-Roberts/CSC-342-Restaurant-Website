@@ -24,4 +24,21 @@ MOBILE
         width: 75vw;
     }
 }
+
+.link-content {
+    text-align: center;
+    padding: 3px;
+    color: black;
+}
+
+.link-style {
+    padding: 3px 6px;
+    background-color: #bad8b6;
+    border-radius: 2px;
+}
+
+.link-style:hover {
+    background-color: #0056b3;
+    color: white;
+}
 /************************************/

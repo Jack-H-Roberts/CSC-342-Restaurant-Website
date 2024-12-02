@@ -17,7 +17,9 @@
     The primary function of the following code is to control the default
     coordinates and zoom of the map.
 
-    -Collin 10/9/24 
+    Anthropic's Claude 3.5 Sonnet used to aid in debugging.
+
+    -Collin 12/2/24 
 */
 
 const defaultLatitude = 34.85154690731477;
@@ -60,9 +62,9 @@ function createMap(lat, lng, zoomLevel) {
     const map = L.map('map').setView([lat, lng], zoomLevel);
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         minZoom: 14,
-        maxZoom: 19,
-        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        maxZoom: 19
     }).addTo(map);
 
     return map;
@@ -76,16 +78,23 @@ async function addMarkers(map) {
 
     for (let restaurant of restaurants) {
         if (restaurant.coordinates && restaurant.coordinates.latitude && restaurant.coordinates.longitude) {
-            addMarker(map, restaurant.coordinates.latitude, restaurant.coordinates.longitude, restaurant.name);
+            addMarker(map, restaurant.coordinates.latitude, restaurant.coordinates.longitude, restaurant);
         }
     }
 }
 
-// adds a marker to the map
-function addMarker(map, lat, lng, popupText) {
-    L.marker([lat, lng], {
-        riseOnHover: true,
-        autoPanOnFocus: false
-    }).addTo(map)
-      .bindPopup(popupText);
+function addMarker(map, lat, lng, restaurant) {
+
+    // Ensure coordinate are explicitly stated to avoid marker bugs
+    const marker = L.marker([parseFloat(lat), parseFloat(lng)]);
+    marker.addTo(map);
+    
+    // Link basic restaurant content & site to marker 
+    marker.bindPopup(`
+        <div class="link-content">
+            <h3>${restaurant.name}</h3>
+            <p>${restaurant.location.address1}</p>
+            <a href="/restaurant/${restaurant.id}" class="link-style">Find Out More!</a>
+        </div>
+    `);
 }
