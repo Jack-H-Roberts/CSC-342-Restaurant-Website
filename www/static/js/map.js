@@ -32,6 +32,20 @@ const name = urlParams.get('name');
 
 let mapLatitude, mapLongitude, zoomLevel;
 
+function zoomLevelAdj() {
+    const currWidth = window.innerWidth;
+    // Mobile
+    if (currWidth < 450) {
+        return 18;
+    // Tablets
+    } else if (currWidth < 768) {
+        return 16;
+    // Desktop
+    } else {
+        return 15;
+    }
+}
+
 if (!isNaN(lat) && !isNaN(lng)) {
     mapLatitude = lat;
     mapLongitude = lng;
@@ -39,7 +53,7 @@ if (!isNaN(lat) && !isNaN(lng)) {
 } else {
     mapLatitude = defaultLatitude;
     mapLongitude = defaultLongitude;
-    zoomLevel = 16;
+    zoomLevel = zoomLevelAdj();
 }
 
 const map = createMap(mapLatitude, mapLongitude, zoomLevel);

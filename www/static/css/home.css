@@ -96,7 +96,7 @@ DROPDOWN MENU
 }
 
 #dropdown-arrow {
-    position: absolute;
+    position:absolute;
     left: 150px;
     align-self: center;
     width: 14px;
