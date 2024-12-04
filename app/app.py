@@ -11,10 +11,10 @@ def load_restaurant_data(app):
 def create_app(test_config=False):
     app = Flask(__name__, template_folder='../www/templates', static_folder='../www/static')
     app.config['TESTING'] = test_config
-    contact_csv = 'data/contact-form.csv'
+    contact_csv = '../data/contact-form.csv'
 
     if (test_config==True):
-        contact_csv = 'data/test-contact.csv'
+        contact_csv = '../data/test-contact.csv'
 
     data = load_restaurant_data(app)
 
@@ -74,7 +74,7 @@ def create_app(test_config=False):
     def add_contact_info():   
         name = request.form.get('name')
         email = request.form.get('email')
-        request_type = request.form.get('request_type')
+        request_type = request.form.get('request_type')  
         information = request.form.get('information')
 
         with open(contact_csv, mode='r+', newline='') as file:

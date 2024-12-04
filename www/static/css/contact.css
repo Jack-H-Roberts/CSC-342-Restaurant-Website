@@ -90,7 +90,7 @@
     width: 175px;
     padding: 9px;
     background-color: var(--alt-background);
-    box-shadow: 0 0 25px var(--shadow);
+    box-shadow: 0 0 10px var(--shadow);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 10px;
