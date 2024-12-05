@@ -115,14 +115,22 @@ function createRestaurantInfo(currPlace) {
     const textContent = document.createElement("div");
     textContent.className = "feed-text";
     textContent.appendChild(link);
-    textContent.appendChild(document.createTextNode(currPlace.location.address1));
-    textContent.appendChild(document.createElement("br"));
-    textContent.appendChild(document.createTextNode(currPlace.price));
-    textContent.appendChild(document.createElement("br"));
-    const stars = document.createTextNode(`${"⭐".repeat(Math.round(currPlace.rating))} ${currPlace.rating} (${currPlace.review_count})`)
-    textContent.appendChild(stars)
 
-    // Create map link (ChatGPT assist for linking - Jack 11/20/24)
+    // Create address and rating container
+    const addressAndRating = document.createElement("div");
+    addressAndRating.className = "address-rating";
+
+    addressAndRating.appendChild(document.createTextNode(currPlace.location.address1));
+    addressAndRating.appendChild(document.createElement("br"));
+    addressAndRating.appendChild(document.createTextNode(currPlace.price));
+    addressAndRating.appendChild(document.createElement("br"));
+
+    // stars and rating, now aligned to the left
+    const stars = document.createTextNode(`${"⭐".repeat(Math.round(currPlace.rating))} ${currPlace.rating} (${currPlace.review_count})`);
+
+    addressAndRating.appendChild(stars);
+
+    // Create map link and icon, now aligned directly after the address
     const mapLink = document.createElement("a");
     mapLink.href = `/map?lat=${currPlace.coordinates.latitude}&lng=${currPlace.coordinates.longitude}&name=${encodeURIComponent(currPlace.name)}`;
     mapLink.title = "View on Map";
@@ -131,11 +139,13 @@ function createRestaurantInfo(currPlace) {
     mapIcon.src = "/static/img/icons/MapIcon.png";
     mapIcon.alt = "Map Icon";
     mapIcon.style.width = "32px";
-    mapIcon.style.marginLeft = "10px";
+    mapIcon.style.marginLeft = "0px";  // Adjust if you want more/less space
     mapIcon.style.verticalAlign = "middle";
     
     mapLink.appendChild(mapIcon);
-    textContent.appendChild(mapLink);
+    addressAndRating.appendChild(mapLink);
+
+    textContent.appendChild(addressAndRating);
 
     // adds the image
     const imageWrapper = document.createElement("div");
@@ -152,8 +162,8 @@ function createRestaurantInfo(currPlace) {
     imageWrapper.appendChild(image);
     imageWrapper.className = "feed-picture-wrapper";
 
-    feedItem.appendChild(textContent);
     feedItem.appendChild(imageWrapper);
+    feedItem.appendChild(textContent);
 
     return feedItem;
 }
