@@ -327,6 +327,42 @@ FEED
     margin-left: 0;
 }
 
+.category-bubbles {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.category-bubbles {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.category-bubble {
+    background-color: #e1eacd;
+    font-family: Arial, sans-serif;
+    border-radius: 8px;
+    border-color: #01352c;
+    border-width: 1px;
+    border-style: solid;
+    padding: 5px 10px;
+    margin-right: 8px;
+    margin-bottom: 5px;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.category-bubbles .category-bubble:first-child {
+    margin-left: 10px;
+}
+
+.category-bubble:hover {
+    border-color: #ff6f61;
+    color: #ff6f61;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
 /************************************/
 
 

@@ -127,24 +127,52 @@ function createRestaurantInfo(currPlace) {
 
     // stars and rating, now aligned to the left
     const stars = document.createTextNode(`${"⭐".repeat(Math.round(currPlace.rating))} ${currPlace.rating} (${currPlace.review_count})`);
-
     addressAndRating.appendChild(stars);
+
+    // Create a container for map link and category bubbles
+    const mapAndCategoriesWrapper = document.createElement("div");
+    mapAndCategoriesWrapper.style.display = "flex";  // Make the container a flexbox
+    mapAndCategoriesWrapper.style.alignItems = "center";  // Vertically align content in the center
 
     // Create map link and icon, now aligned directly after the address
     const mapLink = document.createElement("a");
     mapLink.href = `/map?lat=${currPlace.coordinates.latitude}&lng=${currPlace.coordinates.longitude}&name=${encodeURIComponent(currPlace.name)}`;
     mapLink.title = "View on Map";
-    
+
     const mapIcon = document.createElement("img");
     mapIcon.src = "/static/img/icons/MapIcon.png";
     mapIcon.alt = "Map Icon";
     mapIcon.style.width = "32px";
-    mapIcon.style.marginLeft = "0px";  // Adjust if you want more/less space
+    mapIcon.style.marginLeft = "0px";
     mapIcon.style.verticalAlign = "middle";
-    
-    mapLink.appendChild(mapIcon);
-    addressAndRating.appendChild(mapLink);
 
+    mapLink.appendChild(mapIcon);
+
+// Create category bubbles container
+const categoriesWrapper = document.createElement("div");
+categoriesWrapper.className = "category-bubbles";
+
+currPlace.categories.forEach(category => {
+    const categoryBubble = document.createElement("span");
+    categoryBubble.className = "category-bubble";
+    categoryBubble.textContent = category.title;
+
+    // Add event listener to category bubble
+    categoryBubble.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectedFilters.Categories = [category.title];
+        document.querySelector("#search-bar input").value = "";
+        updateFilters(true); 
+    });
+
+    categoriesWrapper.appendChild(categoryBubble);
+});
+
+    // Append map link and category bubbles to the new container
+    mapAndCategoriesWrapper.appendChild(mapLink);
+    mapAndCategoriesWrapper.appendChild(categoriesWrapper);
+
+    addressAndRating.appendChild(mapAndCategoriesWrapper);
     textContent.appendChild(addressAndRating);
 
     // adds the image
@@ -158,7 +186,7 @@ function createRestaurantInfo(currPlace) {
     }
 
     image.className = "feed-picture";
-    
+
     imageWrapper.appendChild(image);
     imageWrapper.className = "feed-picture-wrapper";
 
@@ -168,22 +196,29 @@ function createRestaurantInfo(currPlace) {
     return feedItem;
 }
 
-// determines category filters from checkboxes
-function updateFilters() {
+
+// Determines category filters from checkboxes
+function updateFilters(isCategoryClick = false) {
     const categoryFilter = document.querySelector('#filters .filter');
     const checkedCheckboxes = categoryFilter.querySelectorAll('.filter-checkbox:checked, .all-checkbox:checked');
 
-    selectedFilters.Categories = Array.from(checkedCheckboxes).map(cb =>
-        cb.parentElement.textContent.trim()
-    );
+    // If it's a category click, use the selected category only
+    if (isCategoryClick) {
+        const categoryFilter = selectedFilters.Categories[0];
+        selectedFilters.Categories = [categoryFilter];
+    } else {
+        selectedFilters.Categories = Array.from(checkedCheckboxes).map(cb =>
+            cb.parentElement.textContent.trim()
+        );
 
-    if (selectedFilters.Categories.includes("All")) {
-        selectedFilters.Categories = ["All"];
+        // If 'All' is selected, reset category filters to include all
+        if (selectedFilters.Categories.includes("All")) {
+            selectedFilters.Categories = ["All"];
+        }
     }
 
     const sortBy = document.getElementById("sort-by").value;
     const searchQuery = document.querySelector("#search-bar input").value;
 
-    loadRestaurants(sortBy, searchQuery);
+    loadRestaurants(sortBy, searchQuery);  // Load filtered restaurants based on current filters
 }
-
