@@ -111,7 +111,6 @@ function createRestaurantInfo(currPlace) {
     title.appendChild(document.createTextNode(currPlace.name));
     link.appendChild(title);
 
-    // add all the elements of the restaurant info
     const textContent = document.createElement("div");
     textContent.className = "feed-text";
     textContent.appendChild(link);
@@ -125,14 +124,13 @@ function createRestaurantInfo(currPlace) {
     addressAndRating.appendChild(document.createTextNode(currPlace.price));
     addressAndRating.appendChild(document.createElement("br"));
 
-    // stars and rating, now aligned to the left
     const stars = document.createTextNode(`${"⭐".repeat(Math.round(currPlace.rating))} ${currPlace.rating} (${currPlace.review_count})`);
     addressAndRating.appendChild(stars);
 
     // Create a container for map link and category bubbles
     const mapAndCategoriesWrapper = document.createElement("div");
-    mapAndCategoriesWrapper.style.display = "flex";  // Make the container a flexbox
-    mapAndCategoriesWrapper.style.alignItems = "center";  // Vertically align content in the center
+    mapAndCategoriesWrapper.style.display = "flex";
+    mapAndCategoriesWrapper.style.alignItems = "center";
 
     // Create map link and icon, now aligned directly after the address
     const mapLink = document.createElement("a");
