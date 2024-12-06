@@ -1,4 +1,5 @@
 import sys, os, pytest
+import urllib
 
 proj_path = os.path.abspath(os.getcwd()).split()[0]
 app_path = os.path.join(proj_path, 'app')
@@ -86,3 +87,36 @@ def test_contact(client):
     #makes sure no more than 10 submissions at a time. Number can change
     response = client.post('/contact', data=form_data)
     assert response.status_code == 200
+
+#every address link on the home page goes to the map page
+def test_home_to_map(client):
+    data = client.get('/data').get_json()
+    restaurants = data["businesses"]
+    for place in restaurants:
+        latitude = place["coordinates"]["latitude"]
+        longitude = place["coordinates"]["longitude"]
+        name = place["name"]
+
+        constructed_url = (f"/map?lat={latitude}&lng={longitude}&name={urllib.parse.quote(name)}")
+        response = client.get(constructed_url)
+        assert response.status_code == 200
+
+#makes sure every business has the correct data to create leaflet markers
+def test_map_to_home(client):
+    data = client.get('/data').get_json()
+    restaurants = data["businesses"]
+    count = 0
+    for place in restaurants:
+        latitude = place["coordinates"]["latitude"]
+        longitude = place["coordinates"]["longitude"]
+        name = place["id"]
+        if(place["coordinates"] and latitude and longitude):
+            count = count + 1
+        constructed_url = (f'/restaurant/{name}')
+        response = client.get(constructed_url)        
+        assert response.status_code == 200
+    assert count == len(restaurants)
+        
+
+
+
