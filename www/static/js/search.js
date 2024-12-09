@@ -12,7 +12,7 @@ updateFilters();
 // allows user to press `ENTER` to search
 const searchBar = document.querySelector("#search-bar input");
 
-searchBar.addEventListener('keyup', (e) => {
+searchBar.addEventListener('keydown', (e) => {
     if (e.keyCode === 13) {
         updateFilters();
     }
@@ -193,7 +193,6 @@ currPlace.categories.forEach(category => {
 
     return feedItem;
 }
-
 
 // Determines category filters from checkboxes
 function updateFilters(isCategoryClick = false) {

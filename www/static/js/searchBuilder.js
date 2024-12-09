@@ -32,7 +32,7 @@ function createFiltersAndSort(){
 
 // creates the #sort-by dropdown div for search
 function createSortBy(){
-    const sortByValues = ["Highest Rated", "Lowest Rated", "Most Reviews", "Fewest Reviews", "Highest Price", "Lowest Price", "Alphabetical A-Z", "Alphabetical Z-A"];
+    const sortByValues = ["Most Reviews", "Fewest Reviews", "Highest Rated", "Lowest Rated", "Highest Price", "Lowest Price", "Alphabetical A-Z", "Alphabetical Z-A"];
     const sortBy = document.getElementById("sort-by");
 
     // for each way to sort, create it as an option in #sort-by dropdown
