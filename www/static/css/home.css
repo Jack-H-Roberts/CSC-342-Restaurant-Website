@@ -250,7 +250,7 @@ FEED
 }
 
 .feed-item {
-    background-color: var(--foreground-transparent);
+    background-color: var(--alt-background);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -340,10 +340,10 @@ FEED
 }
 
 .category-bubble {
-    background-color: #e1eacd;
+    background-color: var(--alt-background);
     font-family: Arial, sans-serif;
     border-radius: 8px;
-    border-color: #01352c;
+    border-color: var(--border);
     border-width: 1px;
     border-style: solid;
     padding: 5px 10px;
@@ -358,8 +358,8 @@ FEED
 }
 
 .category-bubble:hover {
-    border-color: #ff6f61;
-    color: #ff6f61;
+    border-color: var(--accent);
+    color: var(--accent);
     transform: translateY(-3px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
