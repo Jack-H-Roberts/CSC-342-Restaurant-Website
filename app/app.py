@@ -8,14 +8,9 @@ def load_restaurant_data(app):
     with open(json_file_path) as json_file:
         return json.load(json_file)
 
-def create_app(test_config=False, shared_server=False):
+def create_app(test_config=False):
     app = Flask(__name__, template_folder='../www/templates', static_folder='../www/static')
     app.config['TESTING'] = test_config
-    app.config['SHARED_SERVER'] = shared_server
-    prepend = ''
-    if app.config['SHARED_SERVER']:
-        prepend = '/restaurants'
-
     contact_csv = '../data/contact-form.csv'
 
     if (test_config==True):
@@ -24,33 +19,33 @@ def create_app(test_config=False, shared_server=False):
     data = load_restaurant_data(app)
 
     # render default pages
-    @app.route(prepend + '/', defaults={'page': 'home'})
-    @app.route(prepend + '/<page>')
+    @app.route('/', defaults={'page': 'home'})
+    @app.route('/<page>')
     def render_page(page):
         valid_pages = ['home', 'map', 'discover', 'info', 'contact']
 
         if page not in valid_pages:
             abort(404)
 
-        return render_template(f'{page}.html', prepend=prepend)
+        return render_template(f'{page}.html')
 
     # render each restaurant
-    @app.route(prepend + '/restaurant/<string:id>')
+    @app.route('/restaurant/<string:id>')
     def render_restaurant(id):
         restaurant = next((business for business in data['businesses'] if business['id'] == id), None)
 
         if restaurant is None:
             abort(404)
 
-        return render_template('restaurant-page.html', restaurant=restaurant, prepend=prepend)
+        return render_template('restaurant-page.html', restaurant=restaurant)
     
-    @app.route(prepend + '/discover')
+    @app.route('/discover')
     def render_discover():
         random_id = randint(0, len(data['businesses'])-1)
         return render_template('discover.html', restaurant=data['businesses'][random_id])
 
     # get restaurant data
-    @app.route(prepend + '/data', methods=['GET'])
+    @app.route('/data', methods=['GET'])
     def get_data():
         return jsonify(data)
 
@@ -63,19 +58,19 @@ def create_app(test_config=False, shared_server=False):
         return render_template("error.html", code=code, description=description), code
 
     # error testing
-    @app.route(prepend + '/test/<int:error_code>')
+    @app.route('/test/<int:error_code>')
     def test_error(error_code):
         abort(error_code)
 
-    @app.route(prepend + '/formSubmit')
+    @app.route('/formSubmit')
     def render_contact_submission():
         return render_template("formSubmit.html")
     
-    @app.route(prepend + '/formSubmit')
+    @app.route('/formSubmit')
     def render_form_error():
         return render_template("submitError.html")
 
-    @app.route(prepend + "/contact", methods=['POST'])
+    @app.route("/contact", methods=['POST'])
     def add_contact_info():   
         name = request.form.get('name')
         email = request.form.get('email')
