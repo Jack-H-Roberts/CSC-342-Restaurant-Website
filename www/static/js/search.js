@@ -35,7 +35,7 @@ async function fetchData(file) {
 
 // sorts restaurants according to #sort-by dropdown, if provided
 async function loadRestaurants(sortBy = null, searchQuery = "") {
-    const file = "/static/json/data.json";
+    const file = "../static/json/data.json";
     document.getElementById("feed").innerHTML = "";
 
     const data = await fetchData(file);
@@ -138,7 +138,7 @@ function createRestaurantInfo(currPlace) {
     mapLink.title = "View on Map";
 
     const mapIcon = document.createElement("img");
-    mapIcon.src = "/static/img/icons/MapIcon.png";
+    mapIcon.src = "../static/img/icons/MapIcon.png";
     mapIcon.alt = "Map Icon";
     mapIcon.style.width = "32px";
     mapIcon.style.marginLeft = "0px";
@@ -180,7 +180,7 @@ currPlace.categories.forEach(category => {
     if (currPlace.image_url) {
         image.src = currPlace.image_url;
     } else {
-        image.src = "/static/img/defaults/DefaultRestaurant.png";
+        image.src = "../static/img/defaults/DefaultRestaurant.png";
     }
 
     image.className = "feed-picture";

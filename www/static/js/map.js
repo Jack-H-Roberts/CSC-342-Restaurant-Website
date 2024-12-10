@@ -86,7 +86,7 @@ function createMap(lat, lng, zoomLevel) {
 
 // adds all of the restaurants to the map
 async function addMarkers(map) {
-    const file = "/static/json/data.json";
+    const file = "../json/data.json";
     const data = await fetchData(file);
     const restaurants = data.businesses
 
@@ -98,7 +98,6 @@ async function addMarkers(map) {
 }
 
 function addMarker(map, lat, lng, restaurant) {
-
     // Ensure coordinate are explicitly stated to avoid marker bugs
     const marker = L.marker([parseFloat(lat), parseFloat(lng)]);
     marker.addTo(map);
@@ -108,7 +107,7 @@ function addMarker(map, lat, lng, restaurant) {
         <div class="link-content">
             <h3>${restaurant.name}</h3>
             <p>${restaurant.location.address1}</p>
-            <a href="/restaurant/${restaurant.id}" class="link-style">Find Out More!</a>
+            <a href="/restaurants/restaurant/${restaurant.id}" class="link-style">Find Out More!</a>
         </div>
     `);
 }

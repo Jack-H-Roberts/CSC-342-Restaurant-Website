@@ -23,7 +23,7 @@
                 {{ "⭐" * restaurant.rating|int }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
             </p>
         </div>
-        <img src="{{ restaurant.image_url if restaurant.image_url else '/static/img/defaults/DefaultRestaurant.png' }}" id="restaurant_photo" alt="{{ restaurant.name }}">
+        <img src="{{ restaurant.image_url if restaurant.image_url else '../static/img/defaults/DefaultRestaurant.png' }}" id="restaurant_photo" alt="{{ restaurant.name }}">
     </div>
 
     <div id="restaurant_menu_container">
