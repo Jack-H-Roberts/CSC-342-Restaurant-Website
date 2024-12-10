@@ -1,7 +1,7 @@
-/*
-STRUCTURE
+
+/* STRUCTURE
 */
-.restaurant_info{
+/* .restaurant_info{
     display: flex;
 }
 /************************************/
@@ -10,7 +10,7 @@ STRUCTURE
 /*
 HEADING
 */
-.restaurant_heading{
+/* .restaurant_heading{
     display: flex;
     justify-content: space-evenly;
     align-items: center;
@@ -41,14 +41,14 @@ HEADING
         margin: 0px 15% 0px 15%;
         display:none;
         }
-    }
+    } */
 /************************************/
 
 
 /*
 MENU
 */
-#menu-title{
+/* #menu-title{
     display: flex;
     justify-content: center;
 }
@@ -75,14 +75,14 @@ MENU
 
 .price{
     margin-left: 20px;
-}
+} */
 /************************************/
 
 
 /*
 REVIEWS
 */
-#reviews{
+/* #reviews{
     display:flex;
     flex-direction:column;
     justify-content:center;
@@ -91,5 +91,178 @@ REVIEWS
 .review-line{
     text-align:center;
     padding: 5px;
+}  */
+/***********************************
+
+.restaurant_info {
+    display: flex;
 }
-/************************************/
+
+.restaurant_heading {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top: 30px;
+}
+
+#restaurant_photo {
+    width: 400px;
+    height: 400px;
+    box-shadow: 0 0 25px var(--shadow);
+    border-radius: 25%;
+}
+
+.restaurant_summary {
+    display: inline;
+    font-size: 20px;
+    color: var(--text);
+}
+
+#rsmobile {
+    display: none;
+}
+
+/* New styles for additional sections with color scheme */
+.restaurant_details {
+    margin: 30px 15% 30px 15%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.hours_section, .additional_info {
+    flex: 1;
+    min-width: 300px;
+    padding: 20px;
+    background-color: var(--alt-background);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--shadow);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.hours_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hours_item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.hours_item:last-child {
+    border-bottom: none;
+}
+
+.day {
+    font-weight: bold;
+    color: var(--text);
+}
+
+.info_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info_list a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.info_list a:hover {
+    text-decoration: underline;
+}
+
+.category {
+    display: inline-block;
+    padding: 2px 8px;
+    margin: 2px;
+    background-color: var(--foreground-transparent);
+    border-radius: 4px;
+    color: var(--text);
+}
+
+/* Existing menu styles with color updates */
+#menu-title {
+    display: flex;
+    justify-content: center;
+    color: var(--text);
+}
+
+.menu-items {
+    display: flex;
+    justify-content: left;
+    padding-left: 5px;
+}
+
+#info-container {
+    margin: 0px 15% 0px 15%;
+}
+
+#restaurant_menu_container {
+    padding: 15px 20px;
+    margin: 20px 20px 60px 10px;
+    background-color: var(--alt-background);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px var(--shadow);
+}
+
+.food-name {
+    font-weight: bold;
+    text-decoration: underline;
+    color: var(--text);
+}
+
+.food-description {
+    color: var(--text);
+}
+
+.price {
+    margin-left: 20px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Existing review styles with color updates */
+#reviews {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.review-line {
+    text-align: center;
+    padding: 15px;
+    background-color: var(--foreground-transparent);
+    margin: 10px 0;
+    border-radius: 8px;
+    color: var(--text);
+}
+
+/* Section headers */
+h1, h2 {
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+/* Existing mobile styles */
+@media(max-width: 800px) {
+    #rsmobile {
+        display: flex;
+    }
+    #rsdesktop {
+        margin: 0px 15% 0px 15%;
+        display: none;
+    }
+    .restaurant_details {
+        margin: 30px 20px;
+    }
+}

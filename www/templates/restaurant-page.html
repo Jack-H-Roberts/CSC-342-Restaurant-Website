@@ -14,38 +14,73 @@
     </p>
 </div>
 
-    <div class="restaurant_heading">
-        <div class="restaurant_summary" id="rsdesktop">
-            <h2>{{ restaurant.name }}</h2>
-            <p>
-                {{ restaurant.location.address1 }}<br>
-                {{ restaurant.price }}<br>
-                {{ "⭐" * restaurant.rating|int }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
+<div class="restaurant_heading">
+    <div class="restaurant_summary" id="rsdesktop">
+        <h2>{{ restaurant.name }}</h2>
+        <p>
+            {{ restaurant.location.address1 }}<br>
+            {{ restaurant.price }}<br>
+            {{ "⭐" * restaurant.rating|int }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
+        </p>
+    </div>
+    <img src="{{ restaurant.image_url if restaurant.image_url else '/static/img/defaults/DefaultRestaurant.png' }}" id="restaurant_photo" alt="{{ restaurant.name }}">
+</div>
+
+<div class="restaurant-time-and-info">
+    <div class="time">
+        <h2>Hours of Operation</h2>
+        {% set days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+        <div class="list-of-hours">
+            {% for hours in restaurant.business_hours[0].open %}
+            <div class = "time_item">
+                <span class="hours_item">{{ days[hours.day] }}</span>
+                <span class="time">
+                    {{ '%02d:%02d'|format(hours.start|int // 100, hours.start|int % 100) }} - 
+                    {{ '%02d:%02d'|format(hours.end|int // 100, hours.end|int % 100) }}
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="more-info">
+        <h2>More Information</h2>
+        <div class="phone-category-website">
+            <p><strong>Phone:</strong> {{ restaurant.display_phone }}</p>
+            {% if restaurant.attributes.menu_url %}
+                <p><strong>Website:</strong> <a href="{{ restaurant.attributes.menu_url }}" target="_blank">Visit Website</a></p>
+            {% endif %}
+            <p><strong>Categories:</strong>
+                {% for category in restaurant.categories %}
+                    <span class="category">{{ category.title }}</span>
+                    {%- if not loop.last %}, {% endif %}
+                {% endfor %}
             </p>
         </div>
-        <img src="{{ restaurant.image_url if restaurant.image_url else '/static/img/defaults/DefaultRestaurant.png' }}" id="restaurant_photo" alt="{{ restaurant.name }}">
+    </div>
+</div>
+
+<div id="restaurant_menu_container">
+    <div class="center-container">
+        <h1>Menu Items</h1>
+    </div>
+    
+    <div class="info-item">
+        {% for menu_item in restaurant.get('menu items', []) %}
+            <p class="menu-item">
+                <span class="food-name">{{ menu_item[0] }}</span>: 
+                <span class="food-description">{{ menu_item[2] }}</span>
+            </p>
+            <span class="price">${{ menu_item[1] }}</span>
+        {% endfor %}
     </div>
 
-    <div id="restaurant_menu_container">
-        <div class="center-container">
-            <h1>Menu Items</h1>
-        </div>
-        
-        <div class="info-item">
-            {% for menu_item in restaurant.get('menu items', []) %}
-                <p class="menu-item">
-                    <span class="food-name">{{ menu_item[0] }}</span>: 
-                    <span class="food-description">{{ menu_item[2] }}</span>
-                </p>
-                <span class="price">${{ menu_item[1] }}</span>
-            {% endfor %}
-        </div>
-
-        <div id="reviews">
-            <h2>Reviews</h2>
-            {% for review in restaurant.get('reviews', []) %}
-                <span class="review-line">{{ review }}</span><br>
-            {% endfor %}
-        </div>
+    <div id="reviews">
+        <h2>Reviews</h2>
+        {% for review in restaurant.get('reviews', []) %}
+            <span class="review-line">{{ review }}</span><br>
+        {% endfor %}
     </div>
+
+</div>
 {% endblock %}
