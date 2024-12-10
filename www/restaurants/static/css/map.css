@@ -1,0 +1,44 @@
+/*
+MAP
+*/
+#map {
+    z-index: 1;
+    height: 60vw;
+    width: 60vw;
+    border-radius: 15px;
+    border: 5px solid var(--accent);
+    box-shadow: 0 0 25px var(--shadow);
+    display: inline-block;
+    vertical-align: top;
+    margin: 0px;
+}
+/************************************/
+
+
+/*
+MOBILE
+*/
+@media (max-width: 1150px) {
+    #map {
+        height: 75vw;
+        width: 75vw;
+    }
+}
+
+.link-content {
+    text-align: center;
+    padding: 3px;
+    color: black;
+}
+
+.link-style {
+    padding: 3px 6px;
+    background-color: #bad8b6;
+    border-radius: 2px;
+}
+
+.link-style:hover {
+    background-color: #0056b3;
+    color: white;
+}
+/************************************/
