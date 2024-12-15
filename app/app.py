@@ -4,12 +4,44 @@ import csv, json, os
 
 # load restaurant data
 def load_restaurant_data(app):
-    json_file_path = os.path.join(app.root_path, '../www/static/json/data.json')
+    json_file_path = os.path.abspath(
+        os.path.join(app.root_path, '../www/restaurants/static/json/data.json')
+    )
+
     with open(json_file_path) as json_file:
         return json.load(json_file)
 
+# def create_app(test_config=False, shared_server=False):
+#     app = Flask(__name__, template_folder='../www/restaurants/templates', static_folder='../www/restaurants/static')
+#     app.config['TESTING'] = test_config
+#     app.config['SHARED_SERVER'] = shared_server
+#     prepend = ''
+#     if app.config['SHARED_SERVER']:
+#         prepend = '/restaurants'
+
+#     contact_csv = '../data/contact-form.csv'
+
+#     if (test_config==True):
+#         contact_csv = '../data/test-contact.csv'
+
+#     data = load_restaurant_data(app)
+
+#     # render default pages
+#     @app.route(prepend + '/', defaults={'page': 'home'})
+#     @app.route(prepend + '/<page>')
+#     def render_page(page):
+#         valid_pages = ['home', 'map', 'discover', 'info', 'contact']
+
+#         if page not in valid_pages:
+#             abort(404)
+
+#         return render_template(f'{page}.html', prepend=prepend)
+
 def create_app(test_config=False, shared_server=False):
-    app = Flask(__name__, template_folder='../www/templates', static_folder='../www/static')
+    app = Flask(__name__, 
+                template_folder='../www/restaurants/templates', 
+                static_folder='../www/restaurants/static', 
+                static_url_path='/restaurants/static')  # Add this line
     app.config['TESTING'] = test_config
     app.config['SHARED_SERVER'] = shared_server
     prepend = ''
@@ -18,7 +50,7 @@ def create_app(test_config=False, shared_server=False):
 
     contact_csv = '../data/contact-form.csv'
 
-    if (test_config==True):
+    if test_config:
         contact_csv = '../data/test-contact.csv'
 
     data = load_restaurant_data(app)
