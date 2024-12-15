@@ -50,13 +50,13 @@ filterGroups.forEach(group => {
                 this.checked = true;
             } else {
                 handleAllCheckboxChange(allCheckbox, filterCheckboxes);
-                //resetHiddenItems(group); BAD FEATURE?
             }
         });
 
         filterCheckboxes.forEach(checkbox => {
             checkbox.addEventListener('change', function () {
                 updateAllCheckboxState(allCheckbox, filterCheckboxes);
+                updateFilters();
             });
         });
 

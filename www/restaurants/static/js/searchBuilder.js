@@ -10,22 +10,14 @@ createFiltersAndSort();
 function createFiltersAndSort(){
     createSortBy();
 
-    const filterTitles = ["Categories"];
-    const filterData = [["All", "American", "New American", "Breakfast & Brunch", "Sandwiches", "Burgers", "Bars", "Fast Food", "Cocktail Bars", "Pizza", "Seafood"]]
-
-    /*
-    const filterTitles = ["Services", "Ambiance", "Cuisine", "Availability", "Special Features", "Rating", "Price", "Reviews"];
+    const filterTitles = ["Cuisine", "Style", "Food", "Bars and Alcohol", "Dietary Restrictions"];
     const filterData = [
-        ["All", "Dine-in", "Takeout", "Delivery", "Drive Thru"], 
-        ["All", "Casual", "Family-Friendly", "Fine-Dining", "Romantic", "Outdoor Seating"], 
-        ["All", "American", "Mexican", "Chinese", "French", "Indian", "Italian", "Mexican", "Thai"], 
-        ["All", "Open", "Opening Soon", "Closed"],
-        ["All", "Wheelchair Accessible", "Pet Friendly", "Kid Friendly", "Free Wi-Fi", "Live Music"],
-        ["[range slider]"],  // placeholder for rating
-        ["[range slider]"],  // placeholder for price
-        ["[range slider]"]   // placeholder for reviews
-    ];
-    */
+                ["All", "Italian", "French", "Mexican", "American", "Cajun/Creole", "Japanese", "Barbeque", "Chinese", "Afghan", "Mediterranean"],
+                ["All", "Venues & Event Spaces", "Cafes", "Fast Food", "Diners", "Music Venues", "Dinner Theater", "Food Delivery Services", "Food Trucks", "Caterers", "Pop-Up Restaurants"], 
+                ["All", "Pizza", "Sandwiches", "Burgers", "Seafood", "Delis", "Steakhouses", "Breakfast & Brunch", "Salad", "Coffee & Tea", "Tacos"], 
+                ["All", "Wine Bars", "Whiskey Bars", "Beer, Wine & Spirits", "Pubs", "Bars", "Cocktail Bars", "Tapas Bars", "Irish Pub", "Sports Bars", "Beverage Store"], 
+                ["All", "Gluten-Free", "Vegan", "Vegetarian"]
+            ]
 
     createFilters(filterTitles, filterData);
 }
@@ -80,28 +72,26 @@ function createFilters(titles, values){
 
         // populate filter options
         values[i].forEach((value, index) => {
-            if (value === "[range slider]") {
-                filterContent.textContent = value; // placeholder for range slider
+            const label = document.createElement("label");
+            const input = document.createElement("input");
+            input.type = "checkbox";
+            
+            if (index === 0) {
+                input.className = "all-checkbox";
+                input.checked = true;
             } else {
-                const label = document.createElement("label");
-                const input = document.createElement("input");
-                input.type = "checkbox";
-                
-                if (index === 0) {
-                    input.className = "all-checkbox";
-                    input.checked = true;
-                } else {
-                    input.className = "filter-checkbox";
-                }
-                
-                label.appendChild(input);
-                label.appendChild(document.createTextNode(value));
-
-                // hide options past the 3rd (not including the "All" option)
-                if (index >= 4) label.classList.add("hidden");
-
-                filterContent.appendChild(label);
+                input.className = "filter-checkbox";
             }
+            
+            //input.addEventListener('change', updateFilters());
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(value));
+
+            // hide options past the 3rd (not including the "All" option)
+            if (index >= 4) label.classList.add("hidden");
+
+            filterContent.appendChild(label);
         });
 
         // add a "Show more" button if the filter has more than 4 options ("All" + 3 defaults)
