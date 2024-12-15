@@ -4,9 +4,10 @@ import csv, json, os
 
 # load restaurant data
 def load_restaurant_data(app):
-    json_file_path = os.path.join(app.root_path, '../www/restaurants/static/json/data.json')
-    if not os.path.exists(json_file_path):
-        raise FileNotFoundError(f"Could not find data.json at {json_file_path}")
+    json_file_path = os.path.abspath(
+        os.path.join(app.root_path, '../www/restaurants/static/json/data.json')
+    )
+
     with open(json_file_path) as json_file:
         return json.load(json_file)
 
