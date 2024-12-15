@@ -3,6 +3,9 @@
 {% block head %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/map.css') }}">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script>
+        window.urlPrefix = "{{ prepend if prepend else '' }}";
+    </script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="{{ url_for('static', filename='js/map.js') }}" defer></script>
 {% endblock %}

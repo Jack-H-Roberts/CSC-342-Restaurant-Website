@@ -60,9 +60,9 @@ const map = createMap(mapLatitude, mapLongitude, zoomLevel);
 addMarkers(map);
 
 // fetch data from json file
-async function fetchData(file) {
+async function fetchData() {
     try {
-        const response = await fetch(file);
+        const response = await fetch("/data");
         if (!response.ok) throw new Error(`Response status: ${response.status}`);
         return await response.json();
     } catch (error) {
@@ -87,7 +87,7 @@ function createMap(lat, lng, zoomLevel) {
 // adds all of the restaurants to the map
 async function addMarkers(map) {
     const file = "../json/data.json";
-    const data = await fetchData(file);
+    const data = await fetchData();
     const restaurants = data.businesses
 
     for (let restaurant of restaurants) {
@@ -101,13 +101,16 @@ function addMarker(map, lat, lng, restaurant) {
     // Ensure coordinate are explicitly stated to avoid marker bugs
     const marker = L.marker([parseFloat(lat), parseFloat(lng)]);
     marker.addTo(map);
+
+    // Use the dynamic prefix
+    const prefix = window.urlPrefix || ''; // fallback to empty string if not set
     
     // Link basic restaurant content & site to marker 
     marker.bindPopup(`
         <div class="link-content">
             <h3>${restaurant.name}</h3>
             <p>${restaurant.location.address1}</p>
-            <a href="/restaurants/restaurant/${restaurant.id}" class="link-style">Find Out More!</a>
+            <a href="${prefix}/restaurant/${restaurant.id}" class="link-style">Find Out More!</a>
         </div>
     `);
 }

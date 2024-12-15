@@ -22,9 +22,9 @@ searchBar.addEventListener('keydown', (e) => {
 document.getElementById("sort-by").addEventListener('change', updateFilters);
 
 // fetch data from json file
-async function fetchData(file) {
+async function fetchData() {
     try {
-        const response = await fetch(file);
+        const response = await fetch("/data");
         if (!response.ok) throw new Error(`Response status: ${response.status}`);
         return await response.json();
     } catch (error) {
@@ -35,11 +35,12 @@ async function fetchData(file) {
 
 // sorts restaurants according to #sort-by dropdown, if provided
 async function loadRestaurants(sortBy = null, searchQuery = "") {
-    const file = "../json/data.json";
+    //const file = "../json/data.json";
 
     document.getElementById("feed").innerHTML = "";
     //console.log(file)
-    const data = await fetchData(file);
+    //const data = await fetchData(file);
+    const data = await fetchData();
 
     const places = data.businesses
     console.log(places)
@@ -107,7 +108,8 @@ function createRestaurantInfo(currPlace) {
     // created the link element
     const link = document.createElement("a");
 
-    link.href = prepend + `/restaurant/${currPlace.id}`;
+    //link.href = prepend + `/restaurant/${currPlace.id}`;
+    link.href = `/restaurant/${currPlace.id}`;
 
     link.style.textDecoration = 'underline';
     link.style.fontWeight = 'bold';
@@ -144,8 +146,10 @@ function createRestaurantInfo(currPlace) {
     mapLink.title = "View on Map";
 
     const mapIcon = document.createElement("img");
+    // mapIcon.src = document.getElementById('map-icon-path').value; 
 
-    mapIcon.src = "{{ url_for('static', filename='img/icons/MapIcon.png') }}";
+    // mapIcon.src = "/static/img/icons/MapIcon.png";
+    mapIcon.src = window.mapIconUrl;
     mapIcon.alt = "Map Icon";
     mapIcon.style.width = "32px";
     mapIcon.style.marginLeft = "0px";
