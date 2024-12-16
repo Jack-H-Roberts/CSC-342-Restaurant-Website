@@ -1,12 +1,131 @@
 /*
 STRUCTURE
 */
-.restaurant_info{
+.restaurant_info {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }
-/************************************/
 
+/* 
+TIME & INFO SECTION
+*/
+.restaurant-time-and-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 40px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 15px;
+    width: 80%;
+}
 
+.restaurant-time-and-info h1 {
+    text-align: center;
+    width: 100%;
+}
+
+.time-top, .more-info {
+    width: 100%;
+    background-color: var(--alt-background);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 10px var(--shadow);
+    text-align: center;
+}
+
+h1 {
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.list-of-hours {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.time_item {
+    display: flex;
+    justify-content: center; /* Center the time items */
+    align-items: center;
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+    max-width: 600px; /* Increased max-width */
+    margin: 0 auto; /* Center in container */
+}
+
+.hours_item {
+    font-weight: bold;
+    color: var(--text);
+    width: 40%;
+}
+
+/* .time h1 {
+    align-items: center;
+} */
+
+.time-top {
+    align-items: center;
+    color: var(--background);
+    border-color: var(--border);
+    font-size: 1.1rem;
+}
+
+/* Additional Info Styling */
+.phone-category-website p {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.phone-category-website p a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.phone-category-website p a:hover {
+    text-decoration: underline;
+}
+
+.category {
+    background-color: var(--background);
+    padding: 5px 10px;
+    margin-right: 10px;
+    border-radius: 20px;
+    color: var(--text);
+    font-weight: bold;
+}
+
+.category:hover {
+    background-color: var(--accent);
+    color: var(--light-text);
+}
+
+/* Responsive Design */
+@media (max-width: 800px) {
+    .restaurant-time-and-info {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .time, .more-info {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 1.2rem;
+    }
+
+    .time_item {
+        font-size: 0.9rem;
+    }
+}
 /*
 HEADING
 */
@@ -33,14 +152,35 @@ HEADING
     display:none;
 }
 
-@media(max-width: 800px) {
-    #rsmobile{
-        display:flex;
-        }
-    #rsdesktop{
-        margin: 0px 15% 0px 15%;
-        display:none;
-        }
+/* 
+MOBILE
+When mobile viewport is engaged, swap to column style layout to prevent overlap 
+*/
+@media (max-width: 800px) {
+    #rsmobile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px; 
+    }
+    
+    #rsdesktop {
+        display: none;
+    }
+
+    /* Ensure the summary text stays centered above the photo */
+    .restaurant_summary {
+        text-align: center;
+        font-size: 16px;
+        width: 100%;
+        margin-bottom: 15px; /* Adds space below the summary */
+    }
+
+    /* Adjust the photo size on mobile */
+    #restaurant_photo {
+        width: 80%;
+        height: auto; /* Maintains aspect ratio */
+    }
     }
 /************************************/
 
@@ -75,21 +215,5 @@ MENU
 
 .price{
     margin-left: 20px;
-}
-/************************************/
-
-
-/*
-REVIEWS
-*/
-#reviews{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-}
-
-.review-line{
-    text-align:center;
-    padding: 5px;
 }
 /************************************/

@@ -3,9 +3,14 @@
 {% block head %}
 {{ super() }}
 <style>
+    #reloadClass {
+        align-items: center;
+    }
+
     #reloadButton:hover {
         background-color:var(--accent);
         cursor: pointer;
+        
     }
     
     #reloadButton {
@@ -23,7 +28,7 @@
     </style>
 {% endblock %}
 {% block content %}
-<div>
+<div class="reloadClass">
     <button id="reloadButton" onclick="location.reload()">Click to load a random restaurant</button>
 </div>
 {{ super() }}
