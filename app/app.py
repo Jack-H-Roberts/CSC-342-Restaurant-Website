@@ -41,12 +41,12 @@ def create_app(test_config=False, shared_server=False):
     app = Flask(__name__, 
                 template_folder='../www/restaurants/templates', 
                 static_folder='../www/restaurants/static', 
-                static_url_path='/restaurants/static')  # Add this line
+                static_url_path='restaurants/static')  # Add this line
     app.config['TESTING'] = test_config
     app.config['SHARED_SERVER'] = shared_server
     prepend = ''
     if app.config['SHARED_SERVER']:
-        prepend = '/restaurants'
+        prepend = 'restaurants'
 
     contact_csv = '../data/contact-form.csv'
 
