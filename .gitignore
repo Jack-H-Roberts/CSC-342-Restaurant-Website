@@ -8,3 +8,4 @@ app/__pycache__/app.cpython-312.pyc
 newvenv/bin/python
 newvenv/bin/python3
 newvenv/bin/python3.12
+newvenv/pyvenv.cfg
