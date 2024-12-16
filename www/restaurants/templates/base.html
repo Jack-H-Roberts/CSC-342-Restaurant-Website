@@ -6,6 +6,9 @@
     <title>Greenville Spotlight</title>
     <link rel="icon" href="{{ url_for('static', filename='img/icons/Favicon.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <script>
+        const prepend = "{{ prepend }}";
+    </script>
     <script type="module" src="{{ url_for('static', filename='js/darkmode.js') }}"></script>
     <script type="module" src="{{ url_for('static', filename='js/navbar.js') }}"></script>
     <script type="module" src="{{ url_for('static', filename='js/hamburgerMenu.js') }}"></script>
