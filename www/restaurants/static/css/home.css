@@ -406,12 +406,13 @@ SCROLL TO TOP
 MOBILE
 */
 @media (max-width: 1150px) {
+    #dropdown-arrow {
+        display: none;
+    }
+
     #content {
         margin-left: 10%;
         margin-right: 10%;
-    }
-    
-    #content {
         display: flex;
         flex-direction: column;
         align-items: center;
