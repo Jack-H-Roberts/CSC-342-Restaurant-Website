@@ -1,17 +1,7 @@
-/*
-STRUCTURE
-*/
-.restaurant_info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-}
-
 /* 
-TIME & INFO SECTION
+INFO SECTION
 */
-.restaurant-time-and-info {
+.restaurant-info {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -22,25 +12,15 @@ TIME & INFO SECTION
     width: 80%;
 }
 
-.restaurant-time-and-info h1 {
-    text-align: center;
+.info {
     width: 100%;
-}
-
-.time-top, .more-info {
-    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
     background-color: var(--alt-background);
     border-radius: 10px;
     padding: 20px;
-    box-shadow: 0 4px 10px var(--shadow);
+    box-shadow: 0 0 25px var(--shadow);
     text-align: center;
-}
-
-h1 {
-    font-size: 1.5rem;
-    color: var(--text);
-    margin-bottom: 15px;
-    font-weight: bold;
 }
 
 .list-of-hours {
@@ -58,6 +38,7 @@ h1 {
     width: 100%;
     max-width: 600px; /* Increased max-width */
     margin: 0 auto; /* Center in container */
+    color: var(--text);
 }
 
 .hours_item {
@@ -65,10 +46,6 @@ h1 {
     color: var(--text);
     width: 40%;
 }
-
-/* .time h1 {
-    align-items: center;
-} */
 
 .time-top {
     align-items: center;
@@ -96,104 +73,68 @@ h1 {
 .category {
     background-color: var(--background);
     padding: 5px 10px;
-    margin-right: 10px;
     border-radius: 20px;
     color: var(--text);
     font-weight: bold;
+    width: fit-content;
 }
 
 .category:hover {
     background-color: var(--accent);
     color: var(--light-text);
 }
+/************************************/
 
-/* Responsive Design */
-@media (max-width: 800px) {
-    .restaurant-time-and-info {
-        flex-direction: column;
-        gap: 30px;
-    }
-    
-    .time, .more-info {
-        width: 100%;
-    }
 
-    h1 {
-        font-size: 1.2rem;
-    }
-
-    .time_item {
-        font-size: 0.9rem;
-    }
-}
 /*
 HEADING
 */
-.restaurant_heading{
+.restaurant_heading {
     display: flex;
     justify-content: space-evenly;
     align-items: center;
     margin-top: 30px;
 }
 
-#restaurant_photo{
+#restaurant_photo {
     width: 400px;
     height: 400px;
     box-shadow: 0 0 25px var(--shadow);
     border-radius: 25%;
+    align-self: right;
+    justify-self: right;
 }
 
-.restaurant_summary{
-    display:inline;
+.restaurant_summary {
+    width: 75%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--alt-background);
+    box-shadow: 0 0 25px var(--shadow);
+    display: grid;
+    grid-template-rows: none;
+    grid-template-columns: auto auto;
     font-size: 20px;
+    padding: 10px;
+    margin: 10px;
 }
 
-#rsmobile{
-    display:none;
+#photo-wrapper {
+    display: flex;
+    justify-content: right;
 }
-
-/* 
-MOBILE
-When mobile viewport is engaged, swap to column style layout to prevent overlap 
-*/
-@media (max-width: 800px) {
-    #rsmobile {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px; 
-    }
-    
-    #rsdesktop {
-        display: none;
-    }
-
-    /* Ensure the summary text stays centered above the photo */
-    .restaurant_summary {
-        text-align: center;
-        font-size: 16px;
-        width: 100%;
-        margin-bottom: 15px; /* Adds space below the summary */
-    }
-
-    /* Adjust the photo size on mobile */
-    #restaurant_photo {
-        width: 80%;
-        height: auto; /* Maintains aspect ratio */
-    }
-    }
 /************************************/
 
 
 /*
 MENU
 */
-#menu-title{
+#menu-title {
     display: flex;
     justify-content: center;
 }
 
-.menu-items{
+.menu-items {
     display:flex;
     justify-content: left;
     padding-left: 5px;
@@ -208,12 +149,60 @@ MENU
     margin: 20px 20px 60px 10px;
 }
 
-.food-name{
+.food-name {
     font-weight:bold;
     text-decoration: underline;
 }
 
-.price{
+.price {
     margin-left: 20px;
+}
+
+#categories {
+    display: inline;
+}
+/************************************/
+
+
+/*
+MOBILE
+*/
+@media (max-width: 1150px) {
+    #restaurant_photo {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+@media (max-width: 800px) {
+    .restaurant_summary {
+        grid-template-rows: auto auto;
+        grid-template-columns: none;
+    }
+
+    #photo-wrapper {
+        justify-content: center;
+    }
+
+    #categories {
+        display: grid;
+        grid-template-rows: auto;
+        align-content: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 400px) {
+    #restaurant_photo {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 275px) {
+    #restaurant_photo {
+        width: 100px;
+        height: 100px;
+    }
 }
 /************************************/

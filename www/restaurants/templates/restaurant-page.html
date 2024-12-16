@@ -5,49 +5,68 @@
 {% endblock %}
 
 {% block content %}
-<div class="restaurant_summary" id="rsmobile">
-    <h2>{{ restaurant.name }}</h2>
-    <p>
-        {{ restaurant.location.address1 }}<br>
-        {{ restaurant.price }}<br>
-        {{ "⭐" * restaurant.rating|int }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
-    </p>
-</div>
+    <div class="center-container">
+        <div class="restaurant_summary">
+            <div>
+                <div style="text-decoration: underline; font-weight: bold;">{{ restaurant.name }}</div>
+                <p style="display: flex; align-items: center;">
+                    {{ restaurant.location.address1 }}<br>
+                    {{ restaurant.price }}<br>
+                    {{ "⭐" * restaurant.rating|int }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
+                </p>
 
-    <div class="restaurant_heading">
-        <div class="restaurant_summary" id="rsdesktop">
-            <h2>{{ restaurant.name }}</h2>
-            <p>
-                {{ restaurant.location.address1 }}<br>
-                {{ restaurant.price }}<br>
-                {{ "⭐" * restaurant.rating|int }} {{ restaurant.rating }} ({{ restaurant.review_count }} reviews)
-            </p>
+                <a href="/map?lat={{ restaurant.coordinates.latitude }}&lng={{ restaurant.coordinates.longitude }}&name={{ restaurant.name }}" title="View on Map"><img src="{{ url_for('static', filename='img/icons/MapIcon.png')}}" style="width: 32px;"></a>
+            </div>
+            <div id="photo-wrapper">
+                <img src="{{ url_for('static', filename='img/defaults/DefaultRestaurant.png') if not restaurant.image_url else restaurant.image_url }}" id="restaurant_photo" alt="{{ restaurant.name }}">
+            </div>    
         </div>
-        <img src="{{ url_for('static', filename='img/defaults/DefaultRestaurant.png') if not restaurant.image_url else restaurant.image_url }}" id="restaurant_photo" alt="{{ restaurant.name }}">
     </div>
 
-    <div class="restaurant-time-and-info">
+    <div class="restaurant-info">
         {% if restaurant.business_hours and restaurant.business_hours|length > 0 and restaurant.business_hours[0].open %}
-            <div class="time-top">
-                <h1>Hours of Operation</h1>
-                {% set days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
-                <div class="list-of-hours">
-                    {% for hours in restaurant.business_hours[0].open %}
-                    <div class = "time_item">
-                        <span class="hours_item">{{ days[hours.day] }}</span>
-                        <span class="time">
-                            {{ '%02d:%02d'|format(hours.start|int // 100, hours.start|int % 100) }} - 
-                            {{ '%02d:%02d'|format(hours.end|int // 100, hours.end|int % 100) }}
-                        </span>
-                    </div>
-                    {% endfor %}
+            
+        <div class="center-container">
+            <h1>Hours of Operation</h1>
+        </div>
+
+        <div class="info">
+            {% set days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+            <div class="list-of-hours">
+                {% for hours in restaurant.business_hours[0].open %}
+                <div class = "time_item">
+                    <span class="hours_item">{{ days[hours.day] }}</span>
+                    <span class="time">
+                        {{ '%02d:%02d'|format(hours.start|int // 100, hours.start|int % 100) }} - 
+                        {{ '%02d:%02d'|format(hours.end|int // 100, hours.end|int % 100) }}
+                    </span>
                 </div>
+                {% endfor %}
             </div>
+        </div>
         {% endif %}
     
-    
-        <div class="more-info">
+        <div class="center-container">
+            <h1>Menu Items</h1>
+        </div>
+
+        <div class="info">
+            <div class="info-item">
+                {% for menu_item in restaurant.get('menu_items', []) %}
+                    <p class="menu-item">
+                        <span class="food-name">{{ menu_item[0] }}</span>: 
+                        <span class="food-description">{{ menu_item[1] }}</span>
+                    </p>
+                    <span class="price">{{ menu_item[2] }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="center-container">
             <h1>More Information</h1>
+        </div>
+
+        <div class="info">
             <div class="phone-category-website">
 
                 {% if restaurant.display_phone %}
@@ -59,37 +78,14 @@
                 {% endif %}
 
                 {% if restaurant.categories and restaurant.categories|length > 0 %}
-                    <p><strong>Categories:</strong>
+                    <p id="categories"><strong>Categories:</strong>
                         {% for category in restaurant.categories %}
                             <span class="category">{{ category.title }}</span>
-                            {%- if not loop.last %}, {% endif %}
+                            {%- if not loop.last %}{% endif %}
                         {% endfor %}
                     </p>
                 {% endif %}
             </div>
         </div>
-    </div>
-
-    <div id="restaurant_menu_container">
-        <div class="center-container">
-            <h1>Menu Items</h1>
-        </div>
-        
-        <div class="info-item">
-            {% for menu_item in restaurant.get('menu items', []) %}
-                <p class="menu-item">
-                    <span class="food-name">{{ menu_item[0] }}</span>: 
-                    <span class="food-description">{{ menu_item[2] }}</span>
-                </p>
-                <span class="price">${{ menu_item[1] }}</span>
-            {% endfor %}
-        </div>
-
-        <!-- <div id="reviews">
-            <h2>Reviews</h2>
-            {% for review in restaurant.get('reviews', []) %}
-                <span class="review-line">{{ review }}</span><br>
-            {% endfor %}
-        </div> -->
     </div>
 {% endblock %}

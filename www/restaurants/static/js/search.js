@@ -151,25 +151,25 @@ function createRestaurantInfo(currPlace) {
     mapIcon.style.verticalAlign = "middle";
     mapLink.appendChild(mapIcon);
 
-// Create category bubbles container
-const categoriesWrapper = document.createElement("div");
-categoriesWrapper.className = "category-bubbles";
+    // Create category bubbles container
+    const categoriesWrapper = document.createElement("div");
+    categoriesWrapper.className = "category-bubbles";
 
-currPlace.categories.forEach(category => {
-    const categoryBubble = document.createElement("span");
-    categoryBubble.className = "category-bubble";
-    categoryBubble.textContent = category.title;
+    currPlace.categories.forEach(category => {
+        const categoryBubble = document.createElement("span");
+        categoryBubble.className = "category-bubble";
+        categoryBubble.textContent = category.title;
 
-    // Add event listener to category bubble
-    categoryBubble.addEventListener('click', (e) => {
-        e.stopPropagation();
-        selectedFilters.Categories = [category.title];
-        document.querySelector("#search-bar input").value = "";
-        updateFilters(true); 
+        // Add event listener to category bubble
+        categoryBubble.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectedFilters.Categories = [category.title];
+            document.querySelector("#search-bar input").value = "";
+            updateFilters(true); 
+        });
+
+        categoriesWrapper.appendChild(categoryBubble);
     });
-
-    categoriesWrapper.appendChild(categoryBubble);
-});
 
     // Append map link and category bubbles to the new container
     mapAndCategoriesWrapper.appendChild(mapLink);
