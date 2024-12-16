@@ -105,8 +105,8 @@ function createRestaurantInfo(currPlace) {
     // created the link element
     const link = document.createElement("a");
 
-    //link.href = prepend + `/restaurant/${currPlace.id}`;
-    link.href = `/restaurant/${currPlace.id}`;
+    link.href = prepend + `/restaurant/${currPlace.id}`;
+    // link.href = `/restaurant/${currPlace.id}`;
 
     link.style.textDecoration = 'underline';
     link.style.fontWeight = 'bold';
