@@ -24,7 +24,7 @@ document.getElementById("sort-by").addEventListener('change', updateFilters);
 // fetch data from json file
 async function fetchData() {
     try {
-        const response = await fetch("data");
+        const response = await fetch("./restaurants/data");
         if (!response.ok) throw new Error(`Response status: ${response.status}`);
         return await response.json();
     } catch (error) {
