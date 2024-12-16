@@ -140,21 +140,15 @@ function createRestaurantInfo(currPlace) {
 
     // Create map link and icon, now aligned directly after the address
     const mapLink = document.createElement("a");
-
     mapLink.href = `/map?lat=${currPlace.coordinates.latitude}&lng=${currPlace.coordinates.longitude}&name=${encodeURIComponent(currPlace.name)}`;
-
     mapLink.title = "View on Map";
 
     const mapIcon = document.createElement("img");
-    // mapIcon.src = document.getElementById('map-icon-path').value; 
-
-    // mapIcon.src = "/static/img/icons/MapIcon.png";
     mapIcon.src = window.mapIconUrl;
     mapIcon.alt = "Map Icon";
     mapIcon.style.width = "32px";
     mapIcon.style.marginLeft = "0px";
     mapIcon.style.verticalAlign = "middle";
-
     mapLink.appendChild(mapIcon);
 
 // Create category bubbles container
