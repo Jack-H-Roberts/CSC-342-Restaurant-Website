@@ -111,9 +111,12 @@ HEADING
     border-radius: 10px;
     background-color: var(--alt-background);
     box-shadow: 0 0 25px var(--shadow);
-    display: grid;
+    /* display: grid;
     grid-template-rows: none;
-    grid-template-columns: auto auto;
+    grid-template-columns: auto auto; */
+    display: flex;
+    align-items:center;
+    justify-content: space-evenly;
     font-size: 20px;
     padding: 10px;
     margin: 10px;
@@ -176,6 +179,7 @@ MOBILE
 
 @media (max-width: 800px) {
     .restaurant_summary {
+        display:grid;
         grid-template-rows: auto auto;
         grid-template-columns: none;
     }
