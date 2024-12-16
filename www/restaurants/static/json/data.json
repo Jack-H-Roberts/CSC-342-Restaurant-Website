@@ -4791,7 +4791,7 @@
             "id": "uHbVoSOhv8x7rRYyEmLMjg",
             "alias": "flock-shop-greenville",
             "name": "Flock Shop",
-            "image_url": "",
+            "image_url": "{{ restaurant.image_url or url_for('static', filename='img/restaurants/flockshop.png') }}",
             "is_closed": false,
             "url": "https://www.yelp.com/biz/flock-shop-greenville?adjust_creative=ybVs_176gtr-F-T7aIY67w&utm_campaign=yelp_api_v3&utm_medium=api_v3_business_search&utm_source=ybVs_176gtr-F-T7aIY67w",
             "review_count": 0,
