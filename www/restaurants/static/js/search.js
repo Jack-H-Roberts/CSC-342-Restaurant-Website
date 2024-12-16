@@ -35,11 +35,8 @@ async function fetchData() {
 
 // sorts restaurants according to #sort-by dropdown, if provided
 async function loadRestaurants(sortBy = null, searchQuery = "") {
-    //const file = "../json/data.json";
 
     document.getElementById("feed").innerHTML = "";
-    //console.log(file)
-    //const data = await fetchData(file);
     const data = await fetchData();
 
     const places = data.businesses
