@@ -4,10 +4,12 @@
 # -Jack 11/15/24
 #
 
+import os
 import requests, json, time
 
-# Jack's API key but should work for anyone
-API_KEY = "DrL2_7-vPH_9o-gCAb7477dzkXRslP5LYp9YAOtdiBa3LrIubN_flzepL06USC409N26IC3gagphDpGMsN8RiNd7Jx-yk3Xx-nJDdJ29KEwranID7fY4hA1YU4U8Z3Yx"
+API_KEY = os.environ.get("YELP_API_KEY")
+if not API_KEY:
+    raise RuntimeError("Set the YELP_API_KEY environment variable before running this script.")
 
 BASE_URL = "https://api.yelp.com/v3/businesses/search"
 
