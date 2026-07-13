@@ -1,25 +1,7 @@
 /*
-    This code was entirely copied from https://leafletjs.com/.
-
-    Leaflet states:
-
-        "Leaflet is the leading open-source JavaScript library 
-        for mobile-friendly interactive maps. Weighing just about 
-        42 KB of JS, it has all the mapping features most developers 
-        ever need.
-
-        Leaflet is designed with simplicity, performance and usability 
-        in mind. It works efficiently across all major desktop and 
-        mobile platforms, can be extended with lots of plugins, has 
-        a beautiful, easy to use and well-documented API and a simple, 
-        readable source code that is a joy to contribute to."
-
-    The primary function of the following code is to control the default
-    coordinates and zoom of the map.
-
-    Anthropic's Claude 3.5 Sonnet used to aid in debugging.
-
-    -Collin 12/2/24 
+    Map initialization adapted from the Leaflet quickstart (leafletjs.com).
+    Sets the default coordinates and zoom for downtown Greenville.
+    Claude (Anthropic) was used to aid in debugging.
 */
 
 const defaultLatitude = 34.85154690731477;
